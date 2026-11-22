@@ -2,13 +2,25 @@
 <html lang="uz">
 <head>
 <script id="nx-early">document.documentElement.classList.add('nx','nx-js');try{if(localStorage.getItem('site_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+<script>
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js?v=20261123_v36').catch(function(){});
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="theme-color" content="#eaf5ff">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yastat.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://antidoni-tg.abzalbejokker11.workers.dev https://api.telegram.org https://mc.yandex.ru https://yandex.ru https://yastat.net; frame-src 'self' blob: https://mc.yandex.ru; child-src 'self' blob: https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self';">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Doping.uz">
+<link rel="manifest" href="manifest.json">
 <title>Doping.uz — Antidoping Kompetensiyasi | Ta’lim Portali</title>
 <meta name="description" content="Jismoniy tarbiya va sport böyiça mutaxassislarni qayta tayyorlaş va malakasini oşiriş instituti (PhD tadqiqotçi Saydaliyev M.S.) tomonidan yaratilgan milliy antidoping ta’lim portali. 4 auditoriya, 64 mavzu, 80 test, 13 audio dars, AI dori tekşirgiç va Özlaştirildi tasdiqnomasi.">
 <meta name="keywords" content="Saydaliyev Muhammad Sodiq, Jismoniy tarbiya va sport mutaxassislarini qayta tayyorlash va malakasini oshirish instituti, sportedu.uz, antidoping kompetensiyasi, dopingga qarshi ta'lim, doping.uz, UzNADO, WADA 2026, antidoping testi, o'zlashtirildi tasdiqnomasi, taqiqlangan moddalar, meldonium, klenbuterol, TUE, ADAMS">
@@ -121,7 +133,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261115_v35">
+<link rel="stylesheet" href="css/styles.css?v=20261123_v36">
 </head>
 <body>
 
@@ -358,7 +370,7 @@
     <div class="section-title">Taqiqlangan Moddalar Röyxati (2026)</div>
     <div class="section-sub">Modda nomini yozing yoki kategoriya böyiça filtrlang. <strong>Versiya:</strong> WADA Prohibited List 2026 (01.01.2026 dan kuçga kirgan). S1, S2, S4, S5, M1-M3 — har doim; S3, S6, S7, S8, S9 — faqat <strong>musobaqa davrida</strong> taqiqlangan.</div>
     <div class="search-bar">
-      <input type="text" id="wada-search" placeholder="Modda nomini qidiring..." oninput="filterWada()">
+      <input type="text" id="wada-search" placeholder="Modda nomini qidiring (masalan: Testosteron, EPO, Klenbuterol)..." oninput="filterWada()">
       <select id="wada-filter" onchange="filterWada()">
         <option value="all">Barça kategoriyalar</option>
         <option value="S1">S1 Anabolik steroidlar</option>
@@ -375,7 +387,28 @@
         <option value="M3">M3 Gen dopingi</option>
       </select>
     </div>
-    <div style="overflow-x:auto">
+    <div class="wada-chips-wrap">
+      <div class="wada-chips" id="wada-chips">
+        <button type="button" class="wada-chip active" data-cat="all" onclick="setWadaChip('all', this)">✨ Barchasi</button>
+        <button type="button" class="wada-chip" data-cat="S1" onclick="setWadaChip('S1', this)">S1 Anaboliklar</button>
+        <button type="button" class="wada-chip" data-cat="S2" onclick="setWadaChip('S2', this)">S2 Peptidlar</button>
+        <button type="button" class="wada-chip" data-cat="S3" onclick="setWadaChip('S3', this)">S3 Beta-2</button>
+        <button type="button" class="wada-chip" data-cat="S4" onclick="setWadaChip('S4', this)">S4 Gormonlar</button>
+        <button type="button" class="wada-chip" data-cat="S5" onclick="setWadaChip('S5', this)">S5 Diuretiklar</button>
+        <button type="button" class="wada-chip" data-cat="S6" onclick="setWadaChip('S6', this)">S6 Stimulyator</button>
+        <button type="button" class="wada-chip" data-cat="S7" onclick="setWadaChip('S7', this)">S7 Narkotik</button>
+        <button type="button" class="wada-chip" data-cat="S8" onclick="setWadaChip('S8', this)">S8 Kannabinoid</button>
+        <button type="button" class="wada-chip" data-cat="S9" onclick="setWadaChip('S9', this)">S9 Glyukokort.</button>
+        <button type="button" class="wada-chip" data-cat="M1" onclick="setWadaChip('M1', this)">M1 Qon</button>
+        <button type="button" class="wada-chip" data-cat="M2" onclick="setWadaChip('M2', this)">M2 Kimyoviy</button>
+        <button type="button" class="wada-chip" data-cat="M3" onclick="setWadaChip('M3', this)">M3 Gen</button>
+      </div>
+    </div>
+    <div class="wada-meta-bar">
+      <span id="wada-count" class="wada-count">18 ta modda ro'yxatda</span>
+      <span class="wada-hint">📱 Mobil qurilmada to'liq qulay ko'rinish</span>
+    </div>
+    <div class="wada-table-wrap" id="wada-table-wrap">
       <table class="wada-table" id="wada-table">
         <thead><tr><th>Kat.</th><th>Modda nomi</th><th>Misollar</th><th>Ta’siri</th><th>Xavf darajasi</th></tr></thead>
         <tbody id="wada-body"></tbody>
@@ -1292,8 +1325,8 @@
 
 
 <button id="scrollTop" title="Yuqoriga" aria-label="Yuqoriga" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
-<script src="js/data.js?v=20261115_v35" defer></script>
-<script src="js/search.js?v=20261115_v35" defer></script>
-<script src="js/app.js?v=20261115_v35" defer></script>
+<script src="js/data.js?v=20261123_v36" defer></script>
+<script src="js/search.js?v=20261123_v36" defer></script>
+<script src="js/app.js?v=20261123_v36" defer></script>
 </body>
 </html>

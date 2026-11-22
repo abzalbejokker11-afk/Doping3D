@@ -1,0 +1,20 @@
+{
+  "name": "Doping.uz — Antidoping Ta'lim Portali",
+  "short_name": "Doping.uz",
+  "description": "WADA 2026 & UzNADO standartlari asosida milliy antidoping ta'lim va dori tekshirish portali",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a1f3d",
+  "theme_color": "#1a3a6b",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

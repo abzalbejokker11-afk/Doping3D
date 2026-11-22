@@ -82,24 +82,70 @@ function filterFaq(){const q=document.getElementById('faq-search').value.toLower
 
 
 
+function _cyrToLat(s) {
+  const map = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya','ғ':'g','қ':'q','ҳ':'h','ў':'o'};
+  return String(s||'').toLowerCase().split('').map(c => map[c] !== undefined ? map[c] : c).join('');
+}
+function _normUz(s){
+  return _cyrToLat(String(s||'').toLowerCase())
+    .replace(/[öóō]/g,'o')
+    .replace(/[ğǵḡ]/g,'g')
+    .replace(/ş/g,'sh')
+    .replace(/ç/g,'ch')
+    .replace(/[ʻʼ’‘`´']/g,'');
+}
+
 function renderWada(d){
   const t=document.getElementById('wada-body');
   if(!t)return;
+  const countEl = document.getElementById('wada-count');
+  if(countEl){
+    countEl.textContent = d.length ? (d.length + (window.CUR_LANG==='ru' ? ' веществ в списке' : ' ta modda ro\x27yxatda')) : (window.CUR_LANG==='ru' ? '0 веществ' : '0 ta modda');
+  }
   if(!d.length){
-    t.innerHTML='<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--muted)">🔍 '+(window.CUR_LANG==='ru'?'Не найдено — попробуйте другой запрос':'Topilmadi — boşqa qidiruv so\x27zini sinab ko\x27ring')+'</td></tr>';
+    t.innerHTML='<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--muted)">🔍 '+(window.CUR_LANG==='ru'?'Не найдено — попробуйте другой запрос':'Topilmadi — boshqa qidiruv so\x27zini sinab ko\x27ring')+'</td></tr>';
     return;
   }
-  t.innerHTML=d.map(i=>`<tr><td><span class="${i.cat[0]==='S'?'badge-s':'badge-m'}">${escapeHTML(i.cat)}</span></td><td><strong>${escapeHTML(i.name)}</strong></td><td style="font-size:11px">${escapeHTML(i.ex)}</td><td style="font-size:11px">${escapeHTML(i.eff)}</td><td><span class="${i.risk==='Oliy'?'badge-s':'badge-m'}">${escapeHTML(i.risk)}</span></td></tr>`).join('');
+  t.innerHTML=d.map(i=>`<tr class="wada-row" data-cat="${escapeHTML(i.cat)}">
+    <td class="wada-col-cat" data-label="Kat."><span class="${i.cat[0]==='S'?'badge-s':'badge-m'}">${escapeHTML(i.cat)}</span></td>
+    <td class="wada-col-name" data-label="Modda nomi"><strong>${escapeHTML(i.name)}</strong></td>
+    <td class="wada-col-ex" data-label="Misollar"><span class="wada-mob-lbl">🧪 Misollar: </span>${escapeHTML(i.ex)}</td>
+    <td class="wada-col-eff" data-label="Ta’siri"><span class="wada-mob-lbl">⚡ Ta’siri: </span>${escapeHTML(i.eff)}</td>
+    <td class="wada-col-risk" data-label="Xavf darajasi"><span class="${i.risk==='Oliy'?'badge-s':'badge-m'}">${escapeHTML(i.risk)}</span></td>
+  </tr>`).join('');
 }
-function _normUz(s){return String(s||'').toLowerCase().replace(/[öóō]/g,'o').replace(/[ğǵḡ]/g,'g').replace(/ş/g,'sh').replace(/ç/g,'ch').replace(/[ʻʼ’‘`´']/g,'');}
+
 function filterWada(){
-  const q=_normUz((document.getElementById('wada-search').value||'').trim());
-  const f=document.getElementById('wada-filter').value;
+  const searchInput = document.getElementById('wada-search');
+  const filterSelect = document.getElementById('wada-filter');
+  const q=_normUz((searchInput ? searchInput.value : '').trim());
+  const f=filterSelect ? filterSelect.value : 'all';
   let r=wadaData;
   if(f!=='all')r=r.filter(i=>i.cat===f);
-  if(q)r=r.filter(i=>_normUz(i.name).includes(q)||_normUz(i.ex).includes(q));
+  if(q)r=r.filter(i=>_normUz(i.name).includes(q)||_normUz(i.ex).includes(q)||_normUz(i.eff).includes(q)||_normUz(i.cat).includes(q));
   renderWada(r);
 }
+
+function setWadaChip(cat, btn){
+  const select = document.getElementById('wada-filter');
+  if(select) select.value = cat;
+  document.querySelectorAll('.wada-chip').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  filterWada();
+}
+window.setWadaChip = setWadaChip;
+
+// Sync select dropdown with chips
+const wSelect = document.getElementById('wada-filter');
+if (wSelect) {
+  wSelect.addEventListener('change', function(){
+    const v = this.value;
+    document.querySelectorAll('.wada-chip').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-cat') === v);
+    });
+  });
+}
+
 renderWada(wadaData);
 
 function buildAlpha(){
@@ -2113,5 +2159,5 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   $('audioDuration').textContent = fmt(lessons[0].duration);
   updateLabels();
   applyScriptFont(scriptFont);
-  ensureTranscripts();
+  // Transcripts load on demand when user opens audio modal (saves ~106KB initial payload)
 })();
