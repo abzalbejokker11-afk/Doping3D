@@ -5,7 +5,7 @@
 <script>
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('./sw.js?v=20261123_v36').catch(function(){});
+    navigator.serviceWorker.register('./sw.js?v=20261227_v37').catch(function(){});
   });
 }
 </script>
@@ -133,7 +133,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261123_v36">
+<link rel="stylesheet" href="css/styles.css?v=20261227_v37">
 </head>
 <body>
 
@@ -172,6 +172,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
   </div>
 </header>
 <nav class="mobile-nav" id="mobile-nav">
+  <button type="button" class="mobile-sound" onclick="toggleSound();closeMobileNav()" data-uz="🔊 Ovozni yoqish / o‘chirish" data-ru="🔊 Включить / выключить звук">🔊 Ovozni yoqish / o‘chirish</button>
   <a onclick="scrollToSec('roles');closeMobileNav()">📚 Modullar</a>
   <a onclick="scrollToSec('checker-sec');closeMobileNav()">🤖 AI Dori</a>
   <a onclick="scrollToSec('dashboard-sec');closeMobileNav()">📊 Dashboard</a>
