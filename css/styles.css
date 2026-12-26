@@ -1303,3 +1303,26 @@ html.nx.dark .nxr-note,html.nx.dark .nxr-alt,html.nx.dark .nxr-act ul,html.nx.da
   html.nx .logo-text .logo-title{font-size:9px}
 }
 html.nx.dark .mobile-nav .mobile-sound{background:#132347;color:#e2e8f0}
+
+
+/* Telefonlarda bosh sahifa */
+@media(max-width:600px){
+  html.nx .hero{padding:10px 12px 4px!important}
+  html.nx .hero-bg-banner{padding:0!important;margin:0!important;border-radius:16px!important;min-height:0!important;box-shadow:none!important;border:1px solid var(--border)!important}
+  html.nx:not(.dark) .hero-bg-banner{background:#f4f8ff!important}
+  html.nx.dark .hero-bg-banner{background:#0b1834!important}
+  html.nx .hero-glass-box{width:100%;max-width:none!important;gap:12px;padding:18px 16px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html.nx .hero-glass-box h1{order:1;font-size:clamp(25px,7vw,34px)!important;line-height:1.15!important}
+  html.nx .hero-glass-box .hero-lead-text{order:2;font-size:15px!important;line-height:1.5!important}
+  html.nx .hero-cta-slot,html.nx .hero-cta-slot > .nx-ui{display:contents}
+  html.nx .hero-glass-box .nx-cta{order:3;display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin:0}
+  html.nx .hero-glass-box .nx-btn{width:100%;min-height:46px;padding:10px 12px!important;font-size:15px;line-height:1.3}
+  html.nx .hero-glass-box .nx-chips{order:4;gap:6px;display:flex;flex-wrap:wrap}
+  html.nx .hero-glass-box .nx-chips span{font-size:11px;padding:4px 8px}
+  html.nx .hero-glass-box .author-box{order:5;margin:0;padding:8px 0 0!important;border:0!important;border-top:1px solid var(--border)!important;border-radius:0;background:transparent!important;gap:6px}
+  html.nx .hero-glass-box .author-ico{font-size:16px}
+  html.nx .hero-glass-box .author-name{font-size:12px!important;line-height:1.4}
+  html.nx .hero-glass-box .author-sub{display:none}
+  html.nx .nx-fab{display:none!important}
+  html.nx .role-section{padding-top:18px}
+}
