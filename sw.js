@@ -1,9 +1,9 @@
 // Doping.uz — Service Worker v36 (Instant Mobile App PWA Cache)
-const CACHE_NAME = 'doping-app-v36';
+const CACHE_NAME = 'doping-app-v37';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/styles.css?v=20261123_v36',
+  './css/styles.css?v=20261227_v37',
   './js/app.js?v=20261123_v36',
   './js/data.js?v=20261123_v36',
   './js/search.js?v=20261123_v36',
