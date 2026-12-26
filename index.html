@@ -363,6 +363,57 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
   </div>
 </div>
 
+<!-- AI DORI TEKSHIRGICH -->
+<section id="checker-sec" style="background:linear-gradient(160deg,#0a1f3d,#1a3a6b);padding:56px 0;border-top:2px solid rgba(255,255,255,.1)">
+  <div style="max-width:1320px;margin:0 auto;padding:0 24px">
+    <div class="section-title" id="ai-title" style="color:#fff;text-align:center">AI Dori Tekşirgiç</div>
+    <div class="section-sub" id="ai-sub" style="color:#a8c4e0;text-align:center;margin-left:auto;margin-right:auto">Istalgan dori, qöşimça yoki mahsulot nomini yozing — AI Dori Tekşirgiç WADA 2026 qoidalari asosida javob beradi</div>
+
+    <div style="background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;max-width:860px;margin:0 auto;text-align:left">
+      <!-- Tabs -->
+      <div style="display:flex;gap:0;border-bottom:1.5px solid rgba(255,255,255,.12);margin-bottom:22px">
+        <button onclick="switchChecker('ai')" id="tab-ai" style="padding:9px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:700;color:#f0c040;border-bottom:2px solid #f0c040;margin-bottom:-2px;font-family:inherit">🤖 AI Tekşirgiç</button>
+        <button onclick="switchChecker('db')" id="tab-db" style="padding:9px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:#8faac8;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit">📋 Tezkor Qidiruv</button>
+      </div>
+
+      <!-- AI Tab -->
+      <div id="checker-ai">
+        <div style="display:flex;gap:10px;margin-bottom:14px">
+          <input id="ai-drug-input" type="text" oninput="aiLiveSuggest()" placeholder="Masalan: Ibuprofen, Salbutamol inhaler, protein kukuni, Vitamin C..."
+            style="flex:1;padding:13px 16px;border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;outline:none"
+            onkeydown="if(event.key==='Enter')aiCheckDrug()"
+            onfocus="this.style.borderColor='var(--gold-light)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'">
+          <button onclick="aiCheckDrug()" id="ai-btn"
+            style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);border:none;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit">
+            🤖 AI Tekşir
+          </button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px" id="ai-quick-list"></div>
+        <div id="ai-result"></div>
+      </div>
+
+      <!-- DB Tab -->
+      <div id="checker-db" style="display:none">
+        <div style="display:flex;gap:10px;margin-bottom:14px">
+          <input type="text" id="drug-input" placeholder="Dori nomini yozing..."
+            style="flex:1;padding:12px 16px;border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;outline:none"
+            oninput="checkDrug()"
+            onfocus="this.style.borderColor='var(--gold-light)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'">
+          <button onclick="checkDrug()"
+            style="background:var(--teal);color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">🔍 Qidiriş</button>
+        </div>
+        <div class="quick-drugs" id="quick-drugs-list" style="margin-bottom:16px"></div>
+        <div id="drug-results"></div>
+        <div class="dr-notfound" id="drug-nf">
+          <div class="nf-ic">🔍</div>
+          <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">Topilmadi — AI Tekşirgiçdan foydalaning</p>
+          <p style="font-size:12px;color:#a8c4e0">Yoki <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" style="color:var(--gold-light)" rel="noopener noreferrer">WADA röyxati</a>da qidiring</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- WADA DATABASE -->
 <section id="wada-sec" style="background:linear-gradient(160deg,#f5f8ff,#eef4ff);padding:56px 0;border-top:2px solid var(--border)">
   <div style="max-width:1320px;margin:0 auto;padding:0 24px">
@@ -413,57 +464,6 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
         <thead><tr><th>Kat.</th><th>Modda nomi</th><th>Misollar</th><th>Ta’siri</th><th>Xavf darajasi</th></tr></thead>
         <tbody id="wada-body"></tbody>
       </table>
-    </div>
-  </div>
-</section>
-
-<!-- AI DORI TEKSHIRGICH -->
-<section id="checker-sec" style="background:linear-gradient(160deg,#0a1f3d,#1a3a6b);padding:56px 0;border-top:2px solid rgba(255,255,255,.1)">
-  <div style="max-width:1320px;margin:0 auto;padding:0 24px">
-    <div class="section-title" id="ai-title" style="color:#fff;text-align:center">AI Dori Tekşirgiç</div>
-    <div class="section-sub" id="ai-sub" style="color:#a8c4e0;text-align:center;margin-left:auto;margin-right:auto">Istalgan dori, qöşimça yoki mahsulot nomini yozing — AI Dori Tekşirgiç WADA 2026 qoidalari asosida javob beradi</div>
-
-    <div style="background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;max-width:860px;margin:0 auto;text-align:left">
-      <!-- Tabs -->
-      <div style="display:flex;gap:0;border-bottom:1.5px solid rgba(255,255,255,.12);margin-bottom:22px">
-        <button onclick="switchChecker('ai')" id="tab-ai" style="padding:9px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:700;color:#f0c040;border-bottom:2px solid #f0c040;margin-bottom:-2px;font-family:inherit">🤖 AI Tekşirgiç</button>
-        <button onclick="switchChecker('db')" id="tab-db" style="padding:9px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:#8faac8;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit">📋 Tezkor Qidiruv</button>
-      </div>
-
-      <!-- AI Tab -->
-      <div id="checker-ai">
-        <div style="display:flex;gap:10px;margin-bottom:14px">
-          <input id="ai-drug-input" type="text" oninput="aiLiveSuggest()" placeholder="Masalan: Ibuprofen, Salbutamol inhaler, protein kukuni, Vitamin C..."
-            style="flex:1;padding:13px 16px;border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;outline:none"
-            onkeydown="if(event.key==='Enter')aiCheckDrug()"
-            onfocus="this.style.borderColor='var(--gold-light)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'">
-          <button onclick="aiCheckDrug()" id="ai-btn"
-            style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);border:none;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit">
-            🤖 AI Tekşir
-          </button>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px" id="ai-quick-list"></div>
-        <div id="ai-result"></div>
-      </div>
-
-      <!-- DB Tab -->
-      <div id="checker-db" style="display:none">
-        <div style="display:flex;gap:10px;margin-bottom:14px">
-          <input type="text" id="drug-input" placeholder="Dori nomini yozing..."
-            style="flex:1;padding:12px 16px;border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;outline:none"
-            oninput="checkDrug()"
-            onfocus="this.style.borderColor='var(--gold-light)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'">
-          <button onclick="checkDrug()"
-            style="background:var(--teal);color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">🔍 Qidiriş</button>
-        </div>
-        <div class="quick-drugs" id="quick-drugs-list" style="margin-bottom:16px"></div>
-        <div id="drug-results"></div>
-        <div class="dr-notfound" id="drug-nf">
-          <div class="nf-ic">🔍</div>
-          <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">Topilmadi — AI Tekşirgiçdan foydalaning</p>
-          <p style="font-size:12px;color:#a8c4e0">Yoki <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" style="color:var(--gold-light)" rel="noopener noreferrer">WADA röyxati</a>da qidiring</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
