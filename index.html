@@ -365,10 +365,10 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 </div>
 
 <!-- AI DORI TEKSHIRGICH -->
-<section id="checker-sec" style="background:linear-gradient(160deg,#0a1f3d,#1a3a6b);padding:56px 0;border-top:2px solid rgba(255,255,255,.1)">
+<section id="checker-sec" class="ym-hide-content ym-disable-clickmap ym-disable-submit ym-disable-tracklink" style="background:linear-gradient(160deg,#0a1f3d,#1a3a6b);padding:56px 0;border-top:2px solid rgba(255,255,255,.1)">
   <div style="max-width:1320px;margin:0 auto;padding:0 24px">
     <div class="section-title" id="ai-title" style="color:#fff;text-align:center">AI Dori Tekşirgiç</div>
-    <div class="section-sub" id="ai-sub" style="color:#a8c4e0;text-align:center;margin-left:auto;margin-right:auto">Istalgan dori, qöşimça yoki mahsulot nomini yozing — AI Dori Tekşirgiç WADA 2026 qoidalari asosida javob beradi</div>
+    <div class="section-sub" id="ai-sub" style="color:#a8c4e0;text-align:center;margin-left:auto;margin-right:auto">Dori nomini yozing. Tizim nomni aniqlashtirishga yordam beradi va mavjud WADA ma’lumotlarini ko‘rsatadi.</div>
 
     <div style="background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;max-width:860px;margin:0 auto;text-align:left">
       <!-- Tabs -->
@@ -380,7 +380,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
       <!-- AI Tab -->
       <div id="checker-ai">
         <div style="display:flex;gap:10px;margin-bottom:14px">
-          <input id="ai-drug-input" type="text" oninput="aiLiveSuggest()" placeholder="Masalan: Ibuprofen, Salbutamol inhaler, protein kukuni, Vitamin C..."
+          <input id="ai-drug-input" class="ym-disable-keys" autocomplete="off" spellcheck="false" type="text" oninput="aiLiveSuggest()" placeholder="Masalan: Ibuprofen, Salbutamol, Vitamin C..."
             style="flex:1;padding:13px 16px;border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;outline:none"
             onkeydown="if(event.key==='Enter')aiCheckDrug()"
             onfocus="this.style.borderColor='var(--gold-light)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'">
@@ -396,7 +396,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
       <!-- DB Tab -->
       <div id="checker-db" style="display:none">
         <div style="display:flex;gap:10px;margin-bottom:14px">
-          <input type="text" id="drug-input" placeholder="Dori nomini yozing..."
+          <input type="text" id="drug-input" class="ym-disable-keys" autocomplete="off" spellcheck="false" placeholder="Dori nomini yozing..."
             style="flex:1;padding:12px 16px;border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;outline:none"
             oninput="checkDrug()"
             onfocus="this.style.borderColor='var(--gold-light)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'">
@@ -412,6 +412,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
         </div>
       </div>
     </div>
+    <small style="display:block;max-width:860px;margin:12px auto 0;color:#a8c4e0">This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services. NLM is not responsible for the product and does not endorse or recommend this or any other product.</small>
   </div>
 </section>
 
@@ -1327,7 +1328,9 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 
 <button id="scrollTop" title="Yuqoriga" aria-label="Yuqoriga" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
 <script src="js/data.js?v=20261123_v36" defer></script>
-<script src="js/search.js?v=20261123_v36" defer></script>
+<script src="js/drug-lookup.js?v=20261228_search2" defer></script>
+<script src="js/search.js?v=20261228_search2" defer></script>
 <script src="js/app.js?v=20261123_v36" defer></script>
 </body>
 </html>
+

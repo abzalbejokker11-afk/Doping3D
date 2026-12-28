@@ -146,22 +146,15 @@ function candsOf(q){
 var SEV={'dr-prohibited':5,'dr-tue':4,'dr-caution':3,'dr-monitoring':2,'dr-allowed':1};
 function sev(d){return SEV[d.cls]||3;}
 function search(q){
-  var cands=candsOf(q),out=[],i,j,k;
-  if(!cands.length)return {tier:'C',matches:[],near:[]};
-  for(i=0;i<drugDB.length;i++){
-    var best=0,by='',ks=KEYS[i];
-    for(j=0;j<cands.length;j++)for(k=0;k<ks.length;k++){
-      var s=simPair(cands[j],ks[k].k);
-      if(s>best){best=s;by=ks[k].label;}
-    }
-    if(best>=.6)out.push({drug:drugDB[i],score:best,by:by});
-  }
-  out.sort(function(a,b){return b.score-a.score||sev(b.drug)-sev(a.drug);});
-  var top=out[0]?out[0].score:0,tier=top>=.9?'A':top>=.74?'B':'C';
-  var amb=false;
-  if(out[1]&&out[1].drug!==out[0].drug&&out[1].score>=top-.05&&top<.97){amb=true;if(tier==='A')tier='B';}
-  return {tier:tier,matches:out.filter(function(m){return m.score>=.74;}).slice(0,4),near:out.slice(0,5),amb:amb,top:top,
-          typo:!!out[0]&&!cands.some(function(c){return c.raw===flat(out[0].by).replace(/ /g,'');})};
+  window.DrugLookup.warm();
+  var found=window.DrugLookup.find(q);
+  var out=found.matches.map(function(m){
+    var r=m.record;
+    return {drug:{name:r.name,cls:'dr-caution',cat:r.cls&&window.DrugLookup.sources[window.DrugLookup.year()]?'WADA '+r.cls:(r.kind==='product'?'Manba':r.cls?'WADA':r.kind==='BN'?'RxNorm':'RxNorm IN')},
+      score:m.score,by:r.name};
+  });
+  return {tier:found.exactRule?'A':out.length?'B':'C',matches:out,near:out,
+    exactRule:found.exactRule,exactProduct:found.exactProduct,exactReference:found.exactReference,top:out.length?out[0].score:0};
 }
 
 /* Savol (simptom) bo'yicha ogohlantirishlar */
@@ -385,49 +378,86 @@ function notFound(q,r,it){
    (near.length?'<div class="nxr-near"><small>'+t.didyou+'</small><div class="nxr-chips">'+chips(near)+'</div></div>':'')+
    officialLinks()+'</div>';
 }
-function one(q,compact){
-  var r=search(q),it=intentOf(q),t=T(),h='',kinds=null,len=flat(q).replace(/ /g,'').length;
-  if(r.tier==='B'&&len<=4){
-    var pn=r.near.filter(function(m){return m.score>=.7;}).slice(0,6);
-    return {html:'<div class="nxr-confirm">✍️ '+t.didyou+'</div><div class="nxr-chips">'+chips(pn)+'</div>',kind:'nf',top:null};
+function one(q,compact,ingredientOnly){
+  var r=search(q),ru=isRu(),rule=r.exactRule,year=window.DrugLookup.year();
+  var src=window.DrugLookup.sources[year], title, body, kind='orange', top=null;
+  if(r.exactProduct&&!ingredientOnly){
+    var p=r.exactProduct;
+    var components=p.ingredients.map(function(n){return '<div class="nxr-part">'+one(n,true,true).html+'</div>';}).join('');
+    var productHtml='<div class="nxr nxr-orange"><div class="nxr-top"><div class="nxr-ico">⚠️</div><div class="nxr-ttl"><div class="nxr-st">'+
+      esc(ru?'Состав по архивному источнику':'Arxiv manbasidagi tarkib')+'</div><div class="nxr-nm">'+esc(ru?p.ru:p.name)+'</div></div></div>'+
+      '<div class="nxr-note">'+esc(p.form)+' · '+esc(p.manufacturer)+' · '+esc(p.year)+'</div>'+
+      '<div class="nxr-warnbox">'+esc(ru?'Сверьте состав и форму с упаковкой. Статус продукта не подтверждён.':'Tarkib va shaklni qadoqdan tekshiring. Mahsulot holati tasdiqlanmagan.')+'</div>'+
+      components+'<div class="nxr-links"><a target="_blank" rel="noopener noreferrer ym-disable-tracklink" href="'+esc(p.source)+'">'+
+      esc(ru?'Источник':'Manba')+' · '+esc(p.registration)+'</a></div></div>';
+    return {html:productHtml,kind:'orange',status:'unknown',top:null};
   }
-  if(it&&r.tier==='C'){
-    return {html:intentBox(it)+officialLinks(),kind:'orange',top:null};
+  if(rule&&src){
+    top=rule.name;
+    var name=ru?rule.ru:rule.name;
+    if(rule.mode==='always'){
+      kind='red';title=ru?'Запрещено всегда':'Har doim taqiqlangan';
+    }else if(rule.mode==='competition'){
+      kind='orange';title=ru?'Запрещено в соревновании':'Musobaqa davrida taqiqlangan';
+    }else{
+      kind='orange';title=ru?'Ограничения зависят от условий':'Cheklov shartlarga bog‘liq';
+    }
+    body=ru
+      ?(rule.mode==='conditional'?'Уточните путь введения и, где применимо, дозу и период соревнований. См. условия WADA.':'Проверьте условия и возможное терапевтическое исключение с врачом и антидопинговой организацией.')
+      :(rule.mode==='conditional'?'Qabul qilish yo‘li, zarur bo‘lsa doza va musobaqa davrini aniqlang. WADA shartlarini tekshiring.':'Shifokor va antidoping tashkiloti bilan zarur terapevtik istisno masalasini aniqlang.');
+    var html='<div class="nxr nxr-'+kind+'"><div class="nxr-top"><div class="nxr-ico">'+(kind==='red'?'🚫':'⚠️')+'</div><div class="nxr-ttl"><div class="nxr-st">'+esc(title)+'</div><div class="nxr-nm">'+esc(name)+'</div></div></div>'+
+      '<div class="nxr-note">'+esc(body)+'</div>'+
+      (window.DrugLookup.note(rule,ru)?'<div class="nxr-note">'+esc(window.DrugLookup.note(rule,ru))+'</div>':'')+'<div class="nxr-note">'+
+      esc(ru?'Результат относится к действующему веществу. Проверьте остальные компоненты препарата.':'Natija faol modda uchun. Dori tarkibidagi boshqa moddalarni ham tekshiring.')+
+      '</div><div class="nxr-links"><a target="_blank" rel="noopener noreferrer ym-disable-tracklink" href="'+esc(src)+'">WADA '+year+' · '+esc(rule.cls)+'</a></div></div>';
+    return {html:html,kind:kind,status:rule.mode,cls:rule.cls,top:top};
   }
-  if(r.tier==='A'){
-    h+=card(r.matches[0],q,{compact:compact,conf:true});
-    var rest=r.matches.slice(1).filter(function(m){return m.drug!==r.matches[0].drug&&m.score>=.8;});
-    if(rest.length)h+='<div class="nxr-others"><small>'+t.others+'</small><div class="nxr-chips">'+chips(rest)+'</div></div>';
-    kinds=kindOf(r.matches[0].drug);
-  }else if(r.tier==='B'){
-    h+='<div class="nxr-confirm">🤔 '+(r.amb?t.amb:t.confirm)+'</div>';
-    var show=r.amb?r.matches.slice(0,2):r.matches.slice(0,1);
-    show.forEach(function(m){h+=card(m,q,{compact:compact,conf:true});});
-    var more=r.matches.slice(show.length);
-    if(more.length)h+='<div class="nxr-others"><small>'+t.others+'</small><div class="nxr-chips">'+chips(more)+'</div></div>';
-    kinds=kindOf(show.reduce(function(a,b){return sev(b.drug)>sev(a.drug)?b:a;}).drug);
-  }else{
-    h+=notFound(q,r,it);kinds='nf';
+  if(r.exactReference){
+    var ref=r.exactReference, label=ru?'Название найдено в RxNorm':'RxNorm’da nom topildi';
+    var url='https://rxnav.nlm.nih.gov/REST/rxcui/'+encodeURIComponent(ref.id)+'/properties.json';
+    var refHtml='<div class="nxr nxr-orange"><div class="nxr-top"><div class="nxr-ico">🔎</div><div class="nxr-ttl"><div class="nxr-st">'+esc(label)+
+      '</div><div class="nxr-nm">'+esc(ru?ref.ru:ref.name)+'</div></div></div><div class="nxr-warnbox">'+
+      esc(ru?'Статус WADA для этого названия не подтверждён. Уточните состав и проверьте официальный список.':
+      'Bu nom uchun WADA holati tasdiqlanmagan. Tarkibni aniqlang va rasmiy ro‘yxatni tekshiring.')+
+      '</div><div class="nxr-links"><a target="_blank" rel="noopener noreferrer ym-disable-tracklink" href="'+esc(url)+'">RxNorm · '+esc(ref.id)+'</a></div></div>';
+    return {html:refHtml,kind:'nf',status:'unknown',top:null};
   }
-  if(it&&r.tier!=='A')h=intentBox(it)+h;
-  return {html:h,kind:kinds,top:(r.tier!=='C'&&r.matches[0])?r.matches[0].drug.name:null};
+  title=ru?'Проверка не завершена':'Tekshiruv yakunlanmadi';
+  body=ru?'Укажите полное название и все действующие вещества с упаковки. Похожее название само по себе не подтверждает состав.':
+    'Qadoqdagi to‘liq nom va barcha faol moddalarni kiriting. O‘xshash nom mahsulot tarkibini tasdiqlamaydi.';
+  var choices=r.near.filter(function(m){return m.score>=.65 && window.DrugLookup.normalize(m.drug.name)!==window.DrugLookup.normalize(q);}).slice(0,4);
+  var h='<div class="nxr nxr-orange"><div class="nxr-top"><div class="nxr-ico">🔍</div><div class="nxr-ttl"><div class="nxr-st">'+esc(title)+'</div><div class="nxr-nm">'+esc(q)+'</div></div></div><div class="nxr-warnbox">'+esc(body)+'</div>';
+  if(!src)h+='<div class="nxr-warnbox">'+esc(ru?'Правила на этот год ещё не добавлены.':'Bu yil uchun qoidalar hali kiritilmagan.')+'</div>';
+  if(choices.length)h+='<div class="nxr-others"><small>'+esc(ru?'Возможно, вы имели в виду':'Balki quyidagilardan birini nazarda tutdingiz')+'</small><div class="nxr-chips">'+chips(choices)+'</div></div>';
+  return {html:h+officialLinks()+'</div>',kind:'nf',status:'unknown',top:null};
 }
 function splitQ(q){
-  return q.split(/[,;+\n\/]+|\s(?:va|и|and|&)\s/i).map(function(s){return s.trim();}).filter(Boolean).slice(0,6);
+  return q.split(/[,;+\n]+|\s(?:va|и|and|&)\s/i).map(function(s){return s.trim();}).filter(Boolean);
 }
 function run(q){
   var t0=(window.performance&&performance.now)?performance.now():Date.now(),t=T();
-  var parts=splitQ(q);if(!parts.length)return {html:'',nf:false,tops:[]};
+  if(q.length>2500)return {html:'<div class="nxr-warnbox">'+esc(isRu()?'Сократите запрос.':'So‘rovni qisqartiring.')+'</div>',nf:true,tops:[]};
+  var parts=window.DrugLookup.isExact(q)?[q]:splitQ(q);if(!parts.length)return {html:'',nf:false,tops:[]};
+  if(parts.length>1&&!window.DrugLookup.ready()&&parts.some(function(p){return !window.DrugLookup.isExact(p);})){
+    window.DrugLookup.warm();
+    return {html:'<div class="nxr-warnbox">'+esc(isRu()?'Справочник загружается. Уточните полное название или повторите поиск.':'Ma’lumotnoma yuklanmoqda. To‘liq nomni aniqlang yoki qidiruvni takrorlang.')+'</div>',nf:true,tops:[]};
+  }
+  if(parts.length>50)return {html:'<div class="nxr-warnbox">'+esc(isRu()?'Проверяйте не более 50 веществ за раз.':'Bir vaqtda 50 tagacha moddani tekshiring.')+'</div>',nf:true,tops:[]};
   var multi=parts.length>1,res=parts.map(function(p){return {q:p,o:one(p,multi)};});
   var html='<div class="nxr-wrap">';
   if(multi){
-    var c={red:0,mix:0,ok:0,nf:0};
-    res.forEach(function(x){var k=x.o.kind;if(k==='red')c.red++;else if(k==='blue'||k==='orange')c.mix++;else if(k==='green'||k==='amber')c.ok++;else c.nf++;});
-    html+='<div class="nxr-sum"><b>'+t.sumT+'</b><span class="s-red">🚫 '+c.red+' '+t.sP+'</span><span class="s-mix">⚠️ '+c.mix+' '+t.sC+'</span><span class="s-ok">✅ '+c.ok+' '+t.sA+'</span><span class="s-nf">🔍 '+c.nf+' '+t.sN+'</span></div>';
+    var c={always:0,competition:0,conditional:0,unknown:0};
+    res.forEach(function(x){c[x.o.status||'unknown']++;});
+    var labels=isRu()?['Запрещено всегда','Запрещено в соревновании','Условия','Не подтверждено']:
+      ['Har doim taqiqlangan','Musobaqada taqiqlangan','Shartli','Tasdiqlanmagan'];
+    html+='<div class="nxr-sum"><b>'+t.sumT+'</b><span class="s-red">🚫 '+c.always+' '+esc(labels[0])+'</span><span class="s-mix">⚠️ '+c.competition+' '+esc(labels[1])+' · '+c.conditional+' '+esc(labels[2])+'</span><span class="s-nf">🔍 '+c.unknown+' '+esc(labels[3])+'</span></div>';
+    if(res.some(function(x){return x.o.cls==='S5';})&&res.some(function(x){return x.o.cls==='S3';})){
+      html+='<div class="nxr-warnbox">'+esc(isRu()?'Для сочетания диуретиков S5 с некоторыми веществами с порогом действуют дополнительные правила WADA. Уточните их у антидопинговой организации.':'S5 diuretiklari ayrim chegaraviy moddalar bilan qo‘llanganda WADAning qo‘shimcha qoidalari bor. Antidoping tashkiloti bilan aniqlashtiring.')+'</div>';
+    }
     res.forEach(function(x){html+='<div class="nxr-part"><div class="nxr-q">«'+esc(x.q)+'»</div>'+x.o.html+'</div>';});
   }else html+=res[0].o.html;
   var ms=((window.performance&&performance.now)?performance.now():Date.now())-t0;
-  html+='<div class="nxr-foot"><span>⚡ '+(ms<1?'<1':ms.toFixed(1))+' '+t.ms+' · '+drugDB.length+' '+t.in+'</span><span>'+esc(t.src)+'</span></div></div>';
+  html+='<div class="nxr-foot"><span>⚡ '+(ms<1?'<1':ms.toFixed(1))+' '+t.ms+'</span><span>'+esc(window.DrugLookup.ready()?(isRu()?'Правила WADA и справочные данные RxNorm. Проверяйте состав препарата.':'WADA qoidalari va RxNorm ma’lumotnomasi. Dori tarkibini tekshiring.'):(isRu()?'Справочник RxNorm пока недоступен.':'RxNorm ma’lumotnomasi hozircha yuklanmagan.'))+'</span></div></div>';
   return {html:html,nf:res.every(function(x){return x.o.kind==='nf';}),tops:res.map(function(x){return x.o.top;}).filter(Boolean)};
 }
 
@@ -461,14 +491,8 @@ function setActive(n){
   for(var i=0;i<items.length;i++)items[i].classList.toggle('on',i===n);
   sugIdx=n;
 }
-var REC_KEY='nx_recent';
-function getRecent(){try{return JSON.parse(localStorage.getItem(REC_KEY)||'[]')||[];}catch(e){return [];}}
-function remember(names){
-  if(!names||!names.length)return;
-  var r=getRecent();names.forEach(function(n){r=r.filter(function(x){return x!==n;});r.unshift(n);});
-  try{localStorage.setItem(REC_KEY,JSON.stringify(r.slice(0,6)));}catch(e){}
-  paintRecent();
-}
+function getRecent(){return [];}
+function remember(names){}
 function paintRecent(){
   var box=$('#nx-recent');if(!box)return;
   var r=getRecent();
@@ -485,6 +509,7 @@ window.aiCheckDrug=function(){
 var lt=null;
 window.aiLiveSuggest=function(){
   var inp=$('#ai-drug-input');if(!inp)return;var v=inp.value;
+  var result=$('#ai-result');if(result)result.innerHTML='';
   showSug(v);clearTimeout(lt);
   if(v.trim().length>=4)lt=setTimeout(function(){var q=inp.value.trim();if(q.length>=4){hideSug();var o=run(q);$('#ai-result').innerHTML=o.html;}},450);
   else if(!v.trim())$('#ai-result').innerHTML='';
@@ -498,10 +523,16 @@ window.checkDrug=function(){
 window.smartAIDrugSearch=function(q){var r=search(q);return r.matches.map(function(m){return {drug:m.drug,score:m.score,matchedBy:m.by,isTypo:m.score<.985};});};
 
 function init(){
+  D.addEventListener('drug-lookup-ready',function(){
+    var ai=$('#ai-drug-input'), ar=$('#ai-result'), di=$('#drug-input'), dr=$('#drug-results');
+    if(ai&&ai.value.trim()&&ar&&ar.innerHTML)ar.innerHTML=run(ai.value.trim()).html;
+    if(ai&&D.activeElement===ai&&ai.value.trim())showSug(ai.value);
+    if(di&&di.value.trim()&&dr&&dr.innerHTML)window.checkDrug();
+  });
   var inp=$('#ai-drug-input');
   if(inp){
     inp.removeAttribute('oninput');inp.removeAttribute('onkeydown');
-    inp.setAttribute('autocomplete','off');inp.setAttribute('spellçeck','false');
+    inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
     inp.addEventListener('input',window.aiLiveSuggest);
     inp.addEventListener('keydown',function(e){
       var open=sugBox&&sugBox.style.display==='block'&&sugList.length;
@@ -559,7 +590,7 @@ window.NXSearch.refreshLang = function(){ try{ paintRecent(); var ai=$('#ai-drug
       aqDiv.appendChild(s);
     });
   }
-  var quickList = ['Paracetamol','Ibuprofen','Salbutamol (inhaler)','Kofein','Testosteron','EPO','Furosemid','Deksametazon (oral/IV)','Melatonin','Vitamin D','Creatine','Ostarine','Amfetamin','CBD','Psevdoefedrin'];
+  var quickList = ['Paratsetamol','Ibuprofen','Salbutamol','Kofein','Testosteron','EPO','Furosemid','Deksametazon','Melatonin','Vitamin D','Creatine','Ostarin','Amfetamin','CBD','Psevdoefedrin'];
   var qdiv = document.getElementById('quick-drugs-list');
   if (qdiv && !qdiv.children.length) {
     quickList.forEach(function(n) {
