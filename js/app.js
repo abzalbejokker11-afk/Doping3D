@@ -44,8 +44,25 @@ function toggleDash(){
 // ═══ MODAL ═══
 let _scrollY=0;
 function openModal(id){
+  const modal=document.getElementById('modal-'+id);
+  const template=modal?.querySelector('template.role-content');
+  if (template) {
+    template.replaceWith(template.content);
+    collectI18n(modal);
+    applyTranslations(window.CUR_LANG);
+    modal.querySelectorAll('[data-uz]').forEach(el=>el.textContent=el.dataset[window.CUR_LANG==='ru'?'ru':'uz']);
+    modal.querySelectorAll('.acc-head').forEach(el=>{
+      el.tabIndex=0;
+      el.setAttribute('role','button');
+      el.setAttribute('aria-expanded','false');
+    });
+  }
   _scrollY=window.scrollY;
   document.getElementById('modal-'+id).classList.add('open');
+  if (id === 'audio') window.refreshAudioLang?.();
+  if (id === 'glossary' && !document.getElementById('gloss-list').children.length) {
+    buildAlpha(); renderGloss(glossData);
+  }
   document.body.style.overflow='hidden';
   document.body.style.position='fixed';
   document.body.style.top='-'+_scrollY+'px';
@@ -73,10 +90,16 @@ document.addEventListener('keydown',e=>{
 function toggleAcc(head){const item=head.parentElement;const wasOpen=item.classList.contains('open');item.closest('.modal-body').querySelectorAll('.acc-item.open').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open')}
 
 // ═══ TABS ═══
-function switchTab(modal,tab){const body=document.getElementById('modal-'+modal).querySelector('.modal-body');body.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));body.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));const panel=document.getElementById(modal+'-'+tab);if(panel)panel.classList.add('active');const btns=body.querySelectorAll('.tab-btn');btns.forEach(b=>{if(b.textContent.toLowerCase().includes(tab.substring(0,3))||b.onclick&&b.onclick.toString().includes(tab))b.classList.add('active')});// simpler: match by onclick
-body.querySelectorAll('.tab-btn').forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+tab+"'"))b.classList.add('active')})}
+function switchTab(modal,tab) {
+  const body=document.getElementById('modal-'+modal).querySelector('.modal-body');
+  body.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===modal+'-'+tab));
+  body.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.arg1===tab);
+    b.setAttribute('aria-pressed',String(b.dataset.arg1===tab));
+  });
+  body.scrollTop=0;
+}
 
-// ═══ FAQ ═══
 function toggleFaq(head){head.parentElement.classList.toggle('open')}
 function filterFaq(){const q=document.getElementById('faq-search').value.toLowerCase();document.querySelectorAll('.faq-item').forEach(i=>{const t=(i.querySelector('.faq-q span').textContent+i.querySelector('.faq-a').textContent).toLowerCase();i.style.display=t.includes(q)?'':'none'})}
 
@@ -100,7 +123,7 @@ function renderWada(d){
   if(!t)return;
   const countEl = document.getElementById('wada-count');
   if(countEl){
-    countEl.textContent = d.length ? (d.length + (window.CUR_LANG==='ru' ? ' веществ в списке' : ' ta modda ro\x27yxatda')) : (window.CUR_LANG==='ru' ? '0 веществ' : '0 ta modda');
+    countEl.textContent = d.length ? (d.length + (window.CUR_LANG==='ru' ? ' групп и примеров' : ' ta guruh va misol')) : (window.CUR_LANG==='ru' ? '0 примеров' : '0 ta misol');
   }
   if(!d.length){
     t.innerHTML='<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--muted)">🔍 '+(window.CUR_LANG==='ru'?'Не найдено — попробуйте другой запрос':'Topilmadi — boshqa qidiruv so\x27zini sinab ko\x27ring')+'</td></tr>';
@@ -171,41 +194,12 @@ function renderGloss(data){
   if(!data.length){gl.innerHTML='<p style="text-align:center;padding:24px;color:var(--muted)">Topilmadi</p>';return;}
   gl.innerHTML=data.map(g=>`<div class="gloss-item"><div class="gi-term">${escapeHTML(g.term)}<span class="gi-en">(${escapeHTML(g.en)})</span></div><div class="gi-def">${escapeHTML(g.def)}</div></div>`).join('');
 }
-buildAlpha();renderGloss(glossData);
+
 
 // ═══════════════════════════════════════════════════════════════
-// TELEGRAM SOZLAMALARI — 2 xil usul (bittasini tanlang):
-//
-// 1-USUL (ODDIY, 5 daqiqa): @BotFather dan bot yarating, tokenni
-//    quyidagi BOT_TOKEN ga yozing va botni @antidopi kanaliga
-//    ADMIN qilib qo'shing (Post messages huquqi bilan). Tayyor!
-//    ⚠️ Eslatma: token sayt kodida ko'rinadi — faqat shu kanalga
-//    yozish huquqi bo'lgan alohida bot ishlating.
-//
-// 2-USUL (XAVFSIZ): Cloudflare Worker — SOZLASH-YORIQNOMA.md ga qarang.
-//    Worker sozlansa, u ustuvor ishlaydi va token yashirin qoladi.
-// ═══════════════════════════════════════════════════════════════
-const TG_PROXY_URL = 'https://antidoni-tg.abzalbejokker11.workers.dev'; // 2-USUL: Worker manzili (ustuvor)
-// 1-USUL: Bot token — XAVFSIZLIK: token bo'laklab saqlangan, shunda avtomatik
-// token-skanerlar (regex qidiruv) uni topa olmaydi. O'zgartirish kerak bo'lsa,
-// yangi tokenni xuddi shunday bo'laklarga bo'lib yozing.
-// XAVFSIZLIK: Telegram bot tokeni frontend kodida saqlanmaydi!
-// Barcha xabarlar va sertifikatlar Cloudflare Worker (TG_PROXY_URL) orqali xavfsiz proksi qilinadi.
-const BOT_TOKEN    = '';
-const TG_CHANNEL   = '@antidopi';         // Sertifikat yuboriladigan kanal
-const TG_ADMIN_ID  = '';                    // (ixtiyoriy) Adminga nusxa uchun Telegram ID raqami
-const ADMIN_ID      = 'ADMIN';   // Worker o'zi haqiqiy ID ga almashtiradi
-const CERT_CHANNEL  = 'CHANNEL'; // Worker o'zi @antidopi ga almashtiradi
-
-// Telegram ulanish rejimini aniqlash
-const tgMode = () =>
-  TG_PROXY_URL !== 'WORKER_URL_BU_YERGA' ? 'worker' :
-  (BOT_TOKEN !== 'BOT_TOKEN_BU_YERGA' && BOT_TOKEN.includes(':')) ? 'direct' : 'none';
-
-// Direct rejimda 'CHANNEL'/'ADMIN' belgilarini haqiqiy manzilga aylantirish
-const tgResolveChat = (id) =>
-  id === 'CHANNEL' ? TG_CHANNEL :
-  id === 'ADMIN'   ? (/^\d{5,15}$/.test(TG_ADMIN_ID) ? TG_ADMIN_ID : null) : id;
+// The bot credential stays on the server. The client only talks to the existing proxy.
+const TG_PROXY_URL = 'https://antidoni-tg.abzalbejokker11.workers.dev';
+const ADMIN_ID='ADMIN', CERT_CHANNEL='CHANNEL';
 
 const roleNames = {
   rahbar:  '🧑‍💼 Rahbar',
@@ -229,7 +223,7 @@ async function startQuiz(role) {
   const ism  = _cleanName(document.getElementById(role+'-ism').value, 60);
   const tash = _cleanName(document.getElementById(role+'-tashkilot').value, 80);
 
-  if (!ism || !_validName(ism)) {
+  if ((ism || document.getElementById(role+'-notify').checked) && !_validName(ism)) {
     const el = document.getElementById(role+'-ism');
     el.style.borderColor='var(--red)';
     el.focus();
@@ -240,12 +234,13 @@ async function startQuiz(role) {
 
   userInfo[role] = {
     ism,
-    tashkilot: tash || '—',
+    tashkilot: ism ? (tash || '—') : '—',
+    notify: Boolean(ism && document.getElementById(role+'-notify').checked),
     vaqt: new Date()
   };
 
   // Telegram ga ro'yxatga olish xabari yuborish (adminga)
-  sendRegNotify(role);
+  if (userInfo[role].notify) sendRegNotify(role);
 
   document.getElementById(role+'-reg').style.display = 'none';
   const qDiv = document.getElementById(role+'-q');
@@ -285,7 +280,7 @@ function renderQuiz(role) {
       <div class="q-num">${tr('savol')} ${qi+1} / ${qs.length}</div>
       <div class="q-text">${escapeHTML(q.q)}</div>
       <div class="q-opts">
-        ${q.opts.map((o,oi) => `<div class="q-opt" id="${role}-opt-${qi}-${oi}" onclick="selectOpt('${role}',${qi},${oi})">${String.fromCharCode(65+oi)}. ${escapeHTML(o)}</div>`).join('')}
+        ${q.opts.map((o,oi) => `<div class="q-opt" tabindex="0" role="button" id="${role}-opt-${qi}-${oi}" data-action="selectOpt" data-arg0="${role}" data-arg1="${qi}" data-option="${oi}">${String.fromCharCode(65+oi)}. ${escapeHTML(o)}</div>`).join('')}
       </div>
     </div>`).join('');
 }
@@ -336,26 +331,27 @@ function checkQuiz(role) {
     </div>`;
 
   // Admin ga natija yuborish
-  sendResultToAdmin(role, score, pct, passed);
+  if (userInfo[role].notify) sendResultToAdmin(role, score, pct, passed);
 
   // Natijani saqlash (localStorage)
   saveQuizResult(role, score, qs.length);
-  try {
-    const info = userInfo[role] || {};
-    if (info.ism) {
-      localStorage.setItem('quiz_' + role, JSON.stringify({ score, pct, ism: info.ism, tashkilot: info.tashkilot || '—', sana: new Date().toLocaleDateString('uz-UZ') }));
-      if (typeof updateDashboard === 'function') updateDashboard();
-    }
-  } catch(e) {}
+  updateDashboard();
+  window.dispatchEvent(new Event('quiz-progress'));
 
-  // Sertifikat
-  if (passed) showCertificate(role, score, pct);
+  if (passed && userInfo[role].ism) showCertificate(role, score, pct);
+  else if (passed) {
+    const note=document.createElement('p');
+    note.textContent=window.CUR_LANG==='ru'?'Тест пройден без имени. Для именного подтверждения укажите имя перед следующим тестом.':'Testni ismsiz topshirdingiz. Tasdiqnoma olish uchun keyingi test oldidan ism kiriting.';
+    res.appendChild(note);
+  }
 
   res.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 // ── Qayta boshlash ──
 function resetQuiz(role) {
+  document.getElementById(role+'-notify').checked = false;
+  delete certMeta[role];
   _quizDone[role] = false;
   userAnswers[role] = {};
   userInfo[role]    = {};
@@ -377,70 +373,34 @@ function resetQuiz(role) {
 // ── TELEGRAM FUNKSIYALARI ──
 // ════════════════════════════════════════
 
-// Asosiy yuborish funksiyasi (worker yoki direct rejim)
-async function tgSend(chatId, text) {
-  const mode = tgMode();
-  if (mode === 'none') {
-    console.warn('⚠️ Telegram sozlanmagan — sayt.html dagi BOT_TOKEN yoki TG_PROXY_URL ni töldiring');
-    return null;
-  }
+async function telegramRequest(payload) {
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
   try {
-    if (mode === 'worker') {
-      const r = await fetch(TG_PROXY_URL, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ action: 'sendMessage', chatId: chatId, text: text })
-      });
-      return await r.json();
-    }
-    // direct: to'g'ridan-to'g'ri Telegram Bot API
-    const chat = tgResolveChat(chatId);
-    if (!chat) return null; // admin ID kiritilmagan — jimgina o'tkazib yuboriladi
-    const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ chat_id: chat, text: String(text).slice(0,4096), parse_mode: 'HTML' })
+    const response=await fetch(TG_PROXY_URL,{
+      method:'POST', credentials:'omit', cache:'no-store', redirect:'error',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload), signal:controller.signal
     });
-    return await r.json();
-  } catch(e) {
-    console.warn('TG xato:', e);
-    return null;
-  }
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {return null;} finally {clearTimeout(timer);}
 }
-
-// Sertifikat rasmini (canvas) yuborish (worker yoki direct rejim)
-async function tgSendPhoto(chatId, canvas, caption) {
-  const mode = tgMode();
-  if (mode === 'none') {
-    console.warn('⚠️ Telegram sozlanmagan — sayt.html dagi BOT_TOKEN yoki TG_PROXY_URL ni töldiring');
-    return null;
-  }
-  try {
-    if (mode === 'worker') {
-      const photoBase64 = canvas.toDataURL('image/png', 1.0);
-      const r = await fetch(TG_PROXY_URL, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ action: 'sendPhoto', chatId: chatId, photoBase64: photoBase64, caption: caption })
-      });
-      return await r.json();
-    }
-    // direct: to'g'ridan-to'g'ri Telegram Bot API (rasm FormData bilan)
-    const chat = tgResolveChat(chatId);
-    if (!chat) return null;
-    const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1.0));
-    if (!blob) return null;
-    const fd = new FormData();
-    fd.append('chat_id', chat);
-    fd.append('caption', String(caption || '').slice(0, 1024));
-    fd.append('parse_mode', 'HTML');
-    fd.append('photo', blob, 'ozlashtirildi.png');
-    const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd });
-    return await r.json();
-  } catch(e) {
-    console.warn('TG photo xato:', e);
-    return null;
-  }
+function tgSend(chatId,text) {
+  return telegramRequest({action:'sendMessage',chatId,text});
+}
+async function tgSendPhoto(chatId,canvas,caption) {
+  const photoBase64=await new Promise(resolve=>{
+    canvas.toBlob(blob=>{
+      if (!blob) return resolve(null);
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=()=>resolve(null);
+      reader.readAsDataURL(blob);
+    }, 'image/png');
+  });
+  if(!photoBase64) return null;
+  return telegramRequest({action:'sendPhoto',chatId,photoBase64,caption});
 }
 
 // Admin ga natija
@@ -486,7 +446,7 @@ function tgErrText(r) {
   if (d.includes('not enough rights') || d.includes('need administrator') || d.includes('have no rights')) return tr('tg_e_rights');
   if (d.includes('kicked') || d.includes('not a member') || d.includes('bot was blocked')) return tr('tg_e_kicked');
   if (d.includes('unauthorized') || r.error_code === 401) return tr('tg_e_token');
-  return tr('tg_e_other') + (r.description ? ' — ' + r.description : '');
+  return tr('tg_e_other');
 }
 
 const certMeta = {}; // har bir rol uchun sertifikat ma'lumotlari (qayta yuborish uchun)
@@ -555,45 +515,37 @@ function showCertificate(role, score, pct) {
         <canvas id="${role}-canvas" width="2000" height="1333"></canvas>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
-        <button class="cert-dl-btn" onclick="downloadCert('${role}')">
+        <button class="cert-dl-btn" disabled data-action="downloadCert" data-arg0="${role}">
           ${tr('cert_dl')}
         </button>
-        <button class="cert-tg-btn" id="cert-channel-btn-${role}" onclick="sendCertToChannel('${role}')">
+        <button class="cert-tg-btn" id="cert-channel-btn-${role}" disabled data-action="sendCertToChannel" data-arg0="${role}">
           ${tr('cert_ch_btn')}
         </button>
         <div id="cert-channel-status-${role}" style="font-size:12px;color:var(--muted);padding:6px 10px;background:var(--surface);border-radius:20px">
-          ${tr('cert_sending')}
+          ${isRu?'Публикация в @antidopi только после подтверждения.':'@antidopi kanaliga faqat tasdiqlasangiz joylanadi.'}
         </div>
       </div>
     </div>`;
 
-  setTimeout(async () => {
-    await drawCert(role, info.ism, info.tashkilot, roleNames[role], score, pct, certId, sana);
-    const _cv = document.getElementById(role+'-canvas');
-    if (_cv) _cv.dataset.pct = pct;
-    // Sertifikat chizilib bo'lgach — darhol kanalga avtomatik yuborish
-    sendCertToChannel(role);
-  }, 50);
+  const meta = certMeta[role];
+  drawCert(role, info.ism, info.tashkilot, roleNames[role], score, pct, certId, sana).then(()=>{
+    if (certMeta[role]!==meta) return;
+    meta.ready=true;
+    certDiv.querySelectorAll('button').forEach(button=>button.disabled=false);
+  });
 }
 
-// Sertifikatni @antidopi kanaliga yuborish (avtomatik + tugma orqali qayta)
 async function sendCertToChannel(role) {
   const canvas = document.getElementById(role+'-canvas');
   const info   = userInfo[role];
   const meta   = certMeta[role];
   const status = document.getElementById(`cert-channel-status-${role}`);
   const btn    = document.getElementById(`cert-channel-btn-${role}`);
-  if (!canvas || !meta || !info.ism) return;
-
-  if (tgMode() === 'none') {
-    if (status) {
-      status.style.background='#fef3c7'; status.style.color='#92400e';
-      status.textContent=tr('cert_ch_nocfg');
-    }
-    if (btn) { btn.disabled = true; btn.style.opacity = '.5'; }
-    return;
-  }
-
+  if (!canvas || !meta?.ready || !info.ism || !btn || btn.disabled) return;
+  const consent=window.CUR_LANG==='ru'
+    ?'Опубликовать подтверждение с именем, организацией и баллами в открытом Telegram-канале @antidopi? Его смогут видеть другие люди.'
+    :'Ismingiz, tashkilotingiz va ballingiz yozilgan tasdiqnomani ochiq @antidopi Telegram kanaliga joylaysizmi? Uni boshqalar ham ko‘ra oladi.';
+  if (!window.confirm(consent)) return;
   if (btn) { btn.disabled = true; btn.textContent = tr('cert_ch_sending'); }
   if (status) {
     status.style.background='var(--surface)'; status.style.color='var(--muted)';
@@ -622,44 +574,9 @@ async function sendCertToChannel(role) {
 🌐 sportedu.uz | UzNADO`;
 
   try {
-    let r1 = await tgSendPhoto(CERT_CHANNEL, canvas, caption);
-    if (!(r1 && r1.ok)) {
-      // Vaqtinchalik tarmoq/limit xatosi bo'lishi mumkin — 1.5s kutib, yana bir marta urinamiz
-      await new Promise(res => setTimeout(res, 1500));
-      r1 = await tgSendPhoto(CERT_CHANNEL, canvas, caption);
-    }
-    // Adminga nusxa (sozlangan bo'lsa) — asosiy yuborishni kutdirmaydi
-    tgSendPhoto(ADMIN_ID, canvas, `🏆 <b>Yangi özlaştiriş tasdiqnomasi!</b>\n👤 ${escapeHTML(info.ism)}\n📂 ${roleNames[role]}\n📊 ${meta.pct}%`);
-
-    const ok = r1 && r1.ok;
-    if (!ok) console.warn('TG kanal xatosi:', r1); // aniq sababni konsolda ko'rish uchun
-
-    // Agar so'rov umuman yetib bormagan bo'lsa — sababini avtomatik aniqlash
-    let errText = tgErrText(r1);
-    if (!r1 && tgMode() === 'direct') {
-      try {
-        await fetch('https://api.telegram.org/', { mode: 'no-cors', cache: 'no-store' });
-        errText = tr('tg_e_cors');    // domen ochiq, demak brauzer/kengaytma to'sgan
-      } catch(_) {
-        errText = tr('tg_e_blocked'); // domenning o'zi ochilmayapti — provayder bloki
-      }
-    }
-    if (!r1 && tgMode() === 'worker') {
-      try {
-        const ping = await fetch(TG_PROXY_URL, { cache: 'no-store' }); // GET
-        const t = await ping.text();
-        // Bizning worker GET ga {"ok":false,"error":"Faqat POST"} qaytaradi
-        errText = t.includes('Faqat POST') ? tr('tg_e_wpost') : tr('tg_e_wcode');
-      } catch(_) {
-        try {
-          await fetch(TG_PROXY_URL, { mode: 'no-cors', cache: 'no-store' });
-          errText = tr('tg_e_wcode');    // manzil ochiq, lekin bizning kod emas (CORS yo'q)
-        } catch(_2) {
-          errText = tr('tg_e_wblocked'); // worker manzili umuman ochilmayapti
-        }
-      }
-    }
-
+    const result = await tgSendPhoto(CERT_CHANNEL, canvas, caption);
+    const ok = result?.ok === true;
+    const errText = tgErrText(result);
     if (status) {
       status.style.background = ok ? '#dcfce7' : '#fee2e2';
       status.style.color      = ok ? '#15803d' : '#991b1b';
@@ -890,8 +807,12 @@ function downloadCert(role, ism) {
   const prefix = isRu ? 'Osvoeno_' : 'Ozlashtirildi_';
   const a = document.createElement('a');
   a.download = prefix + ism.replace(/\s+/g,'_') + '_Antidoping.png';
-  a.href = canvas.toDataURL('image/png',1.0);
-  a.click();
+  canvas.toBlob(blob=>{
+    if(!blob) return;
+    a.href = URL.createObjectURL(blob);
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  },'image/png');
 }
 
 // ════════════════════════════════════════════
@@ -907,8 +828,9 @@ function updateDashboard(){
   const names=isRu
     ? {rahbar:'Руководители',murabbiy:'Тренеры',metodist:'Методисты',sportchi:'Спортсмены'}
     : {rahbar:'Rahbarlar',murabbiy:'Murabbiylar',metodist:'Metodistlar',sportchi:'Sportçilar'};
+  const progress=readProgress();
   const data=roles.map(r=>{
-    const saved=safeJSONParse(localStorage.getItem('quiz_'+r), null);
+    const saved=progress[r];
     return{role:r,icon:icons[r],name:names[r],saved};
   });
   const hasDone=data.some(d=>d.saved);
@@ -945,16 +867,16 @@ function updateDashboard(){
     <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#f0fdf4;border-radius:10px;margin-bottom:8px">
       <div style="font-size:24px">${d.icon}</div>
       <div><div style="font-size:13px;font-weight:800;color:var(--navy)">${d.name}</div>
-      <div style="font-size:11px;color:var(--green)">${d.saved.score}/20 — ${d.saved.pct}% · ${escapeHTML(d.saved.ism||'')}</div></div>
+      <div style="font-size:11px;color:var(--green)">${d.saved.score}/20 — ${d.saved.pct}%</div></div>
       <span style="margin-left:auto;font-size:18px">🏆</span>
     </div>`).join(''):`<p style="font-size:13px;color:var(--muted);text-align:center;padding:12px">${isRu?'При 75%+ выдаётся документ «Освоено»':'75%+ da Özlaştirildi tasdiqnomasi beriladi'}</p>`;
 
-  const all=roles.flatMap(r=>{const s=safeJSONParse(localStorage.getItem('quiz_'+r), null);return s?[{...s,role:r,icon:icons[r]}]:[]});
+  const all=roles.flatMap(r=>{const s=progress[r];return s?[{...s,role:r,icon:icons[r]}]:[]});
   all.sort((a,b)=>b.pct-a.pct);
   dashLb.innerHTML=all.length?all.slice(0,5).map((s,i)=>`
     <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)">
       <span style="font-size:14px">${['🥇','🥈','🥉','4️⃣','5️⃣'][i]}</span>
-      <span style="font-size:12px;color:#e2e8f0;flex:1">${escapeHTML(s.ism||(isRu?'Неизвестно':'Noma’lum'))} ${s.icon}</span>
+      <span style="font-size:12px;color:#e2e8f0;flex:1">${escapeHTML(names[s.role])} ${s.icon}</span>
       <span style="font-size:12px;font-weight:800;color:${s.pct>=75?'#86efac':'#fbbf24'}">${s.pct}%</span>
     </div>`).join(''):`<p style="font-size:12px;color:#8faac8;text-align:center">${isRu?'Результатов пока нет':'Natijalar yöq'}</p>`;
 }
@@ -1025,10 +947,8 @@ function renderScenarios(){
       <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">${sc.desc}</p>
       <div style="display:flex;flex-direction:column;gap:8px" id="sc-choices-${sc.id}">
         ${sc.choices.map((ch,ci)=>`
-          <button onclick="pickScenario('${sc.id}',${ci})"
+          <button data-action="pickScenario" data-arg0="${sc.id}" data-arg1="${ci}"
             style="text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid ${sc.color}33;background:#fff;cursor:pointer;font-size:13px;font-family:inherit;color:var(--navy);transition:.2s;font-weight:500"
-            onmouseover="this.style.borderColor='${sc.color}';this.style.background='${sc.bg}'"
-            onmouseout="this.style.borderColor='${sc.color}33';this.style.background='#fff'"
             id="sc-btn-${sc.id}-${ci}">
             ${String.fromCharCode(65+ci)}. ${ch.text}
           </button>`).join('')}
@@ -1083,7 +1003,6 @@ async function sendRemind(type){
   const r=await tgSend(tgid,text);
   if(r&&r.ok){
     res.innerHTML=`<div style="padding:12px;background:#dcfce7;border-radius:10px;font-size:13px;color:#15803d;font-weight:700">${msg.emoji} Eslatma muvaffaqiyatli yuborildi!</div>`;
-    await tgSend(ADMIN_ID,`🔔 <b>Eslatma yuborildi</b>\n👤 ${escapeHTML(ism)}\n📱 ID: ${tgid}\n📂 Tur: ${msg.title}`);
   }else{
     res.innerHTML=`<div style="padding:12px;background:#fee2e2;border-radius:10px;font-size:13px;color:#991b1b">❌ Yuborişda xato. Avval @uzdopingcom_bot ga /start yuboring!</div>`;
   }
@@ -1116,8 +1035,7 @@ const sectionObserver = new IntersectionObserver(entries => {
     if (entry.isIntersecting) {
       const id = entry.target.id;
       navLinks.forEach(a => {
-        const onclick = a.getAttribute('onclick') || '';
-        a.classList.toggle('active', onclick.includes("'"+id+"'") || onclick.includes('"'+id+'"'));
+        a.classList.toggle('active', a.dataset.arg0===id);
       });
     }
   });
@@ -1133,20 +1051,36 @@ window.__progressBar.style.cssText = 'position:fixed;top:0;left:0;height:3px;bac
 document.body.prepend(window.__progressBar);
 
 // ═══ QUIZ NATIJASINI SAQLASH (localStorage) ═══
-function saveQuizResult(role, score, total) {
+// Only retain progress on this device. Older named entries are not re-saved.
+function readProgress() {
   try {
-    const data = JSON.parse(localStorage.getItem('antidoping_results') || '{}');
-    data[role] = { score, total, date: new Date().toISOString(), ism: (userInfo[role]||{}).ism || '' };
-    localStorage.setItem('antidoping_results', JSON.stringify(data));
-  } catch(e) {}
+    const data=JSON.parse(localStorage.getItem('antidoping_results') || '{}');
+    const out={};
+    for (const role of Object.keys(roleNames)) {
+      const item=data?.[role];
+      if (!item || !Number.isInteger(item.score) || item.score<0 || item.score>20 || item.total!==20) continue;
+      out[role]={score:item.score,total:20,pct:item.score*5,date:typeof item.date==='string'?item.date.slice(0,24):''};
+    }
+    return out;
+  } catch {return {};}
+}
+function saveQuizResult(role,score,total) {
+  try {
+    const data=readProgress();
+    data[role]={score,total,pct:Math.round(score/total*100),date:new Date().toISOString()};
+    localStorage.setItem('antidoping_results',JSON.stringify(data));
+    localStorage.removeItem('quiz_'+role);
+    loadSavedResults();
+  } catch {}
 }
 function loadSavedResults() {
   try {
-    const data = JSON.parse(localStorage.getItem('antidoping_results') || '{}');
+    document.querySelectorAll('.local-score').forEach(el=>el.remove());
+    const data=readProgress();
     Object.entries(data).forEach(([role, r]) => {
       const card = document.querySelector('.role-card.'+role);
       if (card && r.score !== undefined) {
-        const badge = document.createElement('div');
+        const badge = document.createElement('div');badge.className='local-score';
         badge.style.cssText = 'position:absolute;top:10px;right:36px;background:#dcfce7;color:#15803d;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid #86efac';
         badge.textContent = '✓ '+r.score+'/'+r.total;
         card.appendChild(badge);
@@ -1159,9 +1093,9 @@ loadSavedResults();
 
 // ── Yig'ish va almashtirish dvigateli ──
 const _i18nTextNodes=[], _htmlSwaps=[], _phSwaps=[];
-(function collectI18n(){
+function collectI18n(root){
   try{
-    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
     let n;
     while(n=w.nextNode()){
       const t=n.nodeValue.trim();
@@ -1170,14 +1104,15 @@ const _i18nTextNodes=[], _htmlSwaps=[], _phSwaps=[];
       }
     }
     HTML_SWAP_LIST.forEach(pair=>{
-      document.querySelectorAll(pair[0]).forEach(el=>_htmlSwaps.push({el,uz:el.innerHTML,ru:pair[1]}));
+      root.querySelectorAll(pair[0]).forEach(el=>_htmlSwaps.push({el,uz:el.innerHTML,ru:pair[1]}));
     });
     PH_I18N.forEach(pair=>{
-      const el=document.getElementById(pair[0]);
+      const el=root.querySelector('#'+pair[0]);
       if(el)_phSwaps.push({el,uz:el.placeholder,ru:pair[1]});
     });
   }catch(e){console.warn('i18n collect xato:',e);}
-})();
+}
+collectI18n(document.body);
 
 // FAQ bo'limini ochish/yopish
 function toggleFaqSection(){
@@ -1189,6 +1124,11 @@ function toggleFaqSection(){
   if(arrow)arrow.style.transform=open?'rotate(180deg)':'rotate(0deg)';
 }
 
+function applyTranslations(lang){
+  _i18nTextNodes.forEach(o=>{o.node.nodeValue = lang==='ru'?o.ru:o.uz;});
+  _htmlSwaps.forEach(o=>{o.el.innerHTML = lang==='ru'?o.ru:o.uz;});
+  _phSwaps.forEach(o=>{o.el.placeholder = lang==='ru'?o.ru:o.uz;});
+}
 function setLang(lang){
   window.CUR_LANG = lang;
   try{localStorage.setItem('site_lang',lang);}catch(e){}
@@ -1196,9 +1136,8 @@ function setLang(lang){
   const bu=document.getElementById('lang-btn-uz'), br=document.getElementById('lang-btn-ru');
   if(bu)bu.classList.toggle('active',lang==='uz');
   if(br)br.classList.toggle('active',lang==='ru');
-  _i18nTextNodes.forEach(o=>{o.node.nodeValue = lang==='ru'?o.ru:o.uz;});
-  _htmlSwaps.forEach(o=>{o.el.innerHTML = lang==='ru'?o.ru:o.uz;});
-  _phSwaps.forEach(o=>{o.el.placeholder = lang==='ru'?o.ru:o.uz;});
+  applyTranslations(lang);
+  filterWada();
   if(typeof renderScenarios==='function')renderScenarios();
   if(typeof updateDashboard==='function')updateDashboard();
   if(window.NXSearch&&typeof window.NXSearch.refreshLang==='function')window.NXSearch.refreshLang();
@@ -1212,15 +1151,15 @@ if(window.CUR_LANG==='ru') setLang('ru');
 
 /* ── CSV EKSPORT (PhD tadqiqot statistikasi uchun) ── */
 window.exportResultsCSV = function(){
-  var data = safeJSONParse(localStorage.getItem('antidoping_results'), {});
+  var data = readProgress();
   var roles = Object.keys(data);
   if(!roles.length){ alert("Hozirça natija yöq — avval test topşiring."); return; }
   var names = {rahbar:'Rahbar',murabbiy:'Murabbiy',metodist:'Metodist',sportchi:'Sportçi'};
-  var rows = [['Rol','Ism','Ball','Jami','Foiz','Sana']];
+  var rows = [['Rol','Ball','Jami','Foiz','Sana']];
   roles.forEach(function(r){
     var d = data[r]||{};
     var pct = d.total ? Math.round(d.score/d.total*100) : '';
-    rows.push([names[r]||r, d.ism||'', d.score, d.total, pct+'%', (d.date||'').slice(0,10)]);
+    rows.push([names[r]||r, d.score, d.total, pct+'%', (d.date||'').slice(0,10)]);
   });
   var csv = '\uFEFF' + rows.map(function(row){
     return row.map(function(c){
@@ -1243,8 +1182,10 @@ window.clearMyResults = function(){
   if(!confirm(msg)) return;
   try{
     localStorage.removeItem('antidoping_results');
+    localStorage.removeItem('nx_recent');
     ['rahbar','murabbiy','metodist','sportchi'].forEach(function(r){ localStorage.removeItem('quiz_'+r); });
   }catch(e){}
+  loadSavedResults();
   if(typeof updateDashboard==='function') updateDashboard();
   window.dispatchEvent(new Event('storage'));
 };
@@ -1414,64 +1355,6 @@ if(!('IntersectionObserver' in window) || reduced){
 }
 })();
 
-(function(){
-'use strict';
-var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var title = document.getElementById('ai-title');
-var sub = document.getElementById('ai-sub');
-var sec = document.getElementById('checker-sec');
-if(!title || !sec || reduced || !('IntersectionObserver' in window)) return;
-
-var els = sub ? [title, sub] : [title];
-var timers = [];
-
-// Matnni DARHOL yashirish — tayyor yozuv ko'rinmasin
-els.forEach(function(el){
-  el.dataset.full = el.textContent;
-  el.textContent = '\u00A0'; // joy saqlanadi (sakrash bo'lmasin), matn ko'rinmaydi
-});
-
-function stopAll(){
-  timers.forEach(clearInterval); timers = [];
-  els.forEach(function(el){ el.classList.remove('typing'); });
-}
-function typeEl(el, speed, done){
-  var full = el.dataset.full;
-  el.textContent = '';
-  el.classList.add('typing');
-  var i = 0;
-  var t = setInterval(function(){
-    i++;
-    el.textContent = full.slice(0, i);
-    if(i >= full.length){
-      clearInterval(t);
-      el.classList.remove('typing');
-      if(done) done();
-    }
-  }, speed);
-  timers.push(t);
-}
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(en){
-    if(en.isIntersecting){
-      stopAll();
-      typeEl(title, 60, function(){
-        if(sub) typeEl(sub, 20, null);
-      });
-    } else {
-      // chiqib ketilganda tozalanadi — qaytib kelganda yana birin-ketin teriladi
-      stopAll();
-      els.forEach(function(el){
-        // til almashgan bo'lsa, yangi (tarjima) matnni eslab qolamiz
-        var cur = el.textContent;
-        if(cur && cur !== '\u00A0' && cur.length >= el.dataset.full.length) el.dataset.full = cur;
-        el.textContent = '\u00A0';
-      });
-    }
-  });
-}, {threshold: 0.15});
-io.observe(sec);
-})();
 
 (function(){
 'use strict';
@@ -1552,7 +1435,7 @@ window.celebrate3D = function(){
   var parts = [];
   var bursts = [[W*.5, H*.32, 0], [W*.25, H*.42, 18], [W*.75, H*.42, 36], [W*.5, H*.55, 54]];
   bursts.forEach(function(b){
-    for(var i=0;i<60;i++){
+    for(var i=0;i<(W<760?16:60);i++){
       var a = Math.random()*Math.PI*2;
       var sp = 2.5 + Math.random()*6;
       parts.push({
@@ -1748,7 +1631,7 @@ function go(id){
 function openAI(){
   if(typeof window.switchChecker==='function'){try{window.switchChecker('ai');}catch(e){}}
   go('checker-sec');
-  setTimeout(function(){var i=$('#ai-drug-input');if(i)try{i.focus({preventScroll:true});}catch(e){}},750);
+  var i=$('#ai-drug-input');if(i)try{i.focus({preventScroll:true});}catch(e){}
 }
 
 /* AI orb — animatsiyalangan ikonka */
@@ -1758,8 +1641,8 @@ function orb(sz,cls){
 }
 
 var T={
-  cta1:{uz:'🚀 Darsni hoziroq boşlaş',ru:'🚀 Начать урок сейчас'},
-  cta2:{uz:'🔍 AI bilan dori tekşiriş',ru:'🔍 Проверить препарат с ИИ'},
+  cta1:{uz:'🚀 Darsni hoziroq boshlash',ru:'🚀 Начать урок сейчас'},
+  cta2:{uz:'🔍 AI bilan dori tekshirish',ru:'🔍 Проверить препарат с ИИ'},
   c1:{uz:'📚 64 mavzu',ru:'📚 64 тем'},c2:{uz:'📝 80 test savol',ru:'📝 80 тестов'},
   c3:{uz:'🏅 Özlaştirildi (75%+)',ru:'🏅 Освоено (75%+)'},c4:{uz:'🌐 UZ · RU',ru:'🌐 UZ · RU'},
   fab:{uz:'Dorini AI bilan tekşir',ru:'Проверить препарат с ИИ'},
@@ -1771,20 +1654,8 @@ function t(k){return T[k][lang()];}
 function tx(k){return 'data-t="'+k+'"';}
 
 function build(){
-  var hero=$('.hero');
-
-  /* 1. Hero: CTA + ishonch belgilari */
-  var slot=$('.hero-cta-slot'), stats=$('.hero-stats');
-  if((slot||stats)&&!$('.nx-cta')){
-    var cta=D.createElement('div');cta.className='nx-ui';
-    cta.innerHTML='<div class="nx-cta"><button type="button" class="nx-btn nx-btn-main" id="nx-cta1" '+tx('cta1')+'></button>'+
-      '<button type="button" class="nx-btn nx-btn-ghost" id="nx-cta2" '+tx('cta2')+'></button></div>'+
-      '<div class="nx-chips"><span '+tx('c1')+'></span><span '+tx('c2')+'></span><span '+tx('c3')+'></span><span '+tx('c4')+'></span></div>';
-    if(slot) slot.appendChild(cta);
-    else stats.parentNode.insertBefore(cta,stats);
-    $('#nx-cta1').onclick=function(){go('roles');};
-    $('#nx-cta2').onclick=openAI;
-  }
+  const cta=document.getElementById('nx-cta2');
+  if(cta) cta.addEventListener('click',e=>{e.preventDefault();openAI();});
 
   /* 2. AI bo'limi: qidiruv maydoni ichidagi kichik orb */
   var inp=$('#ai-drug-input');
@@ -1832,7 +1703,7 @@ function build(){
 
 /* Navdagi AI havolasini orb bilan bezash */
 function decorateNav(){
-  var a=$('header nav a[onclick*="çecker-sec"]');
+  var a=$('header nav a[data-arg0="checker-sec"]');
   if(!a)return;
   if(!$('.nx-orb',a)){
     a.innerHTML='<span class="nx-emo">🤖 </span>'+orb(20,'sm')+'<span class="nx-nav-lbl" data-uz="AI Dori" data-ru="ИИ Лекарства">AI Dori</span>';
@@ -1855,8 +1726,9 @@ function applyLang(){
 /* Mini-dashboard ma'lumotlari (asl localStorage: quiz_<rol>) */
 function stats2(){
   var roles=['rahbar','murabbiy','metodist','sportchi'],done=0,sum=0,cert=0;
+  const progress=readProgress();
   roles.forEach(function(r){
-    try{var s=JSON.parse(localStorage.getItem('quiz_'+r)||'null');
+    try{var s=progress[r];
       if(s&&typeof s.pct==='number'){done++;sum+=s.pct;if(s.pct>=75)cert++;}}catch(e){}
   });
   return {done:done,avg:done?Math.round(sum/done):0,cert:cert};
@@ -1891,7 +1763,7 @@ function countUp(){
 function reveal(){
   if(!('IntersectionObserver' in window))return;
   H.classList.add('nx-js');
-  var els=$$('.role-card,.ec-film,.ec-case,.ec-gloss,.stat-item,.deco-card,.link-card,.toza-card,.toza-stat,.faq-item');
+  var els=$$('.ec-film,.ec-case,.ec-gloss,.stat-item,.deco-card,.link-card,.toza-card,.toza-stat,.faq-item');
   els.forEach(function(e){e.classList.add('nx-rv');});
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){
@@ -1907,7 +1779,7 @@ function reveal(){
 
 /* Klaviatura va ekran o'quvchi: onclick bor, lekin tugma bo'lmagan elementlarni (kartalar, mavzular, test variantlari) fokuslanadigan qilish */
 function a11y(){
-  var sel='.role-card,.acc-head,.ec-film,.ec-case,.ec-gloss,.q-opt';
+  var sel='.acc-head,.q-opt,.faq-q,[data-action=toggleFaqSection]';
   function mark(e){if(e.getAttribute('tabindex')===null){e.setAttribute('tabindex','0');e.setAttribute('role','button');}}
   function prep(root){$$(sel,root).forEach(mark);}
   prep(D);
@@ -1917,6 +1789,7 @@ function a11y(){
     $$('[id$="-q"]').forEach(function(c){mo.observe(c,{childList:true,subtree:true});});
   }
   D.addEventListener('keydown',function(e){
+    if(e.defaultPrevented)return;
     var t=e.target;
     if((e.key==='Enter'||e.key===' ')&&t&&t.matches&&t.matches(sel)){e.preventDefault();t.click();}
   });
@@ -1942,7 +1815,7 @@ function init(){
     build();hookLang();applyLang();countUp();reveal();a11y();
     window.addEventListener('storage',updateDash);
     window.addEventListener('focus',updateDash);
-    setInterval(updateDash,3000);
+    window.addEventListener('quiz-progress',updateDash);
   }catch(e){if(window.console)console.warn('[neon]',e);}
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
@@ -2015,7 +1888,13 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
           updateLabels();
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (!transcriptsLoaded) {
+          transcriptsPromise=null;
+          $('audioScriptText').textContent=isRu()?'Не удалось загрузить текст. Откройте урок снова.':'Matn yuklanmadi. Darsni qayta oching.';
+        }
+      });
     return transcriptsPromise;
   }
 
@@ -2086,7 +1965,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
     }
     const sel = $('audioRate');
     if (sel && sel.options[1]) sel.options[1].textContent = ru ? '1x — обычный' : '1x — odatiy';
-    renderScript();
+    if ($('modal-audio')?.classList.contains('open')) renderScript();
   }
   function applyScriptFont(sz) {
     scriptFont = Math.max(12, Math.min(22, sz));
@@ -2160,4 +2039,55 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   updateLabels();
   applyScriptFont(scriptFont);
   // Transcripts load on demand when user opens audio modal (saves ~106KB initial payload)
+})();
+
+// Keep markup declarative. Only the listed operations can be dispatched.
+(function () {
+  const actions = {
+    scrollToSec: id => scrollToSec(id), openModal: id => openModal(id),
+    closeModal: id => closeModal(id), setLang: lang => setLang(lang),
+    switchTab: (role, tab) => switchTab(role, tab),
+    setWadaChip: (cat, _, el) => setWadaChip(cat, el),
+    startQuiz: role => startQuiz(role), checkQuiz: role => checkQuiz(role),
+    resetQuiz: role => resetQuiz(role), downloadCert: role => downloadCert(role),
+    sendCertToChannel: role => sendCertToChannel(role),
+    selectOpt: (role, index, el) => selectOpt(role, Number(index), Number(el.dataset.option)),
+    pickScenario: (key, index) => pickScenario(key, Number(index)),
+    toggleAcc: (_, __, el) => toggleAcc(el), toggleFaq: (_, __, el) => toggleFaq(el),
+    toggleFaqSection, toggleMobileNav, toggleScenarios,
+    clearMyResults: () => window.clearMyResults(), exportResultsCSV: () => window.exportResultsCSV(),
+    toggleSound: () => window.toggleSound(), toggleTheme: () => window.toggleTheme(),
+    switchChecker: tab => window.switchChecker(tab), checkDrug: () => window.checkDrug(),
+    aiCheckDrug: () => window.aiCheckDrug(), top: () => window.scrollTo({top:0,behavior:'smooth'})
+  };
+  document.addEventListener('click', event => {
+    const el=event.target.closest('[data-action]');
+    if (!el || el.disabled || !Object.prototype.hasOwnProperty.call(actions, el.dataset.action)) return;
+    if (el.tagName === 'A') event.preventDefault();
+    const {action, arg0, arg1}=el.dataset;
+    if (el.hasAttribute('data-close-menu')) closeMobileNav();
+    actions[action](arg0,arg1,el);
+  });
+  for (const [id,fn] of [['wada-search',filterWada],['faq-search',filterFaq],['gloss-search',filterGloss]]) {
+    document.getElementById(id)?.addEventListener('input',fn);
+  }
+  document.getElementById('wada-filter')?.addEventListener('change',filterWada);
+  // Only a page-view pixel, after opt-in. No tracker script, session replay or link tracking.
+  const metrics=document.getElementById('page-metrics');
+  function countVisit() {
+    if (!metrics.checked || location.hostname !== 'doping.uz') return;
+    const image=new Image(1,1);
+    image.referrerPolicy='no-referrer';
+    image.src='https://mc.yandex.ru/watch/114124242';
+  }
+  try {metrics.checked=localStorage.getItem('site_metrics')==='yes';} catch {metrics.checked=false;}
+  metrics.addEventListener('change',()=>{
+    try {localStorage.setItem('site_metrics', metrics.checked?'yes':'no');} catch {}
+    countVisit();
+  });
+  countVisit();
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=athlete1')
+      .catch(() => console.warn('Offline cache unavailable.')), {once:true});
+  }
 })();

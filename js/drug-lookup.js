@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   var scriptUrl = document.currentScript && document.currentScript.src;
-  var indexUrl = new URL('rxnorm-index.json?v=20261228_search2', scriptUrl || location.href).href;
-  var productsUrl = new URL('local-products.json?v=20261228_search2', scriptUrl || location.href).href;
+  var indexUrl = new URL('rxnorm-index.json?v=athlete1', scriptUrl || location.href).href;
+  var productsUrl = new URL('local-products.json?v=athlete1', scriptUrl || location.href).href;
   var sources = {
     2026: 'https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf',
     2027: 'https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_26_august_2026_2.pdf'
@@ -34,6 +34,15 @@
     ['Anastrozol','Анастрозол','anastrozole','S4','always'],
     ['Klomifen','Кломифен','clomifene|clomiphene','S4','always'],
     ['Tamoksifen','Тамоксифен','tamoxifen','S4','always'],
+    ['Insulin','Инсулин','insulin','S4','always'],
+    ['Kardarin','Кардарин','cardarine|gw501516|gw 501516','S4','always'],
+    ['Terbutalin','Тербуталин','terbutaline','S3','always'],
+    ['Vilanterol','Вилантерол','vilanterol','S3','conditional'],
+    ['Amfetamin','Амфетамин','amfetamine|amphetamine','S6','competition'],
+    ['Katin','Катин','cathine','S6','conditional'],
+    ['Efedrin','Эфедрин','ephedrine','S6','conditional'],
+    ['Metilefedrin','Метилэфедрин','methylephedrine','S6','conditional'],
+    ['Psevdoefedrin','Псевдоэфедрин','pseudoephedrine|psevdoefedrin','S6','conditional'],
     ['Modafinil','Модафинил','modafinil','S6','competition'],
     ['Metilfenidat','Метилфенидат','methylphenidate','S6','competition'],
     ['Tramadol','Трамадол','tramadol','S7','competition'],
@@ -78,8 +87,8 @@
     return Array.from(out);
   }
   function register(name, ru, aliases, cls, mode, kind, id) {
-    var names = [name, ru].concat(aliases || []).filter(Boolean);
-    var keys = Array.from(new Set(names.map(normalize).filter(Boolean)));
+    var keys = (!ru && !aliases.length) ? [normalize(name)] :
+      Array.from(new Set([name, ru].concat(aliases).filter(Boolean).map(normalize).filter(Boolean)));
     var index = records.length;
     records.push({name:name, ru:ru || name, keys:keys, cls:cls || '', mode:mode || 'unknown', kind:kind, id:id || ''});
     keys.forEach(function (key) {
@@ -98,6 +107,7 @@
     ['Tsetirizin','Цетиризин','cetirizine','20610'],
     ['Loratadin','Лоратадин','loratadine','28889'],
     ['Omeprazol','Омепразол','omeprazole','7646'],
+    ['Kofein','Кофеин','caffeine','1886'],
     ['Flukonazol','Флуконазол','fluconazole','4450']
   ].forEach(function (r) { register(r[0], r[1], r[2].split('|'), '', 'unknown', 'reference', r[3]); });
   function warm() {
@@ -122,15 +132,17 @@
       if (!loaded && data && Array.isArray(data.entries)) return new Promise(function (resolve) {
         var pos = 0;
         function chunk() {
-          var end = Math.min(pos + 400, data.entries.length);
+          var start = Date.now();
+          var end = Math.min(pos + 1200, data.entries.length);
           for (; pos < end; pos++) {
+            if (pos % 64 === 0 && Date.now()-start >= 9) break;
             var e = data.entries[pos];
             if (!Array.isArray(e) || !e[0] || !e[1] || !['IN','BN'].includes(e[2])) continue;
             // Keep one ingredient record for each reviewed rule or synonym.
             if (e[2] === 'IN' && (exact.get(normalize(e[0])) || []).some(function (i) {
               return ['rule','reference'].includes(records[i].kind);
             })) continue;
-        register(e[0], '', [], '', 'unknown', e[2], String(e[1]));
+            register(e[0], '', [], '', 'unknown', e[2], String(e[1]));
           }
           if (pos < data.entries.length) setTimeout(chunk, 0);
           else { loaded = true; resolve(); }
@@ -158,16 +170,17 @@
   }
   function find(query) {
     var q = normalize(query);
-    if (!q || q.length > 120) return {exactRule:null, matches:[]};
+    if (!q || q.length > 180) return {exactRule:null, matches:[]};
     var hits = exact.get(q) || [];
     var ruleHits = hits.filter(function (i) { return records[i].kind === 'rule'; });
     // Only an exact, unambiguous ingredient rule can produce a WADA result.
-    var exactRule = ruleHits.length === 1 ? records[ruleHits[0]] : null;
+    const hasUnparsedText = /[^a-zа-яёўқғҳ0-9\sʼʻ‘’'.\-]/i.test(String(query).normalize('NFKC'));
+    var exactRule = !hasUnparsedText && ruleHits.length === 1 ? records[ruleHits[0]] : null;
     var productHits = hits.filter(function (i) { return records[i].kind === 'product'; });
     var refHits = hits.filter(function (i) { return ['reference','IN','BN'].includes(records[i].kind); });
     var exactReference = !exactRule && !productHits.length && refHits.length ? records[refHits[0]] : null;
     if (hits.length) return {
-      exactRule:exactRule, exactProduct:productHits.length === 1 ? records[productHits[0]].product : null,
+      exactRule:exactRule, exactProduct:!hasUnparsedText && productHits.length === 1 ? records[productHits[0]].product : null,
       exactReference:exactReference,
       matches:hits.slice(0,6).map(function (i) { return {record:records[i], score:1}; })
     };
@@ -178,7 +191,6 @@
     (prefixes.get(q.slice(0,2)) || []).slice(0,500).forEach(function (i) {
       if (!counts.has(i)) counts.set(i, 0);
     });
-    hits.forEach(function (i) { counts.set(i, 1000); });
     var candidates = Array.from(counts.keys()).sort(function (a,b) { return counts.get(b)-counts.get(a); }).slice(0,350);
     var matches = candidates.map(function (i) {
       var r = records[i], score = 0;
@@ -191,7 +203,7 @@
       });
       return {record:r, score:score};
     }).filter(function (m) { return m.score >= .58; }).sort(function (a,b) {
-      return b.score-a.score || (a.record.kind === 'rule' ? -1 : 1);
+      return b.score-a.score || Number(b.record.kind === 'rule')-Number(a.record.kind === 'rule');
     });
     var seen = new Set();
     matches = matches.filter(function (m) {
@@ -203,19 +215,28 @@
   }
   function note(rule, ru) {
     var name = rule.name;
+    if (rule.cls==='S6' && rule.mode==='conditional') return ru
+      ?'В соревновании действует порог WADA в пробе мочи. Это не дозировка лекарства. Уточните условия у спортивного врача и антидопинговой организации.'
+      :'Musobaqa davrida WADA siydik namunasidagi miqdorga chegara belgilaydi. Bu dori dozasi emas. Sport shifokori va antidoping tashkilotiga murojaat qiling.';
     var limits = {
-      Salbutamol:ru?'Ингаляционно до 1600 мкг за 24 ч и не более 600 мкг за 8 ч.':'Ingalyatsiyada 24 soatda 1600 mkg gacha, har qanday 8 soatda 600 mkg gacha.',
-      Formoterol:ru?'Ингаляционно до 54 мкг за 24 ч и не более 36 мкг за 12 ч.':'Ingalyatsiyada 24 soatda 54 mkg gacha, har qanday 12 soatda 36 mkg gacha.',
-      Salmeterol:ru?'Ингаляционно до 200 мкг за 24 ч и не более 100 мкг за 8 ч.':'Ingalyatsiyada 24 soatda 200 mkg gacha, har qanday 8 soatda 100 mkg gacha.'
+      Vilanterol:ru?'Ингаляционно до 25 мкг за 24 ч.':'Ingalyatsiyada 24 soatda 25 mkg gacha.',
+      Salbutamol:ru?'Ингаляционно в несколько приёмов до 1600 мкг за 24 ч и не более 600 мкг за 8 ч.':'Bo‘lib qabul qilingan ingalyatsiyada 24 soatda 1600 mkg gacha, har qanday 8 soatda 600 mkg gacha.',
+      Formoterol:ru?'Разделённые ингаляции, доставленная доза до 54 мкг за 24 ч и не более 36 мкг за 12 ч.':'Bo‘lib qabul qilingan ingalyatsiyada yetkazilgan doza 24 soatda 54 mkg gacha, har qanday 12 soatda 36 mkg gacha.',
+      Salmeterol:ru?'Ингаляционно в несколько приёмов до 200 мкг за 24 ч и не более 100 мкг за 8 ч.':'Bo‘lib qabul qilingan ingalyatsiyada 24 soatda 200 mkg gacha, har qanday 8 soatda 100 mkg gacha.'
     };
-    if (limits[name]) return limits[name] + (ru?' Учитывайте все условия и пороги WADA.':' WADAning barcha shartlari va namuna chegaralarini tekshiring.');
+    if (limits[name]) return (ru?'Запрещено всегда, кроме ингаляции на условиях WADA. ':'Har doim taqiqlangan. WADA shartlariga mos ingalyatsiya istisno. ') + limits[name] + (ru?' Учитывайте все условия и пороги WADA.':' WADAning barcha shartlari va namuna chegaralarini tekshiring.');
     if (rule.cls === 'S9') return ru
-      ?'В соревновании запрещены инъекционные, пероральные (включая слизистую рта) и ректальный пути. Для других путей действуют условия WADA.'
-      :'Musobaqada inyeksiya, og‘iz orqali (og‘iz shilliq qavati ham) va rektal yo‘llar taqiqlangan. Boshqa yo‘llar uchun WADA shartlarini tekshiring.';
+      ?'В соревновании запрещены все инъекционные (в том числе внутрисуставные), пероральные (включая слизистую рта) и ректальный пути. Для других путей действуют условия WADA.'
+      :'Musobaqada har qanday inyeksiya (bo‘g‘im ichiga ham), og‘iz orqali (og‘iz shilliq qavati ham) va rektal yo‘llar taqiqlangan. Boshqa yo‘llar uchun WADA shartlarini tekshiring.';
     return '';
   }
   root.DrugLookup = {find:find, warm:warm, sources:sources, normalize:normalize,
-    note:note, isExact:function(q){return exact.has(normalize(q));},
+    note:note, isExact:function(q){
+      const ids=exact.get(normalize(q)) || [];
+      if (/[,;+\n&]/.test(q)) return ids.some(i=>records[i].name.toLowerCase()===q.toLowerCase().trim());
+      return ids.length>0;
+    },
     year:function () { return new Date().getFullYear(); },
+    loading:function () {return !!pending && Date.now() >= retryAfter;},
     size:function () { return records.length; }, ready:function () { return loaded; }};
 })(window);

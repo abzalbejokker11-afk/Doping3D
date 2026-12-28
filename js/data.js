@@ -1,71 +1,24 @@
 // Doping.uz — Antidoping Ta'lim Portali Data & i18n Dictionaries
 
 const wadaData=[
-{cat:"S1",name:"Testosteron va anabolik steroidlar",ex:"Testosteron, Nandrolon, Stanozolol, Metandienon, Boldenon, Trenbolon, Oksandrolon, Turinabol",eff:"Oqsil sintezi oşiriş, muşak ösişi, kuç va bardoşlilik",risk:"Oliy"},
-{cat:"S1",name:"SARM (Selektiv androgen reseptor modulyatori)",ex:"Ostarine (MK-2866), Ligandrol (LGD-4033), Andarine (S-4), Cardarine (GW501516)",eff:"Anabolik — BAD tarkibida yaşirin holda topiladi",risk:"Oliy"},
+{cat:"S1",name:"Testosteron va anabolik steroidlar",ex:"Testosteron, Nandrolon, Stanozolol, Metandienon, Boldenon, Trenbolon, Oksandrolon, Turinabol, Epitestosteron",eff:"Oqsil sintezi oşiriş, muşak ösişi, kuç va bardoşlilik",risk:"Oliy"},
+{cat:"S1",name:"SARM (Selektiv androgen reseptor modulyatori)",ex:"Ostarine (MK-2866), Ligandrol (LGD-4033), Andarine (S-4)",eff:"Anabolik — BAD tarkibida yaşirin holda topiladi",risk:"Oliy"},
 {cat:"S1",name:"Klenbuterol",ex:"Klenbuterol HCl — göşt orqali kirişi mumkin!",eff:"Anabolik + yoğ yoqiş. Mahalliy sertifikatsiz göşt xavfi katta",risk:"Oliy"},
 {cat:"S2",name:"Eritropoetin (EPO) va qon gormonlari",ex:"EPO, Darbepoetin alfa, CERA, Hematid",eff:"Qon kislorod taşiş qobiliyatini oşiriş — çidamlilik uçun",risk:"Oliy"},
 {cat:"S2",name:"Ösiş gormoni va insulinsimon omillar",ex:"Somatropin (hGH), IGF-1, MGF, Mecasermin",eff:"Muşak ösişi, tiklaniş tezlaştiriş, yoğ kuyiş",risk:"Oliy"},
-{cat:"S2",name:"Insulin va insulin mimetics",ex:"Insulin (barça turlari) — faqat diabetiklarda TUE bilan",eff:"Oqsil sintezi oşiriş, glikogen töldiriş — xavfli",risk:"Oliy"},
-{cat:"S3",name:"Beta-2 agonistlar (yuqori doza)",ex:"Salbutamol (>1600 mkg/kun), Salmeterol (>200 mkg/kun), Formoterol (>54 mkg/kun)",eff:"Bronxlarni kengaytiradi — inhaler TUE bilan ruxsat etilişi mumkin",risk:"Örta"},
+{cat:"S4",name:"Metabolik modulyatorlar",ex:"Insulinlar, insulin ta’sirini takrorlovchi moddalar, meldoniy, trimetazidin, kardarin (GW501516)",eff:"Tibbiy zarurat bo‘lsa, TUE masalasini mutaxassis bilan aniqlang.",risk:"Oliy"},
+{cat:"S3",name:"Beta-2 agonistlar",ex:"Salbutamol, formoterol, salmeterol, vilanterol, terbutalin",eff:"Har doim taqiqlanadi. Faqat ayrim ingalyatsion moddalar uchun doza va vaqtga bog‘liq istisnolar bor.",risk:"Oliy"},
 {cat:"S4",name:"Gormon antagonistlari va modulyatorlar",ex:"Tamoksifen, Klomifen, Anastrozol, Letrozol, Fulvestrant",eff:"Estrogen kamaytiradi — testosteron effektini oşiriş uçun işlatiladi (maskirovka)",risk:"Oliy"},
-{cat:"S5",name:"Diuretiklar va maskirovka vositalari",ex:"Furosemid, Gidroxlorotiazid, Spironolakton, Triamteren, Probenetsid, Epitestosteron",eff:"Siydik miqdorini oşiriş — taqiqlangan moddalarni suyultiriş uçun işlatiladi",risk:"Oliy"},
+{cat:"S5",name:"Diuretiklar va maskirovka vositalari",ex:"Furosemid, Gidroxlorotiazid, Spironolakton, Triamteren, Probenetsid",eff:"Siydik miqdorini oşiriş — taqiqlangan moddalarni suyultiriş uçun işlatiladi",risk:"Oliy"},
 {cat:"S6",name:"Amfetamin va derivatlari",ex:"Amfetamin, Dekstroamfetamin, Metilfenidat, DMAA, Dimetilbutilamin",eff:"CNS stimulyatsiya, çarçoqni kamaytiriş, agressivlik oşiriş",risk:"Oliy"},
 {cat:"S6",name:"Efedrin va psevdoefedrin",ex:"Efedrin (>10 mkg/ml), Psevdoefedrin (>150 mkg/ml) — sovuq va gripp dorilarda!",eff:"Stimulyator. Sovuqqa qarşi dorilarda yaşirin holda böladi — EHTIYOT",risk:"Oliy"},
 {cat:"Monitoring",name:"Kofein (monitoring dasturi)",ex:"Kofe, çoy, kakao — WADA Monitoring dasturida kuzatiladi (taqiqlanmagan, siydik çegarasi 2004-yilda bekor qilingan)",eff:"CNS stimulyatsiya — me’yorida ruxsat etilgan; energetik içimliklarda yaşirin moddalar xavfi bor",risk:"Past"},
-{cat:"S7",name:"Narkotik analgetiklar",ex:"Morfin, Metadon, Oksikodon, Hidromorfon, Buprenorfin, Kodein (yuqori dozada)",eff:"Oğriqni bartaraf etiş, ruhiy holat özgartiriş",risk:"Oliy"},
-{cat:"S8",name:"Kannabinoidlar",ex:"THC, Marixuana (Cannabis), Gashish, Sintetik kannabinoidlar — CBD ruxsat etilgan (THCsiz)",eff:"Psixoaktiv, oğriq qoldiriş — siydikda 150 ng/ml dan yuqori taqiqlangan",risk:"Oliy"},
-{cat:"S9",name:"Glyukokortikoidlar (sistemli)",ex:"Deksametazon (oral/IV/IM), Prednizolon (oral), Metilprednizolon (IV) — intra-artikulyar ruxsat!",eff:"Yalliğlanişni bartaraf etiş — sistemli yöl taqiqlangan, lokal ruxsat",risk:"Örta"},
+{cat:"S7",name:"Narkotik analgetiklar",ex:"Morfin, Metadon, Oksikodon, Hidromorfon, Buprenorfin, Tramadol",eff:"Oğriqni bartaraf etiş, ruhiy holat özgartiriş",risk:"Oliy"},
+{cat:"S8",name:"Kannabinoidlar",ex:"THC, tabiiy va sintetik kannabinoidlar",eff:"Musobaqa davrida taqiqlanadi. Kannabidiol (CBD) istisno. CBD mahsulotlarida boshqa kannabinoidlar ham bo‘lishi mumkin.",risk:"Oliy"},
+{cat:"S9",name:"Glyukokortikoidlar",ex:"Deksametazon, prednizolon, metilprednizolon",eff:"Musobaqada har qanday inyeksiya, jumladan bo‘g‘im ichiga, og‘iz orqali (og‘iz shilliq qavati ham) va rektal qo‘llash taqiqlanadi.",risk:"Oliy"},
 {cat:"M1",name:"Qon va oksigen manipulyatsiyasi",ex:"Avtogemotransfuziya (öz qoni), allogenik qon quyiş, sun’iy O2 taşuvçilar (HBOC)",eff:"Qon kislorod siğimini sun’iy oşiriş — EPO muqobili",risk:"Oliy"},
-{cat:"M2",name:"Kimyoviy va fizikaviy manipulyatsiya",ex:"Modda qöşiş, namuna almaştiriş, kateter, diuretik yordamida suyultiriş, donorlik",eff:"Test natijasini soxtalaştiriş",risk:"Oliy"},
+{cat:"M2",name:"Kimyoviy va fizik manipulyatsiya",ex:"Namuna almashtirish, namunaga boshqa modda qo‘shish",eff:"Doping nazorati namunasining yaxlitligi yoki haqiqiyligini buzish.",risk:"Oliy"},
 {cat:"M3",name:"Gen va hujayralar dopingi",ex:"EPO geni, IGF-1 geni, miostatin blokeri, CRISPR asosida manipulyatsiya",eff:"Genetik darajada qobiliyatni özgartiriş — hali töliq aniqlanmaydi",risk:"Oliy"}
-];
-
-
-const drugDB = [
-  // S1: Anaboliklar
-  {name:"Testosteron", alias:["testosterone","androgel","omnadren","sustanon","тестостерон","сустанон"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 Anabolik steroid", tue:"Yöq", risk:"Oliy (4 yil diskvalifikatsiya)", note:"Erkaklar jinsiy gormoni. Muşak massasi va kuçni sun’iy oşiriş uçun qöllaniladi. WADA tomonidan 100% taqiqlangan. TUE berilmaydi.", alt:"Tabiiy oqsil balansi, töğri tiklaniş va uyqu (22:00-06:00)."},
-  {name:"Nandrolon", alias:["nandrolone","deca","deca-durabolin","retabolil","ретаболил","нандролон"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 Anabolik steroid", tue:"Yöq", risk:"Oliy (4 yil)", note:"Klassik anabolik steroid. Organizmda metabolitlari (19-norandrosteron) 18 oygaça aniqlanadi. Qat’iyan taqiqlangan.", alt:"Tabiiy Kreatin monogidrat (WADA ruxsat etgan)."},
-  {name:"Stanozolol", alias:["stanozolol","winstrol","stromba","stanazolol","станозолол","винстрол"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 Anabolik steroid", tue:"Yöq", risk:"Oliy (4 yil)", note:"Kuçli anabolik modda. Jigarga öta toksik ta’sir qiladi, böğimlarni quritadi va jarohat xavfini oşiradi. Taqiqlangan.", alt:"Oqsil izolyati, kollagen va xondroitin/glyukozamin."},
-  {name:"Metandienon", alias:["methandienone","dianabol","metan","метандростенолон","дианабол","метан"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 Anabolik steroid", tue:"Yöq", risk:"Oliy (4 yil)", note:"Maşhur 'metan' tabletkalari. Jigar fermentlarini keskin oşiradi, jigar adenomasiga sabab böladi. Mutlaq taqiqlangan.", alt:"Tabiiy aminokislotalar (EAA), sifatli ovqatlaniş."},
-  {name:"Oksandrolon", alias:["oxandrolone","anavar","oxandrin","оксандролон","анавар"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 Anabolik steroid", tue:"Yöq", risk:"Oliy (4 yil)", note:"Oral anabolik steroid. Gormonal fonni izdan çiqaradi, bepuştlikka sabab böladi. Har doim taqiqlangan.", alt:"Zardob oqsili (Whey), vitamin-mineral komplekslar."},
-  {name:"Klenbuterol", alias:["clenbuterol","clen","klen","кленбутерол","клен"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 Anabolik moddalar", tue:"Yöq", risk:"Oliy (4 yil)", note:"Anabolik va kuçli yoğ yoqiş ta’siriga ega. Yurak gipertrofiyasi va infarkt xavfini keskin oşiradi. Göşt orqali tuşişi mumkin (ehtiyot böling!).", alt:"Kardio maşğulotlar, töğri kaloriya defitsiti, L-karnitin."},
-  {name:"Ostarin (SARM)", alias:["ostarine","mk-2866","enobosarm","sarm","остарин","сарм"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S1 SARM moddalari", tue:"Yöq", risk:"Oliy (4 yil)", note:"Selektiv androgen reseptor modulyatori. BAD va sport qöşimçalarida yaşirin tarzda eng köp uçraydi. Sertifikatsiz BAD içmang!", alt:"Informed-Sport yoki NSF sertifikatiga ega toza protein va kreatin."},
-// S2: Peptidlar va EPO
-  {name:"Eritropoetin (EPO)", alias:["epo","erythropoietin","eritropoetin","eprex","эпо","эритропоэтин"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S2 Peptid gormonlar", tue:"Yöq", risk:"Oliy (4 yildan umrbod)", note:"Qon kislorod taşiş hajmini oşiradi. Qonni öta quyuqlaştiradi, tromboz, insult va tösatdan ölimga olib keladi. Qat’iyan man etilgan.", alt:"Baland toğ maşğulotlari (gipoksiya effekti), B12 vitamini, Ferritin nazorati."},
-  {name:"Somatropin (hGH)", alias:["somatropin","hgh","growth hormone","jintropin","соматропин","гормон роста"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S2 Ösiş omillari", tue:"Faqat oğir gipofiz patologiyasida TUE", risk:"Oliy (4 yil)", note:"Inson ösiş gormoni. Akromegaliya, suyaklar deformatsiyasi, içki a’zolar kattalaşişi va diabet keltirib çiqaradi. Taqiqlangan.", alt:"Çuqur uyqu fazasi (somatotrop gormon tabiiy ajralişi), arginin va ornitin."},
-  {name:"Insulin", alias:["insulin","insulina","aktrapid","humalog","инсулин"], status:"TUE kerak (faqat diabetiklar)", cls:"dr-tue", cat:"S2 Peptidlar", tue:"HA — 1 yoki 2-tur diabet uçun TUE şart", risk:"Diabetiksiz sportçiga Oliy (4 yil)", note:"Diabeti bölmagan sportçi qabul qilişi — öta xavfli gipoglikemik koma va ölimga sabab böladi. Sportda qat’iy taqiqlangan.", alt:"Uglevodlar va oqsillarning tabiiy glikemik balansi."},
-// S4: Gormon va metabolik modulyatorlar
-  {name:"Meldoniy (Mildronat)", alias:["meldoniy","meldonium","mildronat","mildronate","милдронат","мельдоний","мельдония","meldoni"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S4 Gormon va metabolizm modulyatori", tue:"Yöq (Sportda ruxsat berilmaydi)", risk:"Oliy (2-4 yil)", note:"2016-yildan buyon WADA Prohibited List (S4.4) da. Karnitin biosintezini bloklaydi. Organizmda bir neça oylab saqlanadi. TUE deyarli berilmaydi.", alt:"L-Karnitin (ruxsat etilgan), Koenzim Q10, Magne B6, Asparkam."},
-  {name:"Trimetazidin", alias:["trimetazidine","preductal","preduktal","триметазидин","предуктал"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S4 Metabolik modulyator", tue:"Yöq", risk:"Oliy (4 yil)", note:"Yurak energetikasini özgartiruvçi modda (Kamila Valieva işi). WADA S4 röyxatida har doim taqiqlangan.", alt:"Riboksin (Inozin - ruxsat etilgan), kaliy va magniy preparatlari."},
-  {name:"Klomifen", alias:["clomiphene","clomid","klomed","кломифен","кломид"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S4 Anti-estrogen", tue:"Yöq", risk:"Oliy (4 yil)", note:"Steroid kursidan keyin gormonlarni tiklaş uçun işlatiladi. WADA tomonidan maskirovka vositasi sifatida taqiqlangan.", alt:"Ruxsat etilgan tabiiy vitamin D3, rux (sink)."},
-  {name:"Tamoksifen", alias:["tamoxifen","nolvadex","novaldex","тамоксифен","нольвадекс"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S4 Anti-estrogen", tue:"Faqat onkologiyada TUE", risk:"Oliy (4 yil)", note:"Estrogen blokatori. Erkaklarda ginekomastiyani oldini olişda noqonuniy işlatiladi. Taqiqlangan.", alt:"Jigar va gormonlar tabiiy detoksikatsiyasi."},
-// S5: Diuretiklar (Furosemid)
-  {name:"Furosemid", alias:["furosemid","furosemit","lasix","lazix","фуросемид","фуросемит","лазикс","lasiks","furasemid","furosimid"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S5 Diuretik (Siydik haydovçi)", tue:"Yöq (Sportda TUE berilmaydi)", risk:"Oliy (4 yilgaça diskvalifikatsiya)", note:"Kuçli halqali diuretik. Vaznni tez haydaş va siydikdan boşqa dopinglarni yuvib taşlaş (maskirovka) uçun işlatiladi. WADA qoidasi böyiça har doim taqiqlangan!", alt:"Na’matak damlamasi, tarvuz, brusnika, suv va tuz balansini tabiiy boşqariş."},
-  {name:"Torasemid", alias:["torasemide","diuver","trigrim","торасемид","диувер"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S5 Diuretik", tue:"Yöq", risk:"Oliy (4 yil)", note:"Furosemiddan kuçliroq diuretik. Taqiqlangan maskirovka vositasi.", alt:"Tabiiy suyuqlik balansi."},
-  {name:"Spironolakton", alias:["spironolactone","veroshpiron","спиронолактон","верошпирон"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S5 Diuretik", tue:"Yöq", risk:"Oliy (4 yil)", note:"Kaliy tejovçi diuretik bölsa-da, S5 toifasida mutlaq taqiqlangan.", alt:"Magne B6, qora smorodina damlamasi."},
-  {name:"Gidroxlorotiazid", alias:["hydrochlorothiazide","hypothiazid","гипотиазид","гидрохлортиазид"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S5 Diuretik", tue:"Yöq", risk:"Oliy (4 yil)", note:"Kombinatsiyalangan qon bosimi dorilari tarkibida köp uçraydi! Ehtiyot böling.", alt:"Şifokor nazoratida ruxsat etilgan kardiologik dorilar."},
-// S6: Stimulyatorlar
-  {name:"Kokain", alias:["cocaine","coke","кокаин"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S6 Narkotik stimulyator", tue:"Yöq", risk:"Oliy + jinoiy javobgarlik", note:"Markaziy asab tizimini falajlovçi kuçli giyohvandlik moddasi. WADA tomonidan qat’iy taqiqlangan.", alt:"Faqat soğlom sport rejimi."},
-  {name:"Amfetamin", alias:["amphetamine","speed","амфетамин"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S6 Kuçli stimulyator", tue:"Yöq", risk:"Oliy (4 yil)", note:"Çarçoq hissini sun’iy öldiradi. Yurak xurujiga olib keladi. Taqiqlangan.", alt:"Kreatin, tabiiy B guruhi vitaminlari."},
-  {name:"Sibutramin", alias:["sibutramine","reduksin","сибутрамин","редуксин"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S6 Stimulyator", tue:"Yöq", risk:"Oliy (4 yil)", note:"Ozdiruvçi kapsulalar va 'çoy’lar tarkibida yaşirin tarzda eng köp topiladigan xavfli modda!", alt:"Tabiiy töğri ovqatlaniş ratsioni."},
-  {name:"DMAA (Geranamin)", alias:["dmaa","geranamine","metilgeksanamin","геранамин"], status:"Har doim taqiqlangan", cls:"dr-prohibited", cat:"S6 Stimulyator", tue:"Yöq", risk:"Oliy (4 yil)", note:"Predtren (Pre-workout) qöşimçalarida köp uçraydi. Qon bosimini xavfli darajaga kötaradi.", alt:"Sitrat magniy, kofein (me’yorda), izotonik."},
-  {name:"Psevdoefedrin", alias:["pseudoephedrine","sudafed","taylol hot","grippxot","псевдоэфедрин","тайлол хот","гриппхот"], status:"Musobaqada taqiqlangan (>150 mkg/ml)", cls:"dr-caution", cat:"S6 Stimulyator", tue:"Yöq", risk:"Yuqori", note:"Sovuqqa qarşi 'çoy' va tabletkalarda böladi. Musobaqadan 24 soat oldin töxtatiş şart!", alt:"Paratsetamol, C vitamini, limonli iliq suv."},
-  {name:"Kofein", alias:["caffeine","coffein","kofein","кофеин","coffee","qahva","кофе"], status:"Monitoring dasturida (Ruxsat etilgan)", cls:"dr-monitoring", cat:"WADA Monitoring dasturi", tue:"Yöq", risk:"Past (me’yorida xavfsiz)", note:"Kofein WADA Taqiqlangan röyxatida emas (2004-yildan beri siydikdagi çegara me’yori bekor qilingan), faqat Monitoring dasturida kuzatiladi. Oddiy qahva va çoy xavfsiz; energetik içimliklar esa yaşirin stimulyator xavfi tufayli tavsiya etilmaydi.", alt:"Yaşil çoy, tabiiy donli qahva."},
-// S3: Beta-2 Agonistlar
-  {name:"Salbutamol", alias:["salbutamol","ventolin","sultanol","сальбутамол","вентолин"], status:"Ingalyatsiya dozasi böyiça ruxsat", cls:"dr-tue", cat:"S3 Beta-2 Agonist", tue:"≤1600 mkg/24 soat bölsa TUE şart emas; oşsa TUE lozim", risk:"Örta", note:"Astmada inhaler orqali kuniga maksimal 1600 mkg gaça ruxsat etilgan. Inyeksiya yoki tabletka şakli esa BUTUNLAY TAQIQLANGAN!", alt:"Inhalatsiya böyiça şifokor dozasi."},
-// S7: Narkotiklar
-  {name:"Tramadol", alias:["tramadol","tramal","трамадол","трамал"], status:"2024-yildan MUSOBAQADA TAQIQLANGAN", cls:"dr-prohibited", cat:"S7 Narkotik analgetik", tue:"Tibbiy zaruratda TUE şart", risk:"Yuqori (2-4 yil)", note:"2024-yil 1-yanvardan kuçli oğriq qoldiruvçi Tramadol musobaqa davrida qat’iy taqiqlandi!", alt:"Paratsetamol, Ibuprofen, Ketorolak (lokal)."},
-// S9: Glyukokortikoidlar
-  {name:"Deksametazon", alias:["dexamethasone","deksametazon","dexazon","дексаметазон","дексазон","deksamitazon"], status:"Musobaqada inyeksiya/oral TAQIQLANGAN", cls:"dr-prohibited", cat:"S9 Glyukokortikoid", tue:"Tibbiy körsatmada TUE şart", risk:"Yuqori", note:"Oral (tabletka) va IV/IM inyeksiya musobaqa davrida taqiqlangan. Lekin böğin içiga lokal yuboriş va malhamlar ruxsat etiladi.", alt:"NSAID (Ibuprofen, Diklofenak)."},
-// Ruxsat etilganlar
-  {name:"Paratsetamol", alias:["paracetamol","acetaminophen","tylenol","panadol","efferalgan","парацетамол","панадол","paratsetamol","parasetamol"], status:"✅ RUXSAT ETILGAN", cls:"dr-allowed", cat:"Analgetik-antipiretik", tue:"Yöq", risk:"Xavfsiz (Kuniga max 3-4g)", note:"Isitma va oğriqda sportçilar uçun eng xavfsiz dori. Musobaqa davrida ham ruxsat etilgan.", alt:"Ibuprofen."},
-  {name:"Ibuprofen", alias:["ibuprofen","nurofen","ibufen","advil","ибупрофен","нурофен"], status:"✅ RUXSAT ETILGAN", cls:"dr-allowed", cat:"NSAID (Yalliğlanişga qarşi)", tue:"Yöq", risk:"Xavfsiz", note:"Böğim va muşak oğriqlarida ruxsat etilgan. Oşqozonni asraş uçun ovqatdan söng içiladi.", alt:"Paratsetamol."},
-  {name:"Aspirin", alias:["aspirin","acetylsalicylic","atsitilsalitsil","аспирин"], status:"✅ RUXSAT ETILGAN", cls:"dr-allowed", cat:"NSAID / Antiagregant", tue:"Yöq", risk:"Xavfsiz", note:"Musobaqa va maşğulot davrida töliq ruxsat etilgan.", alt:"Paratsetamol."},
-  {name:"Kreatin Monogidrat", alias:["creatine","creapure","kreatin","креатин"], status:"✅ RUXSAT ETILGAN (100% Halol)", cls:"dr-allowed", cat:"Sport qöşimçasi", tue:"Yöq", risk:"Xavfsiz", note:"Eng köp ilmiy isbotlangan sport qöşimçasi. Portlovçi kuç va ATF tiklanişini ta’minlaydi. Informed-Sport sertifikatli brendlarni tanlang.", alt:"Göşt, baliq."},
-  {name:"Zardob Oqsili (Whey Protein)", alias:["protein","whey","izolyat","протеин","изолят"], status:"✅ RUXSAT ETILGAN", cls:"dr-allowed", cat:"Sport ozuqasi", tue:"Yöq", risk:"Xavfsiz (Sertifikat bilan)", note:"Muşaklarni tiklaş uçun oqsil. Faqat tekşirilgan xalqaro sertifikatli brendlar (Optimum Nutrition, MyProtein va h.k.) tavsiya etiladi.", alt:"Tuxum, mol göşti, tvorog."},
-  {name:"L-Karnitin", alias:["l-carnitine","carnitine","karnitin","карнитин","элькарнитин"], status:"✅ RUXSAT ETILGAN", cls:"dr-allowed", cat:"Metabolik vosita", tue:"Yöq", risk:"Xavfsiz", note:"Meldoniy örniga eng toza, qonuniy va xavfsiz tabiiy energiya manbai!", alt:"Mol göşti, sut mahsulotlari."},
-  {name:"Omega-3", alias:["omega-3","fiş oil","baliq yogi","омега-3","рыбий жир"], status:"✅ RUXSAT ETILGAN", cls:"dr-allowed", cat:"Foydali yoğ kislotalari", tue:"Yöq", risk:"Xavfsiz", note:"Yurak, qon tomirlar va böğimlar uçun töliq ruxsat etilgan.", alt:"Yoğli baliq, ziğir yoği."}
 ];
 
 
@@ -94,7 +47,7 @@ const glossData=[
 {term:"SARM",en:"Selective Androgen Receptor Modulator",def:"Anabolik ta’sir körsatuvçi, lekin klassik steroid emas bölgan modda guruhi. BAD tarkibida yaşirin holda topiladi. S1 — butunlay taqiqlangan."},
 {term:"Strict Liability",en:"Strict Liability",def:"WADA Kodeksining asosiy prinsipi: sportçi organizmidagi har qanday taqiqlangan modda uçun şaxsan javobgar. 'Bilmadim', 'şifokor berdi', 'sabotaj böldi' — oqlaniş uçun yetarli emas."},
 {term:"TDP",en:"Test Distribution Plan",def:"Doping nazorat rejasi — kim, qaçon, qayerda test ötkazilişi belgilanadi. WADA, IF va milliy agentliklar tomonidan yillik tasdiqlanadi."},
-{term:"TUE",en:"Therapeutic Use Exemption",def:"Taqiqlangan moddani tibbiy körsatma böyiça qonuniy qabul qiliş ruxsatnomasi. Astma (salbutamol), diabet (insulin) uçun. Musobaqadan 30 kun oldin ariza, 21 kun içida qaror."},
+{term:"TUE",en:"Therapeutic Use Exemption",def:"Tibbiy zarurat bo‘lsa, taqiqlangan modda yoki usulni muayyan shartlarda qo‘llashga beriladigan ruxsat. Ariza bo‘yicha sport shifokori va antidoping tashkilotiga murojaat qiling."},
 {term:"TUEC",en:"TUE Committee",def:"TUE arizalarini körib çiqadigan, 3 nafar mustaqil şifokordan iborat qömita. Tasdiqlaş, rad etiş yoki qöşimça ma’lumot söraş huquqi bor."},
 {term:"USADA",en:"US Anti-Doping Agency",def:"AQŞ Milliy Antidoping Agentligi. Lance Armstrong ni 2012-yilda umrbod diskvalifitsiya qilgan va 7 Tour de France ğalasini bekor qildirgan agentlik."},
 {term:"WADA",en:"World Anti-Doping Agency",def:"Jahon Antidoping Agentligi. 1999-yil taşkil etilgan. Boş qarorgoh — Monreal (Kanada). Kodeks, Prohibited List, standartlar, ADEL, laboratoriya akkreditatsiyasi — barçasi WADA tomonidan."},
@@ -136,7 +89,7 @@ murabbiy:[
 {q:"Yoşlar bilan işlaşda antidoping mavzusini qaçon kötariş kerak?",opts:["Faqat musobaqa oldida","Har hafta maşğulot boşida eslatiş","Faqat bitta maxsus dars ötiş","Ular söragandagina"],a:1},
 {q:"DCO kelganda murabbiyning birinçi vazifasi nima?",opts:["DCO bilan munozara qiliş","Sportçiga xabar beriş va yonida böliş, koordinatorni çaqiriş","Sportçini test berişdan saqlaş","Test keçiktirişni söraş"],a:1},
 {q:"Sertifikatlangan BAD tanlaşda qaysi muhrdorlar işonçli?",opts:["Istalgan 'natural' yozuvli","Faqat Rossiya brendlari","Informed Sport, NSF, Cologne List","Dorixonadan sotib olingan har qanday"],a:2},
-{q:"Retroaktiv TUE qaçon va qança vaqt içida topşirilişi kerak?",opts:["Faqat rejalaştirilgan holatda","Favqulodda holat, 30 kun içida","Favqulodda holat, 7 kun içida","Musobaqa tugaganidan keyin 1 oy"],a:2},
+{q:"Davolanishdan keyin TUEga ariza berish uchun qaysi holat asos bo‘lishi mumkin?",opts:["Dorini reklamada ko‘rish","Musobaqadan keyingi charchoq","Shoshilinch tibbiy yordam zarurati","Jamoadoshning tavsiyasi"],a:2},
 {q:"'Periodizatsiya' tuşunçasi nimani anglatadi?",opts:["Faqat haftasiga yuk rejasi","Davriy yuk va tiklaniş bilan tabiiy adaptatsiya","Doping yordamida yuk oşiriş","Faqat bayram davrida dam oliş"],a:1},
 {q:"DCO kelganda murabbiy sportçiga nima demasligi kerak?",opts:["Koordinatorni çaqiring","Vakolatnomani tekşiring","Test bermang yoki keçiktiring","Xotirjam böling"],a:2},
 {q:"Energetik içimliklar maşğulot davomida nima uçun xavfli?",opts:["Tarkibi köp qimmat","Yaşirin stimulyator va kontaminatsiya xavfi","Faqat kaloriyasi köp","Heç qanday xavf yöq"],a:1},
@@ -154,7 +107,7 @@ metodist:[
 {q:"WADA Kodeksida neçta asosiy bob bor?",opts:["10","15","20","25"],a:3},
 {q:"ADAMS tizimida qaysi ma’lumotlar boşqariladi?",opts:["Faqat test natijalari","Whereabouts, test, TUE va sportçi profili","Faqat TUE arizalari","Faqat moliyaviy hisobotlar"],a:1},
 {q:"TUE arizasini TUEC qança vaqt içida körib çiqadi?",opts:["3 kun","7 kun","21 kun","60 kun"],a:2},
-{q:"Retroaktiv TUE favqulodda holatda qança vaqt içida topşirilişi kerak?",opts:["24 soat","7 kun","30 kun","3 oy"],a:1},
+{q:"Shoshilinch yordamdan so‘ng sportchi nima qilishi kerak?",opts:["Hujjatlarni tashlab yuborish","Hujjatlarni saqlab, TUE shartlarini tezda aniqlash","Har doim bir oy kutish","Davolanishni yashirish"],a:1},
 {q:"AAF (Adverse Analytical Finding) xabari kelganda metodist qança vaqt içida B-namuna söraşi mumkin?",opts:["3 kun","10 kun","30 kun","60 kun"],a:1},
 {q:"Whereabouts ma’lumotlari çorak qaçon yangilanişi kerak?",opts:["Çorak örtasida","Çorak boşida","Çorak oxirigaça","Istalgan vaqtda"],a:2},
 {q:"3 ta missed test 12 oy içida qanday qoidabuzarlik hisoblanadi?",opts:["ADRV 2.1","ADRV 2.3","ADRV 2.4","ADRV 2.8"],a:2},
@@ -186,7 +139,7 @@ sportchi:[
 {q:"Taqiqlangan röyxatda modda bor-yöqligini tekşiriş uçun qaysi saytga kiriş kerak?",opts:["google.com","talim-uznada.uz","wada-ama.org/en/prohibited-list","sportedu.uz"],a:2},
 {q:"Şifokor retsepti bölsa dori qabul qiliş xavfsizmi?",opts:["Ha, retsept bölsa har doim xavfsiz","Yöq — faol moddani Taqiqlangan röyxatda tekşiriş şart","Ha, agar mahalliy şifokor yozsa","Faqat musobaqadan taşqarida ruxsat"],a:1},
 {q:"ADEL platformasida sportçi nima olişi mumkin?",opts:["Faqat ma’lumot","Bepul online ta’lim va sertifikat","Faqat pul evaziga kurs","Test natijalari"],a:1},
-{q:"Deksametazon qaysi şaklda qabul qiliş ruxsat etilgan?",opts:["Oral (tabletkalar)","IV (tomir orqali)","Intra-artikulyar (böğin içiga inyeksiya)","Barça şaklda ruxsat"],a:2},
+{q:"Musobaqa davrida deksametazonning qaysi qo‘llash yo‘llari S9 bo‘yicha taqiqlangan?",opts:["Faqat tabletka","Faqat vena ichiga","Har qanday inyeksiya, og‘iz orqali va rektal","Faqat bo‘g‘im ichiga"],a:2},
 {q:"TUE yöq holda taqiqlangan modda qabul qilsangiz nima böladi?",opts:["Birinçi galda ogohlantirilasiz","AAF yoki ADRV hisoblanadi","Faqat musobaqada tekşiriladi","Heç narsa bölmaydi"],a:1},
 {q:"'Play True Day' qaçon nişonlanadi?",opts:["Har yili yanvar oyida","Har yili aprel oyida (WADA e’lon qilgan kunda)","Har yili may oyida","Har yili oktyabr oyida"],a:1},
 {q:"CBD (kannabidiol) yoği işlatiş xavfsizmi?",opts:["Ha, butunlay xavfsiz","Yöq, WADA da taqiqlangan","THCsiz sifatli CBD ruxsat, lekin köpçilik mahsulotda THC izlari bor","Faqat musobaqadan taşqarida ruxsat"],a:2},
@@ -320,7 +273,7 @@ const scenarios=[
     color:'#0891b2',
     bg:'#ecfeff',
     choices:[
-      {text:'Şoşilinç yordamni olaman, lekin barcha tibbiy hujjatlarni olib, darhol Retroaktiv TUE arizasini topşiraman',correct:true,result:'✅ TÖĞRI! Hayot va salomatlik birinchi o‘rinda. Shoshilinch vaziyatlarda WADA ISTUE standarti bo‘yicha orqaga qaytuvchi (Retroaktiv) TUE olishga qonuniy haqlisiz.'},
+      {text:'Shoshilinch yordamni olaman, hujjatlarni saqlayman va TUE zarurligini aniqlayman',correct:true,result:'✅ To‘g‘ri. Yordamni kechiktirmang. Ingalyatsion salbutamol uchun WADA shartlarini tekshiring. Zarur bo‘lsa, retroaktiv TUEga ariza berish masalasini aniqlang.'},
       {text:'TUE ruxsatnomam yöq deb dori qabul qilmayman, nafas siqilishiga chidab turaman',correct:false,result:'❌ XATO! Hayotingizni xavf ostiga qo‘ymang! Sport qoidalari inson hayotidan ustun emas. Shoshilinch tibbiy yordam darhol olinishi shart.'},
       {text:'Ingalyatordan foydalanaman va buni doping-kontrol kelganda aytmay yaşiraman',correct:false,result:'❌ JUDA XAVFLI! Yashirish — qasddan qoidabuzarlik. Doping protokoliga barcha qabul qilingan dori vositalarini kiritish majburiydir.'}
     ]
@@ -423,7 +376,7 @@ Assalomu alaykum, {ism}!
 1. https://doping.uz portaliga kiring
 2. Öz toifangizni tanlang (rahbar/murabbiy/metodist/sportçi)
 3. 20 savollik testni toping
-4. 75%+ → Özlaştirildi tasdiqnomasi + Telegramga yuboriladi
+4. 75% va undan yuqori natijada ism bilan tasdiqnoma olish mumkin
 
 ⚠️ Yangilanmagan bilim — xatolar keltirib çiqaradi!
 
@@ -442,7 +395,7 @@ uz:{
   res_low:"📚 Köproq öqib, qayta sinab köring.",
   unanswered:"{n} ta savolga javob bermagansiz. Baribir natijani körmoqçimisiz?",
   err_name:'❗ Ism va Familiya kiritiş majburiy!',
-  cert_ready:'🏆 75% dan yuqori — Fan muvaffaqiyatli özlaştirildi! Hujjatni yuklab oling.',
+  cert_ready:'🏆 75% yoki yuqori — Fan muvaffaqiyatli özlaştirildi! Hujjatni yuklab oling.',
   cert_field_date:"Berilgan sana:",
   cert_field_id:"Qayd ID:",
   cert_dl:'⬇️ PNG yuklab oliş',
@@ -476,7 +429,7 @@ ru:{
   res_low:'📚 Изучите материалы и попробуйте ещё раз.',
   unanswered:'Вы не ответили на {n} вопрос(ов). Всё равно показать результат?',
   err_name:'❗ Имя и фамилия обязательны!',
-  cert_ready:'🏆 Более 75% — Тест успешно освоен! Скачайте документ.',
+  cert_ready:'🏆 Не менее 75% — Тест успешно освоен! Скачайте документ.',
   cert_field_date:"Дата выдачи:",
   cert_field_id:"ID подтверждения:",
   cert_dl:'⬇️ Скачать PNG',
@@ -508,6 +461,7 @@ function tr(k){ return (STR[window.CUR_LANG]&&STR[window.CUR_LANG][k]) || STR.uz
 
 
 const RU_DICT = {
+"Qadoqdagi faol moddalarni yozing. Bir nechta bo‘lsa, + bilan ajrating. Qidiruv qurilmangizda bajariladi.":"Введите действующие вещества с упаковки через +. Поиск выполняется на вашем устройстве.",
 "ANTIDOPING KOMPETENSIYASI":"АНТИДОПИНГОВАЯ КОМПЕТЕНТНОСТЬ",
 "PhD Ta’lim Portali · 2026":"Образовательный портал PhD · 2026",
 "Modullar":"Модули","🤖 AI Dori":"🤖 ИИ Лекарства","📊 Dashboard":"📊 Дашборд","🎯 Trening":"🎯 Тренинг","Toza Sport":"Чистый спорт",
@@ -528,7 +482,7 @@ const RU_DICT = {
 "Klinik Holatlar":"Клинические случаи","Haqiqiy doping voqealari asosida örganiş — xato va töğri yöl, WADA qoidalari.":"Обучение на реальных допинг-случаях — ошибки и верный путь, правила WADA.",
 "Antidoping Luğat":"Антидопинговый словарь","WADA atamalarining özbekça izohli luğati — 35+ atama, qidiruv va alifbo filtri.":"Толковый словарь терминов WADA — 35+ терминов, поиск и алфавитный фильтр.",
 "🎥 5 film":"🎥 5 фильмов","🏆 Оскар":"🏆 Оскар","📖 Tahlil":"📖 Анализ","📋 12 holat":"📋 12 случаев","❌→✅ Tahlil":"❌→✅ Анализ","📜 WADA qoida":"📜 Правила WADA","🔤 35+ atama":"🔤 35+ терминов","🔍 Qidiruv":"🔍 Поиск","📌 Harflar":"📌 Алфавит",
-"WADA Ma’lumotlar Bazasi":"База данных WADA","Taqiqlangan Moddalar Röyxati (2026)":"Список запрещённых веществ (2026)",
+"WADA Ma’lumotlar Bazasi":"База данных WADA","Taqiqlangan moddalar va usullar":"Запрещённые вещества и методы",
 "Barça kategoriyalar":"Все категории","Modda nomi":"Название вещества","Misollar":"Примеры","Ta’siri":"Действие","Xavf darajasi":"Уровень риска",
 "Özbekistonda birinçi":"Впервые в Узбекистане","AI Dori Tekşirgiç":"ИИ-проверка лекарств",
 "Istalgan dori, qöşimça yoki mahsulot nomini yozing — AI Dori Tekşirgiç WADA 2026 qoidalari asosida javob beradi":"Введите название любого лекарства, добавки или продукта — ИИ-проверка ответит по правилам WADA 2026",
@@ -556,8 +510,8 @@ const RU_DICT = {
 "📝 Murabbiylar testi — 20 savol":"📝 Тест для тренеров — 20 вопросов",
 "📝 Metodistlar testi — 20 savol":"📝 Тест для методистов — 20 вопросов",
 "📝 Sportçilar testi — 20 savol":"📝 Тест для спортсменов — 20 вопросов",
-"@antidopi kanaliga obuna böling":"Подпишитесь на канал @antidopi",
-"Test natijangiz va Özlaştirildi tasdiqnomangiz şu kanalga yuboriladi.":"Результат теста и подтверждение освоения отправляются в этот канал.",
+"@antidopi kanali (ixtiyoriy)":"Канал @antidopi (по желанию)",
+"Tasdiqnomani yuklab olish yoki kanalga joylashni o‘zingiz tanlaysiz.":"Вы сами решаете, скачать подтверждение или поделиться им в канале.",
 "📢 Kanalga ötiş →":"📢 Перейти в канал →",
 "Ma’lumotlaringizni kiriting":"Введите ваши данные",
 "🚀 Testni boşlaş":"🚀 Начать тест","✅ Natijani köriş":"✅ Показать результат","🔄 Qayta boşlaş":"🔄 Начать заново",
@@ -592,18 +546,18 @@ const RU_DICT = {
 const HTML_SWAP_LIST = [
 [".hero h1","Антидопинговая <em>Образовательная</em> Платформа"],
 [".hero-lead-text","Для честного спорта, чистой конкуренции и здорового поколения — 4 целевые аудитории, 64 темы и национальная система подтверждения освоения."],
-["#wada-sec .section-sub","Введите название вещества или отфильтруйте по категории. <strong>Версия:</strong> WADA Prohibited List 2026 (в силе с 01.01.2026). S1, S2, S4, S5, M1-M3 — запрещены всегда; S3, S6, S7, S8, S9 — только <strong>в соревновательный период</strong>."],
-["#rahbar-reg div[style*='border-radius:8px']","✅ Если наберёте более 75%, ваше подтверждение освоения (O‘zlashtirildi) будет автоматически отправлено в канал <b>@antidopi</b>."],
-["#murabbiy-reg div[style*='border-radius:8px']","✅ Если наберёте более 75%, ваше подтверждение освоения (O‘zlashtirildi) будет автоматически отправлено в канал <b>@antidopi</b>."],
-["#metodist-reg div[style*='border-radius:8px']","✅ Если наберёте более 75%, ваше подтверждение освоения (O‘zlashtirildi) будет автоматически отправлено в канал <b>@antidopi</b>."],
-["#sportchi-reg div[style*='border-radius:8px']","✅ Если наберёте более 75%, ваше подтверждение освоения (Özlaştirildi) будет автоматически отправлено в канал <b>@antidopi</b>."]
+["#wada-sec .section-sub","Примеры из списка WADA. S0–S5 и M1–M3 запрещены всегда, S6–S9 в соревновательный период. P1 относится к отдельным видам спорта. Сверьте исключения с официальным списком."],
+["#rahbar-reg div[style*='border-radius:8px']","Тест можно пройти без имени. Для именного подтверждения нужно указать имя и набрать не менее 75%. Баллы сохраняются на устройстве без имени."],
+["#murabbiy-reg div[style*='border-radius:8px']","Тест можно пройти без имени. Для именного подтверждения нужно указать имя и набрать не менее 75%. Баллы сохраняются на устройстве без имени."],
+["#metodist-reg div[style*='border-radius:8px']","Тест можно пройти без имени. Для именного подтверждения нужно указать имя и набрать не менее 75%. Баллы сохраняются на устройстве без имени."],
+["#sportchi-reg div[style*='border-radius:8px']","Тест можно пройти без имени. Для именного подтверждения нужно указать имя и набрать не менее 75%. Баллы сохраняются на устройстве без имени."]
 ];
 
 
 const PH_I18N = [
 ["wada-search","Поиск вещества..."],
 ["drug-input","Введите название лекарства..."],
-["ai-drug-input","Например: Ибупрофен, Сальбутамол ингалятор, протеин, Витамин C..."],
+["ai-drug-input","Например: Ибупрофен, Сальбутамол, Витамин C..."],
 ["faq-search","Поиск вопроса..."],
 ["gloss-search","Поиск термина..."],
 ["rahbar-ism","Имя и фамилия (например: Алишер Каримов)"],
@@ -674,7 +628,7 @@ window.scenariosRu=[
    ]},
   {id:'tue',icon:'🫁',title:'Приступ астмы и TUE (исключение)',desc:'На тренировке сильный приступ удушья. Врач дал ингалятор (сальбутамол), но TUE ещё не оформлен.',color:'#0891b2',bg:'#ecfeff',
    choices:[
-    {text:'Приму помощь, соберу все выписки и немедленно подам на ретроактивный TUE',correct:true,result:'✅ ВЕРНО! Жизнь и здоровье на первом месте. По Международному стандарту WADA ISTUE в экстренных ситуациях гарантировано право на ретроактивный (обратный) TUE.'},
+    {text:'Приму помощь, сохраню документы и уточню необходимость ТИ',correct:true,result:'✅ Верно. Не откладывайте помощь. Сверьте условия WADA для ингаляционного сальбутамола. При необходимости уточните порядок подачи на ретроактивное ТИ.'},
     {text:'Откажусь от лекарства из-за отсутствия TUE и буду терпеть удушье',correct:false,result:'❌ ОШИБКА! Ни в коем случае не рискуйте жизнью! Спортивные правила не стоят выше жизни человека. Скорая помощь оказывается немедленно.'},
     {text:'Воспользуюсь ингалятором, а на допинг-контроле скрою этот факт',correct:false,result:'❌ ОЧЕНЬ ОПАСНО! Сокрытие факта приёма — прямое нарушение. В протокол допинг-контроля обязательно вносятся все принятые препараты.'}
    ]},
@@ -726,7 +680,7 @@ murabbiy:[
 {q:"Когда поднимать тему антидопинга с молодёжью?",opts:["Только перед соревнованием","Напоминать каждую неделю в начале тренировки","Один спецурок","Только если спросят"],a:1},
 {q:"Первая задача тренера при приходе DCO?",opts:["Спорить с DCO","Сообщить спортсмену, быть рядом, вызвать координатора","Уберечь спортсмена от теста","Просить отложить тест"],a:1},
 {q:"Какие знаки сертификации БАД надёжны?",opts:["Любая надпись «natural»","Только российские бренды","Informed Sport, NSF, Cologne List","Любые из аптеки"],a:2},
-{q:"Когда и в какой срок подаётся ретроактивное TUE?",opts:["Только планово","Экстренный случай, 30 дней","Экстренный случай, 7 дней","Через месяц после соревнования"],a:2},
+{q:"Что может быть основанием для подачи заявления на ретроактивное ТИ?",opts:["Реклама","Усталость","Необходимость экстренной медицинской помощи","Совет товарища"],a:2},
 {q:"Что означает «периодизация»?",opts:["Только недельный план нагрузок","Естественная адаптация через циклы нагрузки и восстановления","Повышение нагрузки допингом","Отдых только в праздники"],a:1},
 {q:"Чего тренер НЕ должен говорить спортсмену при приходе DCO?",opts:["Вызовите координатора","Проверьте удостоверение","Не сдавайте тест или отложите","Сохраняйте спокойствие"],a:2},
 {q:"Почему энергетики опасны на тренировках?",opts:["Слишком дорогие","Скрытые стимуляторы и риск контаминации","Просто калорийные","Не опасны"],a:1},
@@ -744,7 +698,7 @@ metodist:[
 {q:"Сколько основных глав в Кодексе WADA?",opts:["10","15","20","25"],a:3},
 {q:"Какие данные управляются в системе ADAMS?",opts:["Только результаты тестов","Whereabouts, тесты, TUE и профиль спортсмена","Только заявки TUE","Только финансовые отчёты"],a:1},
 {q:"За какой срок TUEC рассматривает заявку TUE?",opts:["3 дня","7 дней","21 день","60 дней"],a:2},
-{q:"В какой срок подаётся ретроактивное TUE при экстренном случае?",opts:["24 часа","7 дней","30 дней","3 месяца"],a:1},
+{q:"Что делать после экстренной помощи?",opts:["Выбросить документы","Сохранить документы и оперативно уточнить условия ТИ","Всегда ждать месяц","Скрыть лечение"],a:1},
 {q:"В какой срок после AAF можно запросить анализ B-пробы?",opts:["3 дня","10 дней","30 дней","60 дней"],a:1},
 {q:"Когда должны обновляться данные Whereabouts?",opts:["В середине квартала","В начале квартала","До конца квартала","В любое время"],a:2},
 {q:"Каким нарушением являются 3 пропущенных теста за 12 месяцев?",opts:["ADRV 2.1","ADRV 2.3","ADRV 2.4","ADRV 2.8"],a:2},
@@ -776,7 +730,7 @@ sportchi:[
 {q:"Где проверить, есть ли вещество в запрещённом списке?",opts:["google.com","talim-uznada.uz","wada-ama.org/en/prohibited-list","sportedu.uz"],a:2},
 {q:"Безопасно ли принимать лекарство по рецепту врача?",opts:["Да, рецепт всегда защищает","Нет — нужно проверить действующее вещество в Запрещённом списке","Да, если выписал местный врач","Разрешено только вне соревнований"],a:1},
 {q:"Что спортсмен получает на платформе ADEL?",opts:["Только информацию","Бесплатное онлайн-обучение и сертификат","Только платные курсы","Результаты тестов"],a:1},
-{q:"В какой форме разрешён дексаметазон?",opts:["Перорально (таблетки)","Внутривенно","Внутрисуставная инъекция","Во всех формах"],a:2},
+{q:"Какие пути введения дексаметазона запрещены по S9 в соревновательный период?",opts:["Только таблетки","Только внутривенно","Любые инъекции, пероральный и ректальный пути","Только внутрисуставно"],a:2},
 {q:"Что будет при приёме запрещённого вещества без TUE?",opts:["Сначала предупреждение","Считается AAF или ADRV","Проверяют только на соревнованиях","Ничего"],a:1},
 {q:"Когда отмечается «Play True Day»?",opts:["Ежегодно в январе","Ежегодно в апреле (в день, объявленный WADA)","Ежегодно в мае","Ежегодно в октябре"],a:1},
 {q:"Безопасно ли масло CBD (каннабидиол)?",opts:["Да, полностью","Нет, запрещено WADA","Качественный CBD без THC допустим, но во многих продуктах есть следы THC","Разрешено только вне соревнований"],a:2},
