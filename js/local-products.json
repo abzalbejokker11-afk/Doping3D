@@ -4,32 +4,42 @@
     {
       "name": "Finolin",
       "ru": "Финолин",
-      "ingredients": ["Pentoxifylline"],
+      "ingredients": [
+        "Pentoxifylline"
+      ],
       "form": "Infuzion eritma, 0,5 mg/ml",
       "manufacturer": "Samarkand England Eco-Medical",
       "registration": "DV/M 04841/03/25",
       "source": "https://back.uzpharm-control.uz/media/documents/%D0%A4%D0%B0%D1%80%D0%BC%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D0%BA-1-2025-%D0%9E%D0%91%D0%A9_Dtb3mc4.pdf",
-      "year": 2025
+      "year": 2025,
+      "formRu": "Раствор для инфузий, 0,5 мг/мл"
     },
     {
       "name": "Fluzaneks",
       "ru": "Флузанекс",
-      "ingredients": ["Fluconazole"],
+      "ingredients": [
+        "Fluconazole"
+      ],
       "form": "Infuzion eritma, 2 mg/ml",
       "manufacturer": "Samarkand England Eco-Medical",
       "registration": "DV/M 04867/03/25",
       "source": "https://back.uzpharm-control.uz/media/documents/%D0%A4%D0%B0%D1%80%D0%BC%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%B8%D0%BA-1-2025-%D0%9E%D0%91%D0%A9_Dtb3mc4.pdf",
-      "year": 2025
+      "year": 2025,
+      "formRu": "Раствор для инфузий, 2 мг/мл"
     },
     {
       "name": "Mildronate",
       "ru": "Милдронат",
-      "ingredients": ["Meldonium"],
+      "ingredients": [
+        "Meldonium"
+      ],
       "form": "Shakl va dozani qadoqdan tekshiring",
       "manufacturer": "JSC Grindeks",
       "registration": "Ishlab chiqaruvchi ma’lumoti",
       "source": "https://grindeks.com/en/jsc-grindeks-and-world-anti-doping-agency-have-agreed-on-cooperation/",
-      "year": 2016
+      "year": 2016,
+      "formRu": "Уточните форму и дозу на упаковке",
+      "registrationRu": "Информация производителя"
     }
   ]
 }
