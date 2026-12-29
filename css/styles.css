@@ -1421,3 +1421,118 @@ html.nx #checker-sec #ai-result:empty,html.nx #checker-sec #drug-results:empty{d
 .wada-source{margin:0 auto 16px;font-size:14px;text-align:center}
 .wada-source a{color:var(--blue);font-weight:700}
 html.nx.dark .wada-source a{color:#93c5fd}
+
+/* Competition planner. Scoped so the lesson tabs and existing cards keep their dimensions. */
+html.nx a.plan-link{display:flex;align-items:center;gap:10px;border:1px solid #addbd7;border-radius:14px;background:#edfbf8;color:#075a58;padding:10px 14px;min-height:46px;font:700 14px/1.35 Inter,sans-serif;text-decoration:none;cursor:pointer}
+html.nx a.plan-link:hover{background:#daf6f0;border-color:#5da6a1}
+a.plan-link svg{flex:none}
+a.plan-link span:last-child{margin-left:auto;font-size:19px}
+a.plan-link .plan-badge:not(:empty){font-size:12px;font-weight:700;line-height:1.3;border-left:1px solid #6caeaa;padding-left:10px}
+a.plan-link .plan-badge:empty{display:none}
+.plan-home{margin-top:10px;max-width:495px}
+.plan-module{margin:0 auto 16px}
+.plan-return{margin:0 auto 14px;max-width:fit-content}
+html.nx.dark a.plan-link{background:#0d363e;color:#a5fff1;border-color:#2f7779}
+html:has(#competition-plan[open]){overflow:hidden}
+#competition-plan{
+ --cp-bg:#f3f7fd;--cp-card:#fff;--cp-ink:#102e52;--cp-sub:#46607c;--cp-line:#d9e4ef;
+ --cp-blue:#144fc2;--cp-wash:#eef5ff;--cp-green:#066559;--cp-mint:#e5f7f2;--cp-alert:#844000;--cp-cream:#fff3dd;
+ color:var(--cp-ink);background:var(--cp-bg);border:0;border-radius:24px;overflow:hidden;
+ margin:auto;padding:0;width:min(940px,96vw);max-width:100%;max-height:94vh;max-height:94dvh;
+ font:400 15px/1.48 Inter,system-ui,sans-serif;box-shadow:0 26px 96px #00112655;overscroll-behavior:contain
+}
+html.dark #competition-plan{
+ color-scheme:dark;--cp-bg:#09162a;--cp-card:#11243c;--cp-ink:#eff5ff;--cp-sub:#c0d0e5;--cp-line:#2b435f;
+ --cp-blue:#92caff;--cp-wash:#183455;--cp-green:#8ff0dc;--cp-mint:#0b393e;--cp-alert:#ffdfad;--cp-cream:#422e1c
+}
+#competition-plan::backdrop{background:rgba(3,19,47,.65)}
+#competition-plan[open]{display:flex;flex-direction:column}
+#competition-plan [hidden]{display:none!important}
+#competition-plan :focus-visible,.plan-link:focus-visible{outline:3px solid var(--cp-blue,#1d4ed8);outline-offset:2px}
+#competition-plan :is(h2,h3,p){margin:0;color:inherit;letter-spacing:normal;line-height:inherit}
+#competition-plan button{cursor:pointer;font:inherit;border:none}
+#competition-plan .cp-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cp-card);padding:16px 24px;border-bottom:1px solid var(--cp-line)}
+#competition-plan .cp-head p{font-size:11px;color:var(--cp-blue);font-weight:800;text-transform:uppercase;letter-spacing:1.4px}
+#competition-plan .cp-head h2{font-size:23px;line-height:1.25;font-weight:820;margin-top:2px}
+#competition-plan #plan-close{background:var(--cp-wash);color:var(--cp-ink);border-radius:50%;width:44px;height:44px;flex:none;font-size:28px;line-height:1}
+#competition-plan .cp-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding:16px;padding:18px 20px}
+.cp-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:16px;align-items:start}
+.cp-side{min-width:0;display:grid;gap:14px}
+.cp-card{min-width:0;background:var(--cp-card);border-radius:18px;padding:17px;border:1px solid var(--cp-line);box-shadow:0 3px 10px rgba(18,61,109,.035)}
+#competition-plan .cp-hero{isolation:isolate;position:relative;overflow:hidden;margin:-18px -18px 14px;color:#fff;background:linear-gradient(112deg,#103880,#135ed5 70%,#0089a9);border-radius:18px 18px 0 0;padding:17px 19px;min-height:100px;display:grid;align-content:center;gap:4px}
+.cp-hero::after{content:"";position:absolute;right:-65px;top:-126px;z-index:-1;width:188px;height:245px;border:1px solid #fff4;border-radius:44%;transform:rotate(36deg);box-shadow:0 0 0 10px #fff1,0 0 0 22px #fff1,0 0 0 34px #fff1,0 0 0 46px #fff1}
+#plan-caption{font-weight:650;font-size:14px;color:#e1f2ff}
+#plan-value{line-height:1.2;font-size:clamp(21px,4vw,26px);font-weight:800}
+#plan-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-variant-numeric:tabular-nums;text-align:center}
+#plan-clock strong{font-size:clamp(21px,6vw,30px);line-height:1.1;display:block}
+#plan-clock span{font-size:12px;color:#ebf5ff;font-weight:600}
+#plan-clock>div+div{border-left:1px solid #ffffff50}
+.cp-when{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+.cp-when label{min-width:0;font-weight:700;font-size:14px}
+#competition-plan :is(input:not([type=checkbox]),select){display:block;width:100%;max-width:100%;min-width:0;height:46px;padding:0 9px;background:var(--cp-card);color:var(--cp-ink);border:1px solid var(--cp-line);border-radius:10px;font:500 16px/1.3 Inter,system-ui,sans-serif;margin-top:6px;box-sizing:border-box;text-align:left}
+#competition-plan input:disabled{opacity:.6}
+#competition-plan input::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+#competition-plan .cp-hint,#competition-plan #plan-storage{font-size:13px;color:var(--cp-sub)}
+#competition-plan .cp-hint{margin-top:9px}
+#competition-plan h3,.cp-heading,#plan-guide summary{font-size:17px;font-weight:800}
+#competition-plan #plan-restriction,#competition-plan #plan-reminder,#competition-plan .cp-urgent,#competition-plan #plan-completion{font-size:14px;font-weight:570;background:var(--cp-wash);border-radius:12px;padding:12px;margin-top:12px}
+#competition-plan #plan-restriction[data-type=alert],#competition-plan .cp-urgent{background:var(--cp-cream);color:var(--cp-alert)}
+#competition-plan #plan-completion{color:var(--cp-green);background:var(--cp-mint)}
+.cp-links,.cp-row,.cp-foot{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cp-links,.cp-foot{flex-wrap:wrap;margin-top:11px}
+#competition-plan .cp-links a,#competition-plan .cp-links button,#competition-plan #plan-clear{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;color:var(--cp-blue);text-decoration:none}
+#competition-plan #plan-check{background:#1d55d6;color:#fff;padding:8px 14px;border-radius:12px}
+#competition-plan #plan-clear{background:transparent}
+#competition-plan :is(.cp-links a,#plan-clear):hover{text-decoration:underline}
+#plan-done{padding:4px 10px;background:var(--cp-mint);color:var(--cp-green);border-radius:8px;font-size:14px;white-space:nowrap}
+#plan-progress{display:block;border:0;height:7px;width:100%;margin:12px 0 5px;border-radius:6px;overflow:hidden;background:var(--cp-line);accent-color:#0b9784}
+#plan-progress::-webkit-progress-bar{background:var(--cp-line)}
+#plan-progress::-webkit-progress-value{background:#0b9784;border-radius:6px}
+#plan-progress::-moz-progress-bar{background:#0b9784}
+.cp-task{display:flex;min-height:46px;gap:12px;padding:11px 0;cursor:pointer;font-size:14px;font-weight:540;align-items:flex-start}
+.cp-task+.cp-task{border-top:1px solid var(--cp-line)}
+.cp-task:last-of-type{padding-bottom:3px}
+#competition-plan input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#087b71;flex:none;cursor:pointer}
+.cp-task input:checked+span{color:var(--cp-green)}
+.cp-tue{border-left:4px solid #0e9a89}
+#plan-guide summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;color:var(--cp-green)}
+#plan-guide summary::-webkit-details-marker{display:none}
+#plan-guide summary::after{content:"+";font-size:25px}
+#plan-guide[open] summary::after{content:"−"}
+#plan-guide{font-size:14px}
+#plan-guide ol{padding-left:20px;margin:12px 0}
+#plan-guide li{margin-bottom:8px}
+#plan-guide li::marker{font-weight:800;color:var(--cp-green)}
+@media(max-width:760px){
+ html.nx .plan-home{max-width:none}
+ #competition-plan{width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0}
+ #competition-plan .cp-head{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 11px}
+ #competition-plan .cp-head h2{font-size:20px}
+ #competition-plan .cp-scroll{padding:12px max(12px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left))}
+ .cp-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .cp-side{display:contents}
+ .cp-card{padding:14px}
+ #competition-plan .cp-hero{margin:-15px -15px 13px;padding:15px;min-height:88px}
+ .cp-tue{grid-row:3}
+ .cp-links{gap:6px}
+ #competition-plan #plan-check{padding:7px 12px}
+}
+@media(max-width:370px){
+ html.nx a.plan-link{font-size:13px;gap:6px;padding:8px 10px}
+ .cp-when{gap:6px}
+ #competition-plan input:not([type=checkbox]){font-size:16px;padding:0 4px}
+ .cp-when label{font-size:13px}
+ #competition-plan .cp-links button,#competition-plan .cp-links a{font-size:13px}
+ #plan-clock span{font-size:11px}
+}
+#competition-plan #plan-selected:not(:empty){font-weight:700;color:var(--cp-blue);font-size:14px;margin:9px 0 -6px}
+#competition-plan #plan-jump{display:none}
+@media(max-width:760px){
+  #competition-plan #plan-jump{display:inline-flex;align-items:center;justify-content:center;min-height:40px;background:#0e3776;border:1px solid #a8d5ff;color:white;border-radius:12px;font-size:13px;font-weight:700;padding:5px 10px}
+  #competition-plan #plan-jump:focus-visible{outline-color:white}
+  #competition-plan .cp-hero{padding:11px 14px 15px;gap:7px}
+}
+@media(max-width:370px){
+  #plan-caption{font-size:13px}
+  #competition-plan #plan-jump{font-size:12px;padding:5px 7px}
+}

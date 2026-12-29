@@ -1,10 +1,10 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
-const CACHE_NAME = 'doping-app-uzmed1';
+const CACHE_NAME = 'doping-app-plan1';
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
 const CORE = [
-  './', './css/styles.css?v=uzmed1', './js/data.js?v=uzmed1',
-  './js/app.js?v=uzmed1', './js/drug-lookup.js?v=uzmed1',
+  './', './css/styles.css?v=plan1', './js/data.js?v=uzmed1',
+  './js/app.js?v=plan1', './js/competition.js?v=plan1', './js/drug-lookup.js?v=uzmed1',
   './js/search.js?v=uzmed1', './manifest.json'
 ].map(local);
 const STATIC = new Set(CORE.concat([

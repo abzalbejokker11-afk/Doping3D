@@ -14,7 +14,7 @@ let output=input.replace(/<script src="(js\/[a-z-]+\.js)(\?[^"]*)?"(?: integrity
     hashes.push(digest);
     return '<script src="'+src+version+'" integrity="'+digest+'" defer></script>';
   });
-if(hashes.length!==5)throw Error('Review the list of expected scripts');
+if(hashes.length!==6)throw Error('Review the list of expected scripts');
 output=output.replace(/; script-src [^;]+;/, "; script-src 'self' 'strict-dynamic' "+hashes.map(h=>"'"+h+"'").join(' ')+';');
 if(!output.includes("'strict-dynamic'"))throw Error('Missing CSP');
 if(process.argv.includes('--check')){

@@ -81,7 +81,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
   m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id.replace('modal-',''))});
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>{
+  if(e.key==='Escape' && !document.querySelector('#competition-plan[open]'))document.querySelectorAll('.modal-overlay.open').forEach(m=>{
     closeModal(m.id.replace('modal-',''));
   });
 });
@@ -2087,7 +2087,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   });
   countVisit();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=uzmed1')
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=plan1')
       .catch(() => console.warn('Offline cache unavailable.')), {once:true});
   }
 })();
