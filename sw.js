@@ -1,14 +1,14 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
-const CACHE_NAME = 'doping-app-athlete1';
+const CACHE_NAME = 'doping-app-uzmed1';
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
 const CORE = [
-  './', './css/styles.css?v=athlete1', './js/data.js?v=athlete1',
-  './js/app.js?v=athlete1', './js/drug-lookup.js?v=athlete1',
-  './js/search.js?v=athlete1', './manifest.json'
+  './', './css/styles.css?v=uzmed1', './js/data.js?v=uzmed1',
+  './js/app.js?v=uzmed1', './js/drug-lookup.js?v=uzmed1',
+  './js/search.js?v=uzmed1', './manifest.json'
 ].map(local);
 const STATIC = new Set(CORE.concat([
-  './js/rxnorm-index.json?v=athlete1', './js/local-products.json?v=athlete1',
+  './js/rxnorm-index.json?v=uzmed1', './js/local-products.json?v=uzmed1',
   './assets/img/hero-banner.jpg?v=20261114_v24', './logo.png',
   ...['rahbar','murabbiy','sportchi','metodist'].map(role=>'./assets/img/icon-'+role+'.webp'),
   ...['inter-latin','inter-latin-ext','inter-cyrillic','space-grotesk-latin','space-grotesk-latin-ext']
@@ -26,7 +26,7 @@ self.addEventListener('activate', event => {
     // Optional visuals must not delay activation or block offline search on failure.
     if (self.navigator.connection?.saveData) return;
     const cache=await caches.open(CACHE_NAME);
-    const extras=[...STATIC].filter(url=>!CORE.includes(url) && !url.endsWith('.json?v=athlete1'));
+    const extras=[...STATIC].filter(url=>!CORE.includes(url) && !url.endsWith('.json?v=uzmed1'));
     await Promise.allSettled(extras.map(async url=>{
       if(!await cache.match(url)) await cache.add(new Request(url,{cache:'force-cache'}));
     }));

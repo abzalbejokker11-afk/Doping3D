@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   var scriptUrl = document.currentScript && document.currentScript.src;
-  var indexUrl = new URL('rxnorm-index.json?v=athlete1', scriptUrl || location.href).href;
-  var productsUrl = new URL('local-products.json?v=athlete1', scriptUrl || location.href).href;
+  var indexUrl = new URL('rxnorm-index.json?v=uzmed1', scriptUrl || location.href).href;
+  var productsUrl = new URL('local-products.json?v=uzmed1', scriptUrl || location.href).href;
   var sources = {
     2026: 'https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf',
     2027: 'https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_26_august_2026_2.pdf'
@@ -46,10 +46,10 @@
     ['Modafinil','Модафинил','modafinil','S6','competition'],
     ['Metilfenidat','Метилфенидат','methylphenidate','S6','competition'],
     ['Tramadol','Трамадол','tramadol','S7','competition'],
-    ['Salbutamol','Сальбутамол','albuterol|salbutamol','S3','conditional'],
+    ['Salbutamol','Сальбутамол','albuterol|salbutamol|salbutamol sulfate|сальбутамола сульфат|salbutamol sulfat','S3','conditional'],
     ['Formoterol','Формотерол','formoterol','S3','conditional'],
     ['Salmeterol','Салметерол','salmeterol','S3','conditional'],
-    ['Deksametazon','Дексаметазон','dexamethasone','S9','conditional'],
+    ['Deksametazon','Дексаметазон','dexamethasone|dexamethasone phosphate|дексаметазона фосфат|deksametazon fosfat','S9','conditional'],
     ['Prednizolon','Преднизолон','prednisolone','S9','conditional'],
     ['Prednizon','Преднизон','prednisone','S9','conditional'],
     ['Betametazon','Бетаметазон','betamethasone','S9','conditional']
@@ -74,6 +74,35 @@
     ,['Gidrokortizon','Гидрокортизон','hydrocortisone','S9','conditional']
     ,['Triamsinolon atsetonid','Триамцинолона ацетонид','triamcinolone acetonide','S9','conditional']
   ];
+  // P1 and S3 examples listed in both editions (pp. 20 and 9).
+  [
+    ['Atsebutolol','Ацебутолол','acebutolol'],['Alprenolol','Альпренолол','alprenolol'],
+    ['Atenolol','Атенолол','atenolol'],['Betaksolol','Бетаксолол','betaxolol'],
+    ['Bisoprolol','Бисопролол','bisoprolol|bisoprolol fumarate|бисопролола фумарат|bisoprolol fumarat'],
+    ['Bunolol','Бунолол','bunolol'],['Karteolol','Картеолол','carteolol'],
+    ['Karvedilol','Карведилол','carvedilol'],['Seliprolol','Целипролол','celiprolol'],
+    ['Esmolol','Эсмолол','esmolol|esmolol hydrochloride|эсмолола гидрохлорид|esmolol gidroxlorid'],
+    ['Labetalol','Лабеталол','labetalol'],['Metipranolol','Метипранолол','metipranolol'],
+    ['Metoprolol','Метопролол','metoprolol'],['Nadolol','Надолол','nadolol'],
+    ['Nebivolol','Небиволол','nebivolol'],['Oksprenolol','Окспренолол','oxprenolol'],
+    ['Pindolol','Пиндолол','pindolol'],['Propranolol','Пропранолол','propranolol'],
+    ['Sotalol','Соталол','sotalol'],['Timolol','Тимолол','timolol|timolol maleate|тимолола малеат|timolol maleat']
+  ].forEach(r => rules.push([...r, 'P1', 'conditional']));
+  [
+    ['Arformoterol','Арформотерол','arformoterol'],['Fenoterol','Фенотерол','fenoterol'],
+    ['Higenamin','Гигенамин','higenamine|хигенамин'],['Indakaterol','Индакатерол','indacaterol'],
+    ['Levosalbutamol','Левосальбутамол','levosalbutamol|levalbuterol'],
+    ['Olodaterol','Олодатерол','olodaterol'],['Prokaterol','Прокатерол','procaterol'],
+    ['Reproterol','Репротерол','reproterol'],['Tretoquinol','Третоквинол','tretoquinol|trimetoquinol'],
+    ['Tulobuterol','Тулобутерол','tulobuterol']
+  ].forEach(r => rules.push([...r, 'S3', 'always']));
+  rules.push(
+    ['Mannitol','Маннитол','mannitol|маннит','S5','conditional'],
+    ['Oksimetazolin','Оксиметазолин','oxymetazoline|oxymetazoline hydrochloride|оксиметазолина гидрохлорид','S6','conditional'],
+    ['Ksilometazolin','Ксилометазолин','xylometazoline|xylometazoline hydrochloride|ксилометазолина гидрохлорид','S6','conditional'],
+    ['Kofein','Кофеин','caffeine','S6','monitor'],
+    ['Fenilefrin','Фенилэфрин','phenylephrine|phenylephrine hydrochloride|фенилэфрина гидрохлорид|fenilefrin gidroxlorid','S6','monitor']
+  );
   var records = [], exact = new Map(), grams = new Map(), prefixes = new Map(), loaded = false, productsLoaded = false, pending = null, retryAfter = 0;
   function addMap(map, key, index) {
     if (!key) return;
@@ -107,9 +136,45 @@
     ['Tsetirizin','Цетиризин','cetirizine','20610'],
     ['Loratadin','Лоратадин','loratadine','28889'],
     ['Omeprazol','Омепразол','omeprazole','7646'],
-    ['Kofein','Кофеин','caffeine','1886'],
     ['Flukonazol','Флуконазол','fluconazole','4450']
   ].forEach(function (r) { register(r[0], r[1], r[2].split('|'), '', 'unknown', 'reference', r[3]); });
+  // Unlike fuzzy keys, package keys retain decimal points, concentration and unit separators.
+  const packageIndex = new Map();
+  // This conversion is only for strengths printed as e.g. 50 mg + 12,5 mg.
+  function dosageText(q){
+    return String(q).replace(/(\d),(?=\d)/g,'$1.')
+      .replace(/(\d)\s*(?:mg|мг)\s*\+\s*(?=\d+(?:\.\d+)?\s*(?:mg|мг))/gi,'$1/')
+      .replace(/(formula|формула)\+(?=\s|$)/gi,'$1 Plus');
+  }
+  function ingredientRule(inn){
+    const ids=(exact.get(normalize(inn))||[]).filter(i=>records[i].kind==='rule');
+    return ids.length===1?records[ids[0]]:null;
+  }
+  function packageKey(value) {
+    return dosageText(value).normalize('NFKC').toLowerCase().trim().replace(/®/g,'')
+      .replace(/[а-яёўқғҳ]/g,c=>translit[c] || '')
+      .replace(/(\d)\s*(mg|mkg|ml)(?=\s|$|\/)/g,'$1 $2')
+      .replace(/\s*\/\s*/g,'/').replace(/\s*%/g,'%')
+      .replace(/([a-z])[-‐‑–](?=[a-z])/g,'$1 ').replace(/\s+/g,' ');
+  }
+  function loadProducts(local) {
+    if (!local || !Array.isArray(local.products)) return;
+    for (const p of local.products) {
+      if (!p.name || !p.ru || !Array.isArray(p.ingredients) || !p.ingredients.length ||
+          !/^https:\/\/(?:back\.uzpharm-control\.uz\/media\/documents\/|grindeks\.com\/en\/|jurabek\.uz\/f\/|www\.krka\.uz\/_assets\/|nikapharm\.uz\/product\/)/.test(p.source || '')) continue;
+      if (p.checked) {
+        if (!Array.isArray(p.amounts) || (p.amounts.length && p.amounts.length !== p.ingredients.length) ||
+            !p.ingredients.every(n=>Array.isArray(local.substances?.[n]))) continue;
+        p.labels=p.ingredients.map(n=>local.substances[n]);
+      }
+      const aliases=p.aliases || [];
+      register(p.name,p.ru,aliases,'','unknown','product',p.registration);
+      records[records.length-1].product=p;
+      for (const key of new Set([p.name,p.ru,...aliases].map(packageKey))) addMap(packageIndex,key,p);
+    }
+    productsLoaded = packageIndex.size>0;
+    if (productsLoaded) document.dispatchEvent(new Event('drug-lookup-ready'));
+  }
   function warm() {
     if (pending) return pending;
     if ((loaded && productsLoaded) || Date.now() < retryAfter) return Promise.resolve();
@@ -118,17 +183,9 @@
       return fetch(url, {signal:controller.signal}).then(function (res) { return res.ok ? res.json() : null; })
         .catch(function () { return null; }).finally(function () { clearTimeout(timeout); });
     }
-    pending = Promise.all([loaded ? null : read(indexUrl), productsLoaded ? null : read(productsUrl)]).then(function (files) {
-      var data = files[0], local = files[1];
-      if (local && Array.isArray(local.products)) {
-        local.products.forEach(function (p) {
-        if (!p.name || !p.ru || !Array.isArray(p.ingredients) || !p.ingredients.length ||
-            !/^https:\/\/(back\.uzpharm-control\.uz|grindeks\.com)\//.test(p.source || '')) return;
-        register(p.name, p.ru, [], '', 'unknown', 'product', p.registration);
-        records[records.length-1].product = p;
-        });
-        productsLoaded = true;
-      }
+    // A slow RxNorm download must not delay the smaller Uzbek package catalogue.
+    const products = productsLoaded ? null : read(productsUrl).then(loadProducts);
+    const references = loaded ? null : read(indexUrl).then(function (data) {
       if (!loaded && data && Array.isArray(data.entries)) return new Promise(function (resolve) {
         var pos = 0;
         function chunk() {
@@ -149,7 +206,8 @@
         }
         chunk();
       });
-    }).then(function () {
+    });
+    pending = Promise.all([products,references]).then(function () {
       if (!loaded || !productsLoaded) retryAfter = Date.now() + 30000;
       document.dispatchEvent(new Event('drug-lookup-ready'));
     }).catch(function () { retryAfter = Date.now() + 30000; }).finally(function () { pending = null; });
@@ -176,11 +234,13 @@
     // Only an exact, unambiguous ingredient rule can produce a WADA result.
     const hasUnparsedText = /[^a-zа-яёўқғҳ0-9\sʼʻ‘’'.\-]/i.test(String(query).normalize('NFKC'));
     var exactRule = !hasUnparsedText && ruleHits.length === 1 ? records[ruleHits[0]] : null;
-    var productHits = hits.filter(function (i) { return records[i].kind === 'product'; });
+    const key=packageKey(query), productHits=packageIndex.get(key)||[];
+    const choose=exactRule||productHits.length>1||productHits[0]?.choose?.some(alias=>packageKey(alias)===key);
     var refHits = hits.filter(function (i) { return ['reference','IN','BN'].includes(records[i].kind); });
     var exactReference = !exactRule && !productHits.length && refHits.length ? records[refHits[0]] : null;
-    if (hits.length) return {
-      exactRule:exactRule, exactProduct:!hasUnparsedText && productHits.length === 1 ? records[productHits[0]].product : null,
+    if (hits.length || productHits.length) return {
+      exactRule:exactRule, exactProduct:!choose && productHits.length===1 ? productHits[0] : null,
+      variants:choose ? productHits : [],
       exactReference:exactReference,
       matches:hits.slice(0,6).map(function (i) { return {record:records[i], score:1}; })
     };
@@ -215,6 +275,18 @@
   }
   function note(rule, ru) {
     var name = rule.name;
+    if (rule.cls==='P1') return ru
+      ?'Запрещено в соревновании в автоспорте, бильярде, дартсе, гольфе и мини-гольфе. В стрельбе из лука, спортивной стрельбе и дисциплинах CMAS (фридайвинг, подводная охота и стрельба по мишеням) запрет действует и вне соревнований. Уточните федерацию и дисциплину по P1.'
+      :'Avtosport, bilyard, darts, golf va mini-golfda musobaqa vaqtida taqiqlangan. Kamondan otish, o‘q otish va CMASning fridiving, suv ostida ov va nishonga otish yo‘nalishlarida musobaqadan tashqarida ham taqiqlangan. Federatsiya va yo‘nalishni P1 bandida tekshiring.';
+    if (name==='Mannitol') return ru
+      ?'Внутривенное введение маннитола как плазмозаменителя запрещено всегда. Для других путей уточните условия в UzNADA.'
+      :'Mannitolni plazma hajmini oshiruvchi vosita sifatida vena ichiga yuborish har doim taqiqlangan. Boshqa usullarni UzNADA bilan aniqlashtiring.';
+    if (rule.mode==='monitor') return ru
+      ?'Вещество включено в программу мониторинга WADA и не запрещено по S6. Другие компоненты проверяются отдельно.'
+      :'Modda WADA kuzatuv dasturida. S6 bo‘yicha taqiqlanmagan. Boshqa moddalar alohida tekshiriladi.';
+    if (['Oksimetazolin','Ksilometazolin'].includes(name)) return ru
+      ?'Исключение S6 действует при применении в нос, глаза, уши или на кожу. Проверьте путь введения и другие вещества.'
+      :'S6 istisnosi burun, ko‘z, quloq yoki teriga mahalliy qo‘llashga tegishli. Qo‘llash yo‘li va boshqa moddalarni tekshiring.';
     if (rule.cls==='S6' && rule.mode==='conditional') return ru
       ?'В соревновании действует порог WADA в пробе мочи. Это не дозировка лекарства. Уточните условия у спортивного врача и антидопинговой организации.'
       :'Musobaqa davrida WADA siydik namunasidagi miqdorga chegara belgilaydi. Bu dori dozasi emas. Sport shifokori va antidoping tashkilotiga murojaat qiling.';
@@ -230,13 +302,15 @@
       :'Musobaqada har qanday inyeksiya (bo‘g‘im ichiga ham), og‘iz orqali (og‘iz shilliq qavati ham) va rektal yo‘llar taqiqlangan. Boshqa yo‘llar uchun WADA shartlarini tekshiring.';
     return '';
   }
-  root.DrugLookup = {find:find, warm:warm, sources:sources, normalize:normalize,
+  root.DrugLookup = {ingredientRule, dosageText, find:find, warm:warm, sources:sources, normalize:normalize,
     note:note, isExact:function(q){
+      if (packageIndex.has(packageKey(q))) return true;
       const ids=exact.get(normalize(q)) || [];
       if (/[,;+\n&]/.test(q)) return ids.some(i=>records[i].name.toLowerCase()===q.toLowerCase().trim());
       return ids.length>0;
     },
     year:function () { return new Date().getFullYear(); },
     loading:function () {return !!pending && Date.now() >= retryAfter;},
+    productsReady:function () {return productsLoaded;},
     size:function () { return records.length; }, ready:function () { return loaded; }};
 })(window);

@@ -1,5 +1,147 @@
 {
-  "description": "O‘zbekiston farmatsevtik xabarnomasida qayd etilgan mahsulotlar. Amaldagi ro‘yxat holati alohida tekshiriladi.",
+  "description": "O‘zbekiston uchun ishlab chiqaruvchi yo‘riqnomalari va mahsulot sahifalari. Amaldagi ro‘yxat yoki sotuv holatini tasdiqlamaydi.",
+  "substances": {
+    "Losartan": [
+      "Lozartan kaliy",
+      "Лозартан калия"
+    ],
+    "Hydrochlorothiazide": [
+      "Gidroxlorotiazid",
+      "Гидрохлоротиазид"
+    ],
+    "Enalapril": [
+      "Enalapril maleat",
+      "Эналаприла малеат"
+    ],
+    "Telmisartan": [
+      "Telmisartan",
+      "Телмисартан"
+    ],
+    "Valsartan": [
+      "Valsartan",
+      "Валсартан"
+    ],
+    "Perindopril": [
+      "Perindopril erbumin",
+      "Периндоприла эрбумин"
+    ],
+    "Amlodipine": [
+      "Amlodipin",
+      "Амлодипин"
+    ],
+    "Indapamide": [
+      "Indapamid",
+      "Индапамид"
+    ],
+    "Naproxen": [
+      "Naproksen natriy",
+      "Напроксен натрия"
+    ],
+    "Diclofenac": [
+      "Diklofenak natriy",
+      "Диклофенак натрия"
+    ],
+    "Bisoprolol": [
+      "Bisoprolol fumarat",
+      "Бисопролола фумарат"
+    ],
+    "Triamcinolone acetonide": [
+      "Triamsinolon atsetonid",
+      "Триамцинолона ацетонид"
+    ],
+    "Dexamethasone": [
+      "Deksametazon",
+      "Дексаметазон"
+    ],
+    "Furosemide": [
+      "Furosemid",
+      "Фуросемид"
+    ],
+    "Torasemide": [
+      "Torasemid",
+      "Торасемид"
+    ],
+    "Mannitol": [
+      "Mannitol",
+      "Маннитол"
+    ],
+    "Timolol": [
+      "Timolol",
+      "Тимолол"
+    ],
+    "Esmolol": [
+      "Esmolol gidroxlorid",
+      "Эсмолола гидрохлорид"
+    ],
+    "Ipratropium bromide": [
+      "Ipratropiy bromid",
+      "Ипратропия бромид"
+    ],
+    "Salbutamol": [
+      "Salbutamol",
+      "Сальбутамол"
+    ],
+    "Aminophylline": [
+      "Aminofillin",
+      "Аминофиллин"
+    ],
+    "Levocetirizine": [
+      "Levotsetirizin gidroxlorid",
+      "Левоцетиризина гидрохлорид"
+    ],
+    "Paracetamol": [
+      "Paratsetamol",
+      "Парацетамол"
+    ],
+    "Acetylcysteine": [
+      "Atsetilsistein",
+      "Ацетилцистеин"
+    ],
+    "Levocarnitine": [
+      "Levokarnitin",
+      "Левокарнитин"
+    ],
+    "Oxymetazoline": [
+      "Oksimetazolin",
+      "Оксиметазолин"
+    ],
+    "Xylometazoline": [
+      "Ksilometazolin",
+      "Ксилометазолин"
+    ],
+    "Dexpanthenol": [
+      "Dekspantenol",
+      "Декспантенол"
+    ],
+    "Caffeine": [
+      "Kofein",
+      "Кофеин"
+    ],
+    "Phenylephrine": [
+      "Fenilefrin gidroxlorid",
+      "Фенилэфрина гидрохлорид"
+    ],
+    "Chlorpheniramine": [
+      "Xlorfeniramin maleat",
+      "Хлорфенирамина малеат"
+    ],
+    "Ascorbic acid": [
+      "Askorbin kislotasi",
+      "Аскорбиновая кислота"
+    ],
+    "Acetylsalicylic acid": [
+      "Atsetilsalitsil kislotasi",
+      "Ацетилсалициловая кислота"
+    ],
+    "Ibuprofen": [
+      "Ibuprofen",
+      "Ибупрофен"
+    ],
+    "Nimesulide": [
+      "Nimesulid",
+      "Нимесулид"
+    ]
+  },
   "products": [
     {
       "name": "Finolin",
@@ -40,6 +182,2066 @@
       "year": 2016,
       "formRu": "Уточните форму и дозу на упаковке",
       "registrationRu": "Информация производителя"
+    },
+    {
+      "name": "Lorista 25 mg",
+      "ru": "Лориста 25 мг",
+      "aliases": [
+        "Lorista",
+        "Лориста"
+      ],
+      "ingredients": [
+        "Losartan"
+      ],
+      "amounts": [
+        "25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Lorista_25mg_50mg_100mg_for_UZB_in_RU_2023.pdf"
+    },
+    {
+      "name": "Lorista 50 mg",
+      "ru": "Лориста 50 мг",
+      "aliases": [
+        "Lorista",
+        "Лориста"
+      ],
+      "ingredients": [
+        "Losartan"
+      ],
+      "amounts": [
+        "50 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Lorista_25mg_50mg_100mg_for_UZB_in_RU_2023.pdf"
+    },
+    {
+      "name": "Lorista 100 mg",
+      "ru": "Лориста 100 мг",
+      "aliases": [
+        "Lorista",
+        "Лориста"
+      ],
+      "ingredients": [
+        "Losartan"
+      ],
+      "amounts": [
+        "100 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Lorista_25mg_50mg_100mg_for_UZB_in_RU_2023.pdf"
+    },
+    {
+      "name": "Lorista H 50/12.5 mg",
+      "ru": "Лориста Н 50/12,5 мг",
+      "aliases": [
+        "Lorista H",
+        "Лориста Н",
+        "Lorista",
+        "Lorista N",
+        "Lorista H 50",
+        "Lorista N 50",
+        "Lorista H 50/12.5",
+        "Lorista N 50/12.5 mg"
+      ],
+      "ingredients": [
+        "Losartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "50 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_lorista_H_for_UZB_in_RU_2023.pdf"
+    },
+    {
+      "name": "Lorista H 100/12.5 mg",
+      "ru": "Лориста Н 100/12,5 мг",
+      "aliases": [
+        "Lorista H100",
+        "Лориста Н100",
+        "Lorista",
+        "Lorista N100",
+        "Lorista H 100",
+        "Lorista N 100",
+        "Lorista N 100/12.5 mg"
+      ],
+      "ingredients": [
+        "Losartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "100 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Lorista_H100_RU_2022.pdf"
+    },
+    {
+      "name": "Lorista HD 100/25 mg",
+      "ru": "Лориста НД 100/25 мг",
+      "aliases": [
+        "Lorista HD",
+        "Лориста НД",
+        "Lorista",
+        "Lorista ND",
+        "Lorista HD 100",
+        "Lorista ND 100"
+      ],
+      "ingredients": [
+        "Losartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "100 mg",
+        "25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_lorista_HD_for_UZB_in_RU_2023.pdf"
+    },
+    {
+      "name": "Enap 2.5 mg",
+      "ru": "Энап 2,5 мг",
+      "aliases": [
+        "Enap",
+        "Энап"
+      ],
+      "ingredients": [
+        "Enalapril"
+      ],
+      "amounts": [
+        "2.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_2.5_mg_tablets_for_UZB_in_RU_finish_from_20_06_2024.pdf"
+    },
+    {
+      "name": "Enap 5 mg",
+      "ru": "Энап 5 мг",
+      "aliases": [
+        "Enap",
+        "Энап"
+      ],
+      "ingredients": [
+        "Enalapril"
+      ],
+      "amounts": [
+        "5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_5mg_RU_2021.pdf"
+    },
+    {
+      "name": "Enap 10 mg",
+      "ru": "Энап 10 мг",
+      "aliases": [
+        "Enap",
+        "Энап"
+      ],
+      "ingredients": [
+        "Enalapril"
+      ],
+      "amounts": [
+        "10 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_10mg_20mg_for_UZB_in_RU-1.pdf"
+    },
+    {
+      "name": "Enap 20 mg",
+      "ru": "Энап 20 мг",
+      "aliases": [
+        "Enap",
+        "Энап"
+      ],
+      "ingredients": [
+        "Enalapril"
+      ],
+      "amounts": [
+        "20 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_10mg_20mg_for_UZB_in_RU-1.pdf"
+    },
+    {
+      "name": "Enap-H 10/25 mg",
+      "ru": "Энап-Н 10/25 мг",
+      "aliases": [
+        "Enap-H",
+        "Энап-Н",
+        "Enap",
+        "Enap N",
+        "Enap H 10/25"
+      ],
+      "ingredients": [
+        "Enalapril",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "10 mg",
+        "25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_H_for_UZB_in_RU_2021.pdf"
+    },
+    {
+      "name": "Enap-HL 10/12.5 mg",
+      "ru": "Энап-НЛ 10/12,5 мг",
+      "aliases": [
+        "Enap-HL",
+        "Энап-НЛ",
+        "Enap",
+        "Enap NL",
+        "Enap HL 10"
+      ],
+      "ingredients": [
+        "Enalapril",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "10 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_HL_RU_2021.pdf"
+    },
+    {
+      "name": "Enap-HL 20/12.5 mg",
+      "ru": "Энап-НЛ 20/12,5 мг",
+      "aliases": [
+        "Enap-HL 20",
+        "Энап-НЛ 20",
+        "Enap",
+        "Enap NL 20",
+        "Enap HL20",
+        "Enap NL20",
+        "Enap HL 20/12.5 mg"
+      ],
+      "ingredients": [
+        "Enalapril",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "20 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Enap_HL20_RU_2022.pdf"
+    },
+    {
+      "name": "Telmista 40 mg",
+      "ru": "Телмиста 40 мг",
+      "aliases": [
+        "Telmista",
+        "Телмиста"
+      ],
+      "ingredients": [
+        "Telmisartan"
+      ],
+      "amounts": [
+        "40 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Telmista_40mg_80mg_RU-1.pdf"
+    },
+    {
+      "name": "Telmista H 40/12.5 mg",
+      "ru": "Телмиста Н 40/12,5 мг",
+      "aliases": [
+        "Telmista H",
+        "Телмиста Н",
+        "Telmista",
+        "Telmista N",
+        "Telmista H 40",
+        "Telmista N 40",
+        "Telmista H40",
+        "Telmista N40"
+      ],
+      "ingredients": [
+        "Telmisartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "40 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Telmista_H40_H80_HD80_for_UZB_RU_2020.pdf"
+    },
+    {
+      "name": "Telmista 80 mg",
+      "ru": "Телмиста 80 мг",
+      "aliases": [
+        "Telmista",
+        "Телмиста"
+      ],
+      "ingredients": [
+        "Telmisartan"
+      ],
+      "amounts": [
+        "80 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Telmista_40mg_80mg_RU-1.pdf"
+    },
+    {
+      "name": "Telmista H 80/12.5 mg",
+      "ru": "Телмиста Н 80/12,5 мг",
+      "aliases": [
+        "Telmista H",
+        "Телмиста Н",
+        "Telmista",
+        "Telmista N",
+        "Telmista H 80",
+        "Telmista N 80",
+        "Telmista H80",
+        "Telmista N80"
+      ],
+      "ingredients": [
+        "Telmisartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "80 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Telmista_H40_H80_HD80_for_UZB_RU_2020.pdf"
+    },
+    {
+      "name": "Valsakor 80 mg",
+      "ru": "Вальсакор 80 мг",
+      "aliases": [
+        "Valsakor",
+        "Вальсакор",
+        "Valsacor"
+      ],
+      "ingredients": [
+        "Valsartan"
+      ],
+      "amounts": [
+        "80 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Valsacor_80mg_160mg_for_UZB_in_RU_28_06_2024_.pdf"
+    },
+    {
+      "name": "Valsakor H 80/12.5 mg",
+      "ru": "Вальсакор Н 80/12,5 мг",
+      "aliases": [
+        "Valsakor H",
+        "Вальсакор Н",
+        "Valsakor",
+        "Valsacor",
+        "Valsacor H",
+        "Valsakor N",
+        "Valsakor H 80",
+        "Valsacor H 80",
+        "Valsakor N 80",
+        "Valsakor H80",
+        "Valsakor N80",
+        "Valsacor H80"
+      ],
+      "ingredients": [
+        "Valsartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "80 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Valsacor_H80_H160mg_HD160mg_for_UZB_in_RU.pdf"
+    },
+    {
+      "name": "Valsakor 160 mg",
+      "ru": "Вальсакор 160 мг",
+      "aliases": [
+        "Valsakor",
+        "Вальсакор",
+        "Valsacor"
+      ],
+      "ingredients": [
+        "Valsartan"
+      ],
+      "amounts": [
+        "160 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Valsacor_80mg_160mg_for_UZB_in_RU_28_06_2024_.pdf"
+    },
+    {
+      "name": "Valsakor H 160/12.5 mg",
+      "ru": "Вальсакор Н 160/12,5 мг",
+      "aliases": [
+        "Valsakor H",
+        "Вальсакор Н",
+        "Valsakor",
+        "Valsacor",
+        "Valsacor H",
+        "Valsakor N",
+        "Valsakor H 160",
+        "Valsacor H 160",
+        "Valsakor N 160",
+        "Valsakor H160",
+        "Valsakor N160",
+        "Valsacor H160"
+      ],
+      "ingredients": [
+        "Valsartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "160 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Valsacor_H80_H160mg_HD160mg_for_UZB_in_RU.pdf"
+    },
+    {
+      "name": "Ko-Prenessa 4/1.25 mg",
+      "ru": "Ко-Пренесса 4/1,25 мг",
+      "aliases": [
+        "Ko-Prenessa",
+        "Ко-Пренесса",
+        "Co-Prenessa",
+        "Koprenessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Indapamide"
+      ],
+      "amounts": [
+        "4 mg",
+        "1.25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Prenessa_2mg_0625mg_4mg_125mg_for_UZB_in_RU_2021.pdf"
+    },
+    {
+      "name": "Ko-Prenessa 8/2.5 mg",
+      "ru": "Ко-Пренесса 8/2,5 мг",
+      "aliases": [
+        "Ko-Prenessa",
+        "Ко-Пренесса",
+        "Co-Prenessa",
+        "Koprenessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Indapamide"
+      ],
+      "amounts": [
+        "8 mg",
+        "2.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Prenessa_8mg_25mg_for_UZB_in_RU_2023.pdf"
+    },
+    {
+      "name": "Amlessa 4/5 mg",
+      "ru": "Амлесса 4/5 мг",
+      "aliases": [
+        "Amlessa",
+        "Амлесса"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine"
+      ],
+      "amounts": [
+        "4 mg",
+        "5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Amlessa_tablets_for_UZB_in_RU_finish_from_24_11_2023-1.pdf"
+    },
+    {
+      "name": "Ko-Amlessa 4/5/1.25 mg",
+      "ru": "Ко-Амлесса 4/5/1,25 мг",
+      "aliases": [
+        "Ko-Amlessa",
+        "Ко-Амлесса",
+        "Amlessa",
+        "Co-Amlessa",
+        "Koamlessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine",
+        "Indapamide"
+      ],
+      "amounts": [
+        "4 mg",
+        "5 mg",
+        "1.25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Amlessa_for_UZB_in_RU_2019-1-1.pdf"
+    },
+    {
+      "name": "Amlessa 4/10 mg",
+      "ru": "Амлесса 4/10 мг",
+      "aliases": [
+        "Amlessa",
+        "Амлесса"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine"
+      ],
+      "amounts": [
+        "4 mg",
+        "10 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Amlessa_tablets_for_UZB_in_RU_finish_from_24_11_2023-1.pdf"
+    },
+    {
+      "name": "Ko-Amlessa 4/10/1.25 mg",
+      "ru": "Ко-Амлесса 4/10/1,25 мг",
+      "aliases": [
+        "Ko-Amlessa",
+        "Ко-Амлесса",
+        "Amlessa",
+        "Co-Amlessa",
+        "Koamlessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine",
+        "Indapamide"
+      ],
+      "amounts": [
+        "4 mg",
+        "10 mg",
+        "1.25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Amlessa_for_UZB_in_RU_2019-1-1.pdf"
+    },
+    {
+      "name": "Amlessa 8/5 mg",
+      "ru": "Амлесса 8/5 мг",
+      "aliases": [
+        "Amlessa",
+        "Амлесса"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine"
+      ],
+      "amounts": [
+        "8 mg",
+        "5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Amlessa_tablets_for_UZB_in_RU_finish_from_24_11_2023-1.pdf"
+    },
+    {
+      "name": "Ko-Amlessa 8/5/2.5 mg",
+      "ru": "Ко-Амлесса 8/5/2,5 мг",
+      "aliases": [
+        "Ko-Amlessa",
+        "Ко-Амлесса",
+        "Amlessa",
+        "Co-Amlessa",
+        "Koamlessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine",
+        "Indapamide"
+      ],
+      "amounts": [
+        "8 mg",
+        "5 mg",
+        "2.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Amlessa_for_UZB_in_RU_2019-1-1.pdf"
+    },
+    {
+      "name": "Amlessa 8/10 mg",
+      "ru": "Амлесса 8/10 мг",
+      "aliases": [
+        "Amlessa",
+        "Амлесса"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine"
+      ],
+      "amounts": [
+        "8 mg",
+        "10 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Amlessa_tablets_for_UZB_in_RU_finish_from_24_11_2023-1.pdf"
+    },
+    {
+      "name": "Ko-Amlessa 8/10/2.5 mg",
+      "ru": "Ко-Амлесса 8/10/2,5 мг",
+      "aliases": [
+        "Ko-Amlessa",
+        "Ко-Амлесса",
+        "Amlessa",
+        "Co-Amlessa",
+        "Koamlessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine",
+        "Indapamide"
+      ],
+      "amounts": [
+        "8 mg",
+        "10 mg",
+        "2.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Amlessa_for_UZB_in_RU_2019-1-1.pdf"
+    },
+    {
+      "name": "Ko-Valodip 5/160/12.5 mg",
+      "ru": "Ко-Валодип 5/160/12,5 мг",
+      "aliases": [
+        "Ko-Valodip",
+        "Ко-Валодип",
+        "Co-Valodip",
+        "Kovalodip"
+      ],
+      "ingredients": [
+        "Amlodipine",
+        "Valsartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "5 mg",
+        "160 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Valodip_RU.pdf"
+    },
+    {
+      "name": "Ko-Valodip 10/160/12.5 mg",
+      "ru": "Ко-Валодип 10/160/12,5 мг",
+      "aliases": [
+        "Ko-Valodip",
+        "Ко-Валодип",
+        "Co-Valodip",
+        "Kovalodip"
+      ],
+      "ingredients": [
+        "Amlodipine",
+        "Valsartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "10 mg",
+        "160 mg",
+        "12.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Valodip_RU.pdf"
+    },
+    {
+      "name": "Ko-Valodip 10/160/25 mg",
+      "ru": "Ко-Валодип 10/160/25 мг",
+      "aliases": [
+        "Ko-Valodip",
+        "Ко-Валодип",
+        "Co-Valodip",
+        "Kovalodip"
+      ],
+      "ingredients": [
+        "Amlodipine",
+        "Valsartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "10 mg",
+        "160 mg",
+        "25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Valodip_RU.pdf"
+    },
+    {
+      "name": "Niperten 2.5 mg",
+      "ru": "Нипертен 2,5 мг",
+      "aliases": [
+        "Niperten",
+        "Нипертен"
+      ],
+      "ingredients": [
+        "Bisoprolol"
+      ],
+      "amounts": [
+        "2.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Niperten_25mg_5mg_10mg_for_UZB_in_RU_2021.pdf"
+    },
+    {
+      "name": "Niperten 5 mg",
+      "ru": "Нипертен 5 мг",
+      "aliases": [
+        "Niperten",
+        "Нипертен"
+      ],
+      "ingredients": [
+        "Bisoprolol"
+      ],
+      "amounts": [
+        "5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Niperten_25mg_5mg_10mg_for_UZB_in_RU_2021.pdf"
+    },
+    {
+      "name": "Niperten 10 mg",
+      "ru": "Нипертен 10 мг",
+      "aliases": [
+        "Niperten",
+        "Нипертен"
+      ],
+      "ingredients": [
+        "Bisoprolol"
+      ],
+      "amounts": [
+        "10 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Niperten_25mg_5mg_10mg_for_UZB_in_RU_2021.pdf"
+    },
+    {
+      "name": "Nalgezin 275 mg",
+      "ru": "Налгезин 275 мг",
+      "aliases": [
+        "Nalgezin",
+        "Налгезин",
+        "Nalgesin"
+      ],
+      "ingredients": [
+        "Naproxen"
+      ],
+      "amounts": [
+        "275 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Nalgesin_275mg_for_UZB_in_RU_21_08_2020.pdf"
+    },
+    {
+      "name": "Nalgezin Forte 550 mg",
+      "ru": "Налгезин Форте 550 мг",
+      "aliases": [
+        "Nalgezin Forte",
+        "Налгезин Форте",
+        "Nalgezin",
+        "Nalgesin",
+        "Nalgesin Forte"
+      ],
+      "ingredients": [
+        "Naproxen"
+      ],
+      "amounts": [
+        "550 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Nalgezin_forte_550mg_for_UZB_in_RU_21_08_2020.pdf"
+    },
+    {
+      "name": "Naklofen Duo 75 mg",
+      "ru": "Наклофен Дуо 75 мг",
+      "aliases": [
+        "Naklofen Duo",
+        "Наклофен Дуо",
+        "Naklofen"
+      ],
+      "ingredients": [
+        "Diclofenac"
+      ],
+      "amounts": [
+        "75 mg"
+      ],
+      "form": "Kapsula",
+      "formRu": "Капсулы",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Naklofen_duo_RU_2022.pdf"
+    },
+    {
+      "name": "Naklofen 75 mg/3 ml",
+      "ru": "Наклофен 75 мг/3 мл",
+      "aliases": [
+        "Naklofen",
+        "Наклофен",
+        "Naklofen ukol"
+      ],
+      "ingredients": [
+        "Diclofenac"
+      ],
+      "amounts": [
+        "75 mg/3 ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Naklofen_sol_RU_2021.pdf"
+    },
+    {
+      "name": "Kenalog 40 mg/ml",
+      "ru": "Кеналог 40 мг/мл",
+      "aliases": [
+        "Kenalog",
+        "Кеналог",
+        "Kenalog 40",
+        "Kenalog 40 mg"
+      ],
+      "ingredients": [
+        "Triamcinolone acetonide"
+      ],
+      "amounts": [
+        "40 mg/ml"
+      ],
+      "form": "Inyeksiya uchun suspenziya",
+      "formRu": "Суспензия для инъекций",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Kenalog_40_RU_2020.pdf",
+      "route": "injection"
+    },
+    {
+      "name": "Deksametazon KRKA 4 mg/ml",
+      "ru": "Дексаметазон КРКА 4 мг/мл",
+      "aliases": [
+        "Deksametazon KRKA",
+        "Дексаметазон КРКА",
+        "Deksametazon",
+        "Deksametazon 4 mg/ml",
+        "Deksametazon ukol",
+        "Дексаметазон укол"
+      ],
+      "ingredients": [
+        "Dexamethasone"
+      ],
+      "amounts": [
+        "4 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Dexamethason_sol_for_UZB_in_RU-1.pdf",
+      "route": "phosphate"
+    },
+    {
+      "name": "Deksametazon KRKA 0.5 mg",
+      "ru": "Дексаметазон КРКА 0,5 мг",
+      "aliases": [
+        "Deksametazon KRKA",
+        "Дексаметазон КРКА",
+        "Deksametazon",
+        "Deksametazon 0.5 mg",
+        "Deksametazon tabletka",
+        "Дексаметазон таблетки"
+      ],
+      "ingredients": [
+        "Dexamethasone"
+      ],
+      "amounts": [
+        "0.5 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Dexamethason_tab_for_UZB_in_RU.doc.pdf",
+      "route": "oral"
+    },
+    {
+      "name": "Deksametazon Jurabek 4 mg/ml",
+      "ru": "Дексаметазон Jurabek 4 мг/мл",
+      "aliases": [
+        "Deksametazon Jurabek",
+        "Дексаметазон Jurabek",
+        "Deksametazon",
+        "Deksametazon 4 mg/ml",
+        "Deksametazon ukol",
+        "Дексаметазон укол",
+        "Дексаметазон Журабек"
+      ],
+      "ingredients": [
+        "Dexamethasone"
+      ],
+      "amounts": [
+        "4 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/deksametazon_04_1_ml_i_2_ml_rusyaz_ot_12022021_g.pdf",
+      "route": "phosphate"
+    },
+    {
+      "name": "Furosemid Jurabek 10 mg/ml",
+      "ru": "Фуросемид Jurabek 10 мг/мл",
+      "aliases": [
+        "Furosemid Jurabek",
+        "Фуросемид Jurabek",
+        "Furosemid",
+        "Furosemid 10 mg/ml",
+        "Фуросемид Журабек",
+        "Furosemid Jurabek 1%"
+      ],
+      "ingredients": [
+        "Furosemide"
+      ],
+      "amounts": [
+        "10 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/furosemid_1_2_ml_rus_yaz_ot_18072019_g.pdf"
+    },
+    {
+      "name": "Torassa 5 mg/ml",
+      "ru": "Торасса 5 мг/мл",
+      "aliases": [
+        "Torassa",
+        "Торасса",
+        "Torassa 5 mg/ml 4 ml"
+      ],
+      "ingredients": [
+        "Torasemide"
+      ],
+      "amounts": [
+        "5 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/torassa_5_mg_ml_4_ml_rusyaz_ot_13092021_g.pdf"
+    },
+    {
+      "name": "Mannitol Jurabek 10%",
+      "ru": "Маннитол Jurabek 10%",
+      "aliases": [
+        "Mannitol Jurabek",
+        "Маннитол Jurabek",
+        "Mannitol",
+        "Mannitol 10%",
+        "Маннитол Журабек"
+      ],
+      "ingredients": [
+        "Mannitol"
+      ],
+      "amounts": [
+        "10%"
+      ],
+      "form": "Infuzion eritma",
+      "formRu": "Раствор для инфузий",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/mannitol_10_15_20_100_250_i_500_ml_rusyaz_ot_09042021_g.pdf",
+      "route": "iv"
+    },
+    {
+      "name": "Mannitol Jurabek 15%",
+      "ru": "Маннитол Jurabek 15%",
+      "aliases": [
+        "Mannitol Jurabek",
+        "Маннитол Jurabek",
+        "Mannitol",
+        "Mannitol 15%",
+        "Маннитол Журабек"
+      ],
+      "ingredients": [
+        "Mannitol"
+      ],
+      "amounts": [
+        "15%"
+      ],
+      "form": "Infuzion eritma",
+      "formRu": "Раствор для инфузий",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/mannitol_10_15_20_100_250_i_500_ml_rusyaz_ot_09042021_g.pdf",
+      "route": "iv"
+    },
+    {
+      "name": "Mannitol Jurabek 20%",
+      "ru": "Маннитол Jurabek 20%",
+      "aliases": [
+        "Mannitol Jurabek",
+        "Маннитол Jurabek",
+        "Mannitol",
+        "Mannitol 20%",
+        "Маннитол Журабек"
+      ],
+      "ingredients": [
+        "Mannitol"
+      ],
+      "amounts": [
+        "20%"
+      ],
+      "form": "Infuzion eritma",
+      "formRu": "Раствор для инфузий",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/mannitol_10_15_20_100_250_i_500_ml_rusyaz_ot_09042021_g.pdf",
+      "route": "iv"
+    },
+    {
+      "name": "Pressimol 0.25%",
+      "ru": "Прессимол 0,25%",
+      "aliases": [
+        "Pressimol",
+        "Прессимол"
+      ],
+      "ingredients": [
+        "Timolol"
+      ],
+      "amounts": [
+        "0.25%"
+      ],
+      "form": "Ko‘z tomchisi",
+      "formRu": "Глазные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/pressimol_kapli_glaznye_025_i_05_5_ml_rusyaz_ot_03042020_g.pdf"
+    },
+    {
+      "name": "Pressimol 0.5%",
+      "ru": "Прессимол 0,5%",
+      "aliases": [
+        "Pressimol",
+        "Прессимол"
+      ],
+      "ingredients": [
+        "Timolol"
+      ],
+      "amounts": [
+        "0.5%"
+      ],
+      "form": "Ko‘z tomchisi",
+      "formRu": "Глазные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/pressimol_kapli_glaznye_025_i_05_5_ml_rusyaz_ot_03042020_g.pdf"
+    },
+    {
+      "name": "Karblok 10 mg/ml",
+      "ru": "Карблок 10 мг/мл",
+      "aliases": [
+        "Karblok",
+        "Карблок"
+      ],
+      "ingredients": [
+        "Esmolol"
+      ],
+      "amounts": [
+        "10 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/karblok_10_mgml_10_ml_rusyaz_ot_21082020_g.pdf"
+    },
+    {
+      "name": "Izivent 250 mkg/ml",
+      "ru": "Изивент 250 мкг/мл",
+      "aliases": [
+        "Izivent",
+        "Изивент",
+        "Izivent 2 ml",
+        "Izivent 0.25 mg/ml"
+      ],
+      "ingredients": [
+        "Ipratropium bromide"
+      ],
+      "amounts": [
+        "250 mkg/ml"
+      ],
+      "form": "Ingalyatsiya uchun eritma",
+      "formRu": "Раствор для ингаляций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/izivent_rusyaz.pdf"
+    },
+    {
+      "name": "Izivent Duo 0.2/1 mg/ml",
+      "ru": "Изивент Дуо 0,2/1 мг/мл",
+      "aliases": [
+        "Izivent Duo",
+        "Изивент Дуо",
+        "Izivent",
+        "IziventDuo"
+      ],
+      "ingredients": [
+        "Ipratropium bromide",
+        "Salbutamol"
+      ],
+      "amounts": [
+        "0.2 mg/ml",
+        "1 mg/ml"
+      ],
+      "form": "Ingalyatsiya uchun eritma",
+      "formRu": "Раствор для ингаляций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/izivent_duo_rusyaz.pdf",
+      "route": "nebulizer"
+    },
+    {
+      "name": "Nubetal 1 mg/ml",
+      "ru": "Нубетал 1 мг/мл",
+      "aliases": [
+        "Nubetal",
+        "Нубетал"
+      ],
+      "ingredients": [
+        "Salbutamol"
+      ],
+      "amounts": [
+        "1 mg/ml"
+      ],
+      "form": "Ingalyatsiya uchun eritma",
+      "formRu": "Раствор для ингаляций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nubetal_dlya_ingalyacij_russkij.pdf",
+      "route": "nebulizer"
+    },
+    {
+      "name": "Nubetal 2 mg/ml",
+      "ru": "Нубетал 2 мг/мл",
+      "aliases": [
+        "Nubetal",
+        "Нубетал"
+      ],
+      "ingredients": [
+        "Salbutamol"
+      ],
+      "amounts": [
+        "2 mg/ml"
+      ],
+      "form": "Ingalyatsiya uchun eritma",
+      "formRu": "Раствор для ингаляций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nubetal_dlya_ingalyacij_russkij.pdf",
+      "route": "nebulizer"
+    },
+    {
+      "name": "Eufillin Jurabek 24 mg/ml",
+      "ru": "Эуфиллин Jurabek 24 мг/мл",
+      "aliases": [
+        "Eufillin Jurabek",
+        "Эуфиллин Jurabek",
+        "Eufillin",
+        "Eufillin 24 mg/ml"
+      ],
+      "ingredients": [
+        "Aminophylline"
+      ],
+      "amounts": [
+        "24 mg/ml"
+      ],
+      "form": "Vena ichiga yuboriladigan eritma",
+      "formRu": "Раствор для внутривенного введения",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/eufillin_instrukciya_rus_1.pdf",
+      "route": "iv",
+      "choose": [
+        "Eufillin"
+      ]
+    },
+    {
+      "name": "Polinosa 5 mg/ml",
+      "ru": "Полиноса 5 мг/мл",
+      "aliases": [
+        "Polinosa",
+        "Полиноса"
+      ],
+      "ingredients": [
+        "Levocetirizine"
+      ],
+      "amounts": [
+        "5 mg/ml"
+      ],
+      "form": "Ichish uchun tomchi",
+      "formRu": "Капли для приёма внутрь",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/polinosa_kapli_dlya_priema_vnutr_5mgml_10_ml_rusyaz_ot_29062020_g.pdf"
+    },
+    {
+      "name": "Fevalgan 120 mg/5 ml",
+      "ru": "Февалган 120 мг/5 мл",
+      "aliases": [
+        "Fevalgan",
+        "Февалган",
+        "Fevalgan sirop"
+      ],
+      "ingredients": [
+        "Paracetamol"
+      ],
+      "amounts": [
+        "120 mg/5 ml"
+      ],
+      "form": "Sirop",
+      "formRu": "Сироп",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/fevalgan_sirop_dlya_priema_vnutr_120_mg_5_ml_rus_yaz_ot_13122019_g.pdf"
+    },
+    {
+      "name": "Likvin 100 mg/ml",
+      "ru": "Ликвин 100 мг/мл",
+      "aliases": [
+        "Likvin",
+        "Ликвин"
+      ],
+      "ingredients": [
+        "Acetylcysteine"
+      ],
+      "amounts": [
+        "100 mg/ml"
+      ],
+      "form": "Inyeksiya va ingalyatsiya uchun eritma",
+      "formRu": "Раствор для инъекций и ингаляций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/likvin_r-r_uz.pdf"
+    },
+    {
+      "name": "Lekorn 100 mg/ml",
+      "ru": "Лекорн 100 мг/мл",
+      "aliases": [
+        "Lekorn",
+        "Лекорн",
+        "Lekorn ukol"
+      ],
+      "ingredients": [
+        "Levocarnitine"
+      ],
+      "amounts": [
+        "100 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/lekorn_r-r_dlya_inek10_20_rus.pdf"
+    },
+    {
+      "name": "Lekorn 200 mg/ml",
+      "ru": "Лекорн 200 мг/мл",
+      "aliases": [
+        "Lekorn",
+        "Лекорн",
+        "Lekorn ukol"
+      ],
+      "ingredients": [
+        "Levocarnitine"
+      ],
+      "amounts": [
+        "200 mg/ml"
+      ],
+      "form": "Inyeksiya uchun eritma",
+      "formRu": "Раствор для инъекций",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/lekorn_r-r_dlya_inek10_20_rus.pdf"
+    },
+    {
+      "name": "Lekorn Enerji 100 mg/ml",
+      "ru": "Лекорн Энерджи 100 мг/мл",
+      "aliases": [
+        "Lekorn Enerji",
+        "Лекорн Энерджи",
+        "Lekorn",
+        "Lekorn Energy",
+        "Lekorn Enerdji"
+      ],
+      "ingredients": [
+        "Levocarnitine"
+      ],
+      "amounts": [
+        "100 mg/ml"
+      ],
+      "form": "Ichish uchun eritma",
+      "formRu": "Раствор для приёма внутрь",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/lekorn_enerdzhi_10_5_ml_rus_yaz_ot_01112019_g.pdf"
+    },
+    {
+      "name": "Diklofenak Jurabek 0.1%",
+      "ru": "Диклофенак Jurabek 0,1%",
+      "aliases": [
+        "Diklofenak Jurabek",
+        "Диклофенак Jurabek",
+        "Diklofenak",
+        "Diklofenak 0.1%"
+      ],
+      "ingredients": [
+        "Diclofenac"
+      ],
+      "amounts": [
+        "0.1%"
+      ],
+      "form": "Ko‘z tomchisi",
+      "formRu": "Глазные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/diklofenak_kapli_glaznye_rusyaz.pdf",
+      "choose": [
+        "Diklofenak"
+      ]
+    },
+    {
+      "name": "Nazimet 0.01%",
+      "ru": "Назимет 0,01%",
+      "aliases": [
+        "Nazimet",
+        "Назимет"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.01%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nazimet_instrukciya_rusyaz.pdf"
+    },
+    {
+      "name": "Nazimet 0.025%",
+      "ru": "Назимет 0,025%",
+      "aliases": [
+        "Nazimet",
+        "Назимет"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.025%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nazimet_instrukciya_rusyaz.pdf"
+    },
+    {
+      "name": "Nazimet 0.05%",
+      "ru": "Назимет 0,05%",
+      "aliases": [
+        "Nazimet",
+        "Назимет"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.05%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nazimet_instrukciya_rusyaz.pdf"
+    },
+    {
+      "name": "Nafasol 0.05%",
+      "ru": "Нафасол 0,05%",
+      "aliases": [
+        "Nafasol",
+        "Нафасол"
+      ],
+      "ingredients": [
+        "Xylometazoline"
+      ],
+      "amounts": [
+        "0.05%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nafasol_kapli_rusyaz.pdf"
+    },
+    {
+      "name": "Nafasol 0.1%",
+      "ru": "Нафасол 0,1%",
+      "aliases": [
+        "Nafasol",
+        "Нафасол"
+      ],
+      "ingredients": [
+        "Xylometazoline"
+      ],
+      "amounts": [
+        "0.1%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "Jurabek Laboratories",
+      "checked": "2026-12-29",
+      "source": "https://jurabek.uz/f/nafasol_kapli_rusyaz.pdf"
+    },
+    {
+      "name": "Rinoksil Baby 0.01%",
+      "ru": "Риноксил Бэби 0,01%",
+      "aliases": [
+        "Rinoksil Baby",
+        "Риноксил Бэби",
+        "Rinoksil",
+        "Rinoxil",
+        "Rinoxil Baby",
+        "Rinoksil Bebi"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.01%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinoksil-baby"
+    },
+    {
+      "name": "Rinoksil Kids tomchi 0.025%",
+      "ru": "Риноксил Кидс капли 0,025%",
+      "aliases": [
+        "Rinoksil Kids tomchi",
+        "Риноксил Кидс капли",
+        "Rinoksil",
+        "Rinoxil",
+        "Rinoxil Kids",
+        "Rinoksil Kids",
+        "Rinoksil Kids 0.025%"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.025%"
+      ],
+      "form": "Burun tomchisi",
+      "formRu": "Назальные капли",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinoksil-kids1"
+    },
+    {
+      "name": "Rinoksil Kids sprey 0.025%",
+      "ru": "Риноксил Кидс спрей 0,025%",
+      "aliases": [
+        "Rinoksil Kids sprey",
+        "Риноксил Кидс спрей",
+        "Rinoksil",
+        "Rinoxil",
+        "Rinoxil Kids",
+        "Rinoksil Kids",
+        "Rinoksil Kids 0.025%"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.025%"
+      ],
+      "form": "Burun spreyi",
+      "formRu": "Назальный спрей",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinoksil-kids"
+    },
+    {
+      "name": "Rinoksil Formula Plus 0.05%",
+      "ru": "Риноксил Формула Плюс 0,05%",
+      "aliases": [
+        "Rinoksil Formula Plus",
+        "Риноксил Формула Плюс",
+        "Rinoksil",
+        "Rinoxil",
+        "Rinoxil Formula Plus",
+        "Rinoksil Formula+",
+        "Риноксил Формула+"
+      ],
+      "ingredients": [
+        "Oxymetazoline"
+      ],
+      "amounts": [
+        "0.05%"
+      ],
+      "form": "Burun spreyi",
+      "formRu": "Назальный спрей",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinoksil-formula"
+    },
+    {
+      "name": "Rinoksil 0.1%",
+      "ru": "Риноксил 0,1%",
+      "aliases": [
+        "Rinoksil",
+        "Риноксил",
+        "Rinoxil",
+        "Rinoxil 0.1%"
+      ],
+      "ingredients": [
+        "Xylometazoline"
+      ],
+      "amounts": [
+        "0.1%"
+      ],
+      "form": "Burun spreyi",
+      "formRu": "Назальный спрей",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinoksil"
+    },
+    {
+      "name": "Atsekard 100 mg",
+      "ru": "Ацекард 100 мг",
+      "aliases": [
+        "Atsekard",
+        "Ацекард",
+        "Acekard",
+        "Atsekard 100"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid"
+      ],
+      "amounts": [
+        "100 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/atsekard"
+    },
+    {
+      "name": "Atsekard 50 mg",
+      "ru": "Ацекард 50 мг",
+      "aliases": [
+        "Atsekard",
+        "Ацекард",
+        "Acekard",
+        "Atsekard 50"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid"
+      ],
+      "amounts": [
+        "50 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/atsekard-50mg"
+    },
+    {
+      "name": "Atsekard 75 mg",
+      "ru": "Ацекард 75 мг",
+      "aliases": [
+        "Atsekard",
+        "Ацекард",
+        "Acekard",
+        "Atsekard 75"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid"
+      ],
+      "amounts": [
+        "75 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/atsekard-75mg"
+    },
+    {
+      "name": "Forsil Light 200 mg",
+      "ru": "Форсил Light 200 мг",
+      "aliases": [
+        "Forsil Light",
+        "Форсил Light",
+        "Forsil",
+        "Forsil Layt",
+        "Форсил Лайт"
+      ],
+      "ingredients": [
+        "Ibuprofen"
+      ],
+      "amounts": [
+        "200 mg"
+      ],
+      "form": "Kapsula",
+      "formRu": "Капсулы",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/forsil-light"
+    },
+    {
+      "name": "Forsil Light 400 mg",
+      "ru": "Форсил Light 400 мг",
+      "aliases": [
+        "Forsil Light",
+        "Форсил Light",
+        "Forsil",
+        "Forsil Layt",
+        "Форсил Лайт"
+      ],
+      "ingredients": [
+        "Ibuprofen"
+      ],
+      "amounts": [
+        "400 mg"
+      ],
+      "form": "Kapsula",
+      "formRu": "Капсулы",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/forsil-light"
+    },
+    {
+      "name": "Forsil kukun",
+      "ru": "Форсил порошок",
+      "aliases": [
+        "Forsil"
+      ],
+      "ingredients": [
+        "Nimesulide"
+      ],
+      "amounts": [],
+      "form": "Kukun",
+      "formRu": "Порошок",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/forsil"
+    },
+    {
+      "name": "Diklogen",
+      "ru": "Диклоген",
+      "aliases": [],
+      "ingredients": [
+        "Paracetamol",
+        "Diclofenac"
+      ],
+      "amounts": [],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/diklogen"
+    },
+    {
+      "name": "Rinomaks Aktiv Tab",
+      "ru": "Риномакс Актив Таб",
+      "aliases": [
+        "Rinomaks",
+        "Rinomax",
+        "Rinomax Aktiv Tab",
+        "Rinomaks Aktiv",
+        "Rinomax Active Tab"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Caffeine",
+        "Phenylephrine",
+        "Chlorpheniramine"
+      ],
+      "amounts": [],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinomaks-aktiv-tab"
+    },
+    {
+      "name": "Rinomaks Bronxo",
+      "ru": "Риномакс Бронхо",
+      "aliases": [
+        "Rinomaks",
+        "Rinomax",
+        "Rinomax Bronxo",
+        "Rinomaks Bronho"
+      ],
+      "ingredients": [
+        "Acetylcysteine",
+        "Ascorbic acid"
+      ],
+      "amounts": [],
+      "form": "Kukun",
+      "formRu": "Порошок",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinomaks-bronkho"
+    },
+    {
+      "name": "Rinomaks Hot kukun",
+      "ru": "Риномакс Хот порошок",
+      "aliases": [
+        "Rinomaks Hot",
+        "Риномакс Хот",
+        "Rinomaks",
+        "Rinomax",
+        "Rinomax Hot",
+        "Rinomaks Xot"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Phenylephrine",
+        "Ascorbic acid"
+      ],
+      "amounts": [],
+      "form": "Kukun",
+      "formRu": "Порошок",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinomaks-hot"
+    },
+    {
+      "name": "Rinomaks Hot Ekstra",
+      "ru": "Риномакс Хот Экстра",
+      "aliases": [
+        "Rinomaks",
+        "Rinomax",
+        "Rinomax Hot Ekstra",
+        "Rinomaks Xot",
+        "Rinomaks Hot",
+        "Rinomax Hot",
+        "Rinomaks Hot Extra",
+        "Rinomax Hot Extra"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Phenylephrine"
+      ],
+      "amounts": [],
+      "form": "Kukun",
+      "formRu": "Порошок",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinomaks-hot-ekstra"
+    },
+    {
+      "name": "Rinomaks Hot Effekt",
+      "ru": "Риномакс Хот Эффект",
+      "aliases": [
+        "Rinomaks",
+        "Rinomax",
+        "Rinomax Hot Effekt",
+        "Rinomaks Xot",
+        "Rinomaks Hot",
+        "Rinomax Hot",
+        "Rinomaks Hot Effect",
+        "Rinomax Hot Effect"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Phenylephrine",
+        "Chlorpheniramine"
+      ],
+      "amounts": [],
+      "form": "Kukun",
+      "formRu": "Порошок",
+      "manufacturer": "NIKA PHARM",
+      "checked": "2026-12-29",
+      "source": "https://nikapharm.uz/product/rinomaks-khot-effekt-"
+    },
+    {
+      "name": "Telmista HD 80/25 mg",
+      "ru": "Телмиста НД 80/25 мг",
+      "aliases": [
+        "Telmista HD",
+        "Телмиста НД",
+        "Telmista",
+        "Telmista ND",
+        "Telmista HD 80",
+        "Telmista ND 80"
+      ],
+      "ingredients": [
+        "Telmisartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "80 mg",
+        "25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Telmista_H40_H80_HD80_for_UZB_RU_2020.pdf"
+    },
+    {
+      "name": "Valsakor HD 160/25 mg",
+      "ru": "Вальсакор НД 160/25 мг",
+      "aliases": [
+        "Valsakor HD",
+        "Вальсакор НД",
+        "Valsakor",
+        "Valsacor",
+        "Valsacor HD",
+        "Valsakor ND",
+        "Valsakor HD 160",
+        "Valsakor ND 160",
+        "Valsakor HD160",
+        "Valsakor ND160"
+      ],
+      "ingredients": [
+        "Valsartan",
+        "Hydrochlorothiazide"
+      ],
+      "amounts": [
+        "160 mg",
+        "25 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Valsacor_H80_H160mg_HD160mg_for_UZB_in_RU.pdf"
+    },
+    {
+      "name": "Ko-Prenessa 2/0.625 mg",
+      "ru": "Ко-Пренесса 2/0,625 мг",
+      "aliases": [
+        "Ko-Prenessa",
+        "Ко-Пренесса",
+        "Co-Prenessa",
+        "Koprenessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Indapamide"
+      ],
+      "amounts": [
+        "2 mg",
+        "0.625 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Prenessa_2mg_0625mg_4mg_125mg_for_UZB_in_RU_2021.pdf"
+    },
+    {
+      "name": "Ko-Amlessa 2/5/0.625 mg",
+      "ru": "Ко-Амлесса 2/5/0,625 мг",
+      "aliases": [
+        "Ko-Amlessa",
+        "Ко-Амлесса",
+        "Amlessa",
+        "Co-Amlessa",
+        "Koamlessa"
+      ],
+      "ingredients": [
+        "Perindopril",
+        "Amlodipine",
+        "Indapamide"
+      ],
+      "amounts": [
+        "2 mg",
+        "5 mg",
+        "0.625 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетки",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Co_Amlessa_for_UZB_in_RU_2019-1-1.pdf"
+    },
+    {
+      "name": "Septanazal bolalar 0.05/5 mg",
+      "ru": "Септаназал детский 0,05/5 мг",
+      "aliases": [
+        "Septanazal bolalar",
+        "Септаназал детский",
+        "Septanazal",
+        "Septanazal 0.05/5 mg"
+      ],
+      "ingredients": [
+        "Xylometazoline",
+        "Dexpanthenol"
+      ],
+      "amounts": [
+        "0.05 mg",
+        "5 mg"
+      ],
+      "form": "Burun spreyi",
+      "formRu": "Назальный спрей",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Septanazal_for_UZB_in_RU-1.pdf",
+      "route": "spray"
+    },
+    {
+      "name": "Septanazal kattalar 0.1/5 mg",
+      "ru": "Септаназал взрослый 0,1/5 мг",
+      "aliases": [
+        "Septanazal kattalar",
+        "Септаназал взрослый",
+        "Septanazal",
+        "Septanazal 0.1/5 mg"
+      ],
+      "ingredients": [
+        "Xylometazoline",
+        "Dexpanthenol"
+      ],
+      "amounts": [
+        "0.1 mg",
+        "5 mg"
+      ],
+      "form": "Burun spreyi",
+      "formRu": "Назальный спрей",
+      "manufacturer": "KRKA",
+      "checked": "2026-12-29",
+      "source": "https://www.krka.uz/_assets/PIL_for_Septanazal_for_UZB_in_RU-1.pdf",
+      "route": "spray"
     }
   ]
 }

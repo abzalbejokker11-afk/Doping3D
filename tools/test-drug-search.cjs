@@ -24,6 +24,7 @@ vm.runInContext(read('search.js'), context);
 (async () => {
   await context.DrugLookup.warm();
   const lookup = context.DrugLookup;
+  lookup.year=()=>2026;
   const run = q => context.NXSearch.run(q).html;
   assert.equal(lookup.ready(), true);
   assert.ok(lookup.size() > 19000);
@@ -51,12 +52,101 @@ vm.runInContext(read('search.js'), context);
   assert.match(run('Kardarin'), /S4/);
   assert.match(run('Insulin'), /S4/);
   assert.match(run('Terbutalin'), /S3/);
+  // Every displayed variant must round-trip. A typo or a partial name must not choose a formula.
+  const catalogue=JSON.parse(read('local-products.json'));
+  const local=catalogue.products.filter(p=>p.checked);
+  assert.ok(local.length>=93);
+  assert.equal(lookup.productsReady(),true);
+  for(const p of local){
+    assert.ok(p.manufacturer && p.form && p.formRu);
+    assert.match(p.checked,/^\d{4}-\d{2}-\d{2}$/);
+    assert.match(p.source,/^https:\/\/(?:jurabek\.uz\/f\/|www\.krka\.uz\/_assets\/|nikapharm\.uz\/product\/)/);
+    assert.ok(p.amounts.length===0||p.amounts.length===p.ingredients.length);
+    for(const [lang,name] of [['uz',p.name],['ru',p.ru]]){
+      context.CUR_LANG=lang;
+      assert.equal(lookup.find(name).exactProduct?.name,p.name,name);
+      const card=run(name);
+      assert.ok(card.includes(p.source),name);
+      for(const inn of p.ingredients){
+        assert.ok(card.includes(catalogue.substances[inn][lang==='ru'?1:0]),name+' · '+inn);
+        const rule=lookup.find(inn).exactRule;
+        if(rule)assert.ok(card.includes(rule.cls),name+' · '+rule.cls);
+      }
+      assert.doesNotMatch(card,/nxr-sum|undefined/);
+      assert.equal(lookup.isExact(name+' TEST'),false);
+    }
+  }
+  context.CUR_LANG='uz';
+  for(const q of ['Izivent','Lorista','Enap','Rinomaks','Нипертен','Риноксил Кидс','Лориста','Ko-Amlessa','Rinomaks Hot','Deksametazon 4 mg/ml']){
+    assert.ok(!lookup.find(q).exactProduct,q);
+    assert.match(run(q),/Qadoqdagi variantni tanlang/,q);
+    assert.doesNotMatch(run(q),/Har doim taqiqlangan|Ishlab chiqaruvchi ko‘rsatgan tarkib/);
+  }
+  assert.match(run('Izivent Duo'),/Salbutamol · 1 mg\/ml/);
+  assert.match(run('Izivent Duo'),/Nebulayzer/);
+  assert.doesNotMatch(run('Izivent 250 mkg/ml'),/Salbutamol|S3/);
+  assert.match(run('Diklofenak'),/Qadoqdagi variantni/);
+  assert.match(run('Лориста® Н 50 мг + 12,5 мг'),/Gidroxlorotiazid/);
+  assert.match(run('Ko-Amlessa 4 mg + 5 mg + 1,25 mg'),/Indapamid/);
+  assert.match(run('Lorista H'),/Gidroxlorotiazid · 12.5 mg/);
+  assert.match(run('Лориста Н 50\/12,5 мг'),/S5/);
+  assert.doesNotMatch(run('Lorista 50 mg'),/Gidroxlorotiazid|S5/);
+  assert.match(run('Torassa + Izivent Duo'),/qo‘shimcha qoidalari/);
+  assert.match(run('Torassa + Izivent Duo'),/1 Har doim taqiqlangan/);
+  assert.match(run('Ko-Prenessa 4/1,25 mg + Izivent Duo'),/qo‘shimcha qoidalari/);
+  assert.match(run('Kenalog 40'),/Musobaqa davrida taqiqlangan/);
+  assert.match(run('Pressimol 0,5%'),/P1/);
+  assert.match(run('Mannitol 10%'),/M2.2/);
+  assert.match(run('Mannitol 10%'),/S5/);
+  assert.match(run('Rinomaks Aktiv Tab'),/WADA kuzatuvida/);
+  assert.doesNotMatch(run('Rinomaks Aktiv Tab'),/Psevdoefedrin|Har doim taqiqlangan/);
+  assert.match(run('Риноксил Формула+ + Torassa'),/Oksimetazolin/);
+  assert.match(run('Rinoksil Formula+'),/Oksimetazolin/);
+  assert.match(run('Rinoksil 0.1%'),/Ksilometazolin/);
+  assert.match(run('Fenoterol'),/S3/);
+  for(const q of ['Lorista H 50/125 mg','Nikaten','Lorisat H','Izivent D','Izivent Duo T','Torassa +','Furosemid D','Lorista H 50.12.5 mg','Lorista H 💊']){
+    assert.doesNotMatch(run(q),/Ishlab chiqaruvchi ko‘rsatgan tarkib|Har doim taqiqlangan/,q);
+  }
   context.CUR_LANG='ru';
+  assert.match(run('Изивент Дуо'),/Сальбутамол · 1 мг\/мл/);
+  assert.match(run('Лориста Н'),/Гидрохлоротиазид · 12,5 мг/);
+  assert.match(run('Нипертен 5мг'),/стрельбе/);
+  assert.match(run('Кеналог 40'),/внутрисуставные/);
   assert.match(run('Фуросемид'), /Запрещено всегда/);
   assert.match(run('Дексаметазон'), /внутрисуставные/);
   lookup.year=()=>2027;
   assert.match(run('Фуросемид'), /WADA 2027/);
+  assert.match(run('Лориста Н'), /WADA 2027 · S5/);
   lookup.year=()=>2028;
+  assert.doesNotMatch(run('Лориста Н'),/Запрещено всегда|WADA 2027|WADA 2028/);
+  assert.match(run('Лориста Н'),/Правила на этот год/);
   assert.doesNotMatch(run('Фуросемид'), /Запрещено всегда/);
-  console.log('Drug search regression checks passed:', lookup.size(), 'entries');
+  // Independently exercise each local file when the other one is offline.
+  for (const missing of ['rxnorm-index.json','local-products.json']){
+    const offline={...context,CUR_LANG:'uz',fetch:async url=>{
+      if(url.includes(missing))throw Error('offline');
+      return context.fetch(url);
+    }};
+    offline.window=offline;
+    vm.createContext(offline);
+    vm.runInContext(read('drug-lookup.js'),offline);
+    vm.runInContext(read('search.js'),offline);
+    offline.DrugLookup.year=()=>2026;
+    await offline.DrugLookup.warm();
+    const result=offline.NXSearch.run('Izivent Duo').html;
+    if(missing==='rxnorm-index.json')assert.match(result,/Salbutamol · 1 mg/);
+    else {
+      assert.match(result,/katalogi yuklanmadi/);
+      assert.doesNotMatch(result,/Salbutamol · 1 mg/);
+    }
+    assert.match(offline.NXSearch.run('Furosemid').html,/S5/);
+  }
+  const active=new Set(local.flatMap(p=>p.ingredients));
+  const checked=inn=>!!lookup.ingredientRule(inn);
+  console.log('Drug search regression checks passed:', lookup.size(), 'entries', {
+    variants:local.length, sources:new Set(local.map(p=>p.source)).size, substances:active.size,
+    matchedSubstances:[...active].filter(checked).length,
+    withAnyRule:local.filter(p=>p.ingredients.some(checked)).length,
+    withAllRules:local.filter(p=>p.ingredients.every(checked)).length
+  });
 })().catch(error => { console.error(error); process.exitCode = 1; });
