@@ -37,3 +37,11 @@ Mahalliy shriftlar Fontsource orqali olingan Inter va Space Grotesk oilalaridir.
 5. [WADA 2026](https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf) va [WADA 2027](https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_26_august_2026_2.pdf) hujjatlarida S3, S5, M2.2, S6, S9 va P1 bandlari 9, 12, 13, 16, 19 va 20-betlarda berilgan. Nebulayzer uchun [WADAning astma bo‘yicha qo‘llanmasi](https://www.wada-ama.org/sites/default/files/resources/files/tue_physician_guidelines_asthma_final_november_2021.pdf) ham tekshiriladi. Manba yoki qoida yetishmasa, ruxsat xulosasi berilmaydi.
 
 Sinovda ikkala tilda barcha variantlar, o‘nli vergul, o‘xshash nom, ko‘p komponentli mahsulot, birgalikda qidirish, qoida kiritilmagan yil va katalog yuklanmay qolishi tekshiriladi. Mobil brauzerda ikki qidiruv oynasini sinang. Bir nechta mahsulot orasidan variant tanlanganda boshqa nomlar saqlansin.
+
+## Musobaqa rejasi
+
+`/#musobaqa` orqali ochiladi. Reja uchun `doping.competition.v1` kaliti faqat shu brauzerda sanani, qurilma vaqti bo‘yicha startni, sport kodini va belgilangan bandlarni saqlaydi. Ism, dori nomi va tibbiy hujjat kiritilmaydi. Sana yoki vaqt mintaqasi o‘zgarganda start vaqtini tekshiring. Tozalash faqat shu rejaning ma’lumotlarini o‘chiradi.
+
+`js/competition.js` dagi P1 sport turlari va davrlarini yangi yil qo‘shishdan oldin WADA ro‘yxatining P1 bandi bilan solishtiring. Agar biror sport turi yoki taqiq davri o‘zgarsa, uni yilga qarab alohida ko‘rsating. Qoidasi yo‘q yil uchun avtomatik xulosa berilmaydi. [WADAning TUE yo‘riqnomasi](https://www.wada-ama.org/en/athletes-support-personnel/therapeutic-use-exemptions-tues) asosidagi 30 kunlik eslatma faqat musobaqada taqiqlangan modda uchun mo‘ljallangan. Taymer musobaqa davrining huquqiy chegarasini aniqlamaydi.
+
+Avtomatik sinov uchun Chrome va `playwright-core` kerak. Loyiha ildizida mahalliy serverni `python -m http.server 4812 --bind 127.0.0.1` bilan ishga tushiring. Ikkinchi terminalda `node tools/test-competition.cjs` buyrug‘ini bajaring. Sinov alohida brauzer profilida vaqt, sport turlari, P1, TUE eslatmasi, oflayn saqlash va o‘chirishni tekshiradi.
