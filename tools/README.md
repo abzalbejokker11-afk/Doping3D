@@ -25,3 +25,15 @@ Yil almashishidan oldin [WADA ro‘yxati](https://www.wada-ama.org/en/prohibited
 - Dori tekshiruvidan so‘ng tarmoqni uzib, sahifani qayta oching. Qidiruv bazasi oldin yuklanganida ishlashini tekshiring.
 
 Mahalliy shriftlar Fontsource orqali olingan Inter va Space Grotesk oilalaridir. Latin Extended qismlarida sayt ishlatadigan belgilar saqlandi. Litsenziyalar `assets/fonts` ichida.
+
+## O‘zbekistondagi dorilar katalogi
+
+`js/local-products.json` faylidagi yangi yozuvlar [Jurabek Laboratories](https://jurabek.uz/), [KRKA O‘zbekiston](https://www.krka.uz/ru/produkciya/) va [NIKA PHARM](https://nikapharm.uz/products) yo‘riqnomalari va mahsulot sahifalariga tayanadi. Har bir yozuvda bevosita manba havolasi bor. Katalog mahsulotning hozirda sotuvda ekanini yoki ro‘yxatdan o‘tganini tasdiqlamaydi.
+
+1. Manbada savdo nomi, ishlab chiqaruvchi, shakl, faol moddalarning to‘liq ro‘yxati va miqdor birligini tekshiring. Turli dozalar yoki shakllar alohida yoziladi. `source` va manba ko‘rilgan `checked` sanasini kiriting. Oldingi arxiv yozuvlari alohida belgilanadi.
+2. `ingredients` ichidagi xalqaro nomlar `substances` lug‘atida ikkala tilda bo‘lsin. `amounts` tartibi faol moddalar tartibiga mos bo‘lishi shart. Dozani manbadan to‘liq aniqlab bo‘lmasa, `amounts` bo‘sh qoladi. Boshqa ishlab chiqaruvchining dozasini ishlatmang.
+3. `name` va `ru` yordamida har bir variantni yakka tanlash mumkin bo‘lsin. Bir oiladagi barcha variantlarga umumiy nomni `aliases` orqali qo‘shing. Birgina natija bo‘lsa ham tanlov talab qilinadigan umumiy nomlar `choose` ichida qayd etiladi. Taxminiy moslik sportdagi maqomni aniqlamaydi.
+4. `route` belgisi yo‘riqnomaga bog‘liq. Inyeksiya, og‘iz orqali qabul, vena ichiga yuborish va nebulayzer uchun qoidalarni alohida tekshiring. `phosphate` deksametazon fosfatining inyeksiya shakli uchun ishlatiladi. Miqdorlar tarkibni aniqlash uchun beriladi.
+5. [WADA 2026](https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf) va [WADA 2027](https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_26_august_2026_2.pdf) hujjatlarida S3, S5, M2.2, S6, S9 va P1 bandlari 9, 12, 13, 16, 19 va 20-betlarda berilgan. Nebulayzer uchun [WADAning astma bo‘yicha qo‘llanmasi](https://www.wada-ama.org/sites/default/files/resources/files/tue_physician_guidelines_asthma_final_november_2021.pdf) ham tekshiriladi. Manba yoki qoida yetishmasa, ruxsat xulosasi berilmaydi.
+
+Sinovda ikkala tilda barcha variantlar, o‘nli vergul, o‘xshash nom, ko‘p komponentli mahsulot, birgalikda qidirish, qoida kiritilmagan yil va katalog yuklanmay qolishi tekshiriladi. Mobil brauzerda ikki qidiruv oynasini sinang. Bir nechta mahsulot orasidan variant tanlanganda boshqa nomlar saqlansin.

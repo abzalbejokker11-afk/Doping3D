@@ -2087,7 +2087,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   });
   countVisit();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=athlete1')
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=uzmed1')
       .catch(() => console.warn('Offline cache unavailable.')), {once:true});
   }
 })();
