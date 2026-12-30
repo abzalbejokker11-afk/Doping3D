@@ -2,13 +2,8 @@
 (function () {
   'use strict';
   const dialog = document.getElementById('competition-plan');
-  const key = 'doping.competition.v1';
+  const {key, t, day, pad, ymd, stamp, heading, dateState, badges}=planCalendar;
   const byId = id => document.getElementById('plan-' + id);
-  const t = (uz, ru) => window.CUR_LANG === 'ru' ? ru : uz;
-  const day = 86400000;
-  const pad = n => String(n).padStart(2, '0');
-  const ymd = date => [date.getFullYear(), pad(date.getMonth()+1), pad(date.getDate())].join('-');
-  const stamp = date => Date.parse(date + 'T00:00:00Z');
   function labelDate(ms) {
     const date=new Date(ms);
     const month=t('yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr',
@@ -74,38 +69,8 @@
       ? t('Reja faqat shu brauzerda saqlanadi.','План сохраняется только в этом браузере.')
       : t('Saqlash imkonsiz. Reja sahifa yopilguncha ishlaydi.','Сохранение недоступно. План действует до закрытия страницы.');
   }
-  function dateState(now) {
-    if (!plan.date) return {mode:'empty'};
-    // Compare calendar dates independently of DST. Only use elapsed time for a timed start.
-    const days=(stamp(plan.date)-stamp(ymd(now)))/day;
-    if (!plan.time) return {mode:days>0?'days':days===0?'today':'past',days};
-    const start=new Date(plan.date+'T'+plan.time+':00');
-    if (ymd(start)!==plan.date || pad(start.getHours())+':'+pad(start.getMinutes())!==plan.time) return {mode:'invalid'};
-    const seconds=Math.ceil((start-now)/1000);
-    return {mode:seconds>0?'timed':'started',days,seconds};
-  }
-  function dayLabel(n) {
-    const ru=n%10===1 && n%100!==11?'день':n%10>=2 && n%10<=4 && (n%100<12||n%100>14)?'дня':'дней';
-    return n+' '+t('kun',ru);
-  }
-  function heading(state) {
-    switch(state.mode){
-      case 'empty': return t('Sanani tanlang','Выберите дату');
-      case 'past': return t('Sana o‘tgan','Дата прошла');
-      case 'today': return t('Musobaqa bugun','Соревнование сегодня');
-      case 'started': return t('Start vaqti o‘tdi','Время старта прошло');
-      case 'invalid': return t('Vaqtni tekshiring','Проверьте время');
-      default: return state.days ? dayLabel(state.days) : t('Bugun','Сегодня');
-    }
-  }
-  function badges() {
-    const s=dateState(new Date());
-    document.querySelectorAll('.plan-badge').forEach(el=>{
-      el.textContent=plan.date ? heading(s) : '';
-    });
-  }
   function tick() {
-    const now=new Date(), s=dateState(now);
+    const now=new Date(), s=dateState(now,plan);
     const clock=byId('clock'), value=byId('value');
     const timed=s.mode==='timed';
     const remaining=timed || s.mode==='days';
@@ -125,7 +90,7 @@
     if (dialog.dataset.day!==today) {
       dialog.dataset.day=today;
       renderGuidance();
-      badges();
+      badges(plan);
     }
   }
   function startClock() {
@@ -191,7 +156,7 @@
     storageNotice();
     progress();
     renderGuidance();
-    badges();
+    badges(plan);
   }
 
   function build() {
@@ -345,7 +310,7 @@
   }
   dialog.addEventListener('close',()=>{
     clearInterval(timer);
-    badges();
+    badges(plan);
     if(location.hash==='#musobaqa')history.replaceState(history.state,'',location.pathname+location.search);
   });
   dialog.addEventListener('click',e=>{
@@ -353,29 +318,15 @@
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   });
-  document.addEventListener('click',e=>{
-    const link=e.target.closest('a.plan-link');
-    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    if(location.hash!=='#musobaqa')history.pushState(null,'','#musobaqa');
-    show();
-  });
-  function syncLocation(){
-    if(location.hash==='#musobaqa')show();
-    else if(dialog.open)dialog.close();
-  }
-  window.addEventListener('hashchange',syncLocation);
   window.addEventListener('storage',event=>{
     if(event.key!==key&&event.key!==null)return;
     plan=read();
     if(dialog.open){populate();startClock();}
-    else badges();
+    else badges(plan);
   });
   document.addEventListener('visibilitychange',()=>{
     if(dialog.open) startClock();
-    else if(!document.hidden)badges();
+    else if(!document.hidden)badges(plan);
   });
-  document.addEventListener('DOMContentLoaded',()=>{badges();syncLocation();});
-  new MutationObserver(badges).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  new MutationObserver(badges).observe(document.getElementById('modal-sportchi'),{attributes:true,attributeFilter:['class']});
+  window.openCompetitionPlan=show;
 })();

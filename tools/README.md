@@ -45,3 +45,11 @@ Sinovda ikkala tilda barcha variantlar, o‘nli vergul, o‘xshash nom, ko‘p k
 `js/competition.js` dagi P1 sport turlari va davrlarini yangi yil qo‘shishdan oldin WADA ro‘yxatining P1 bandi bilan solishtiring. Agar biror sport turi yoki taqiq davri o‘zgarsa, uni yilga qarab alohida ko‘rsating. Qoidasi yo‘q yil uchun avtomatik xulosa berilmaydi. [WADAning TUE yo‘riqnomasi](https://www.wada-ama.org/en/athletes-support-personnel/therapeutic-use-exemptions-tues) asosidagi 30 kunlik eslatma faqat musobaqada taqiqlangan modda uchun mo‘ljallangan. Taymer musobaqa davrining huquqiy chegarasini aniqlamaydi.
 
 Avtomatik sinov uchun Chrome va `playwright-core` kerak. Loyiha ildizida mahalliy serverni `python -m http.server 4812 --bind 127.0.0.1` bilan ishga tushiring. Ikkinchi terminalda `node tools/test-competition.cjs` buyrug‘ini bajaring. Sinov alohida brauzer profilida vaqt, sport turlari, P1, TUE eslatmasi, oflayn saqlash va o‘chirishni tekshiradi.
+
+## Sahifani bosqichma-bosqich yuklash va dozali qidiruv
+
+Test savollari (`js/quiz.js`) va reja oynasi (`js/competition.js`) foydalanuvchi tegishli bo‘limni ochganda yuklanadi. Har birini oflayn ishlatish uchun avval internet bilan ochish kerak. Ularni o‘zgartirganda `js/app.js` va `sw.js` dagi fayl versiyalarini, kesh nomini va sahifadagi tegishli versiyalarni birga yangilang. `node tools/refresh-integrity.cjs` sahifa va kech yuklanadigan skriptlarning nazorat qiymatlarini yangilaydi.
+
+Avval qadoqdagi to‘liq nom va konsentratsiya tekshiriladi. Aniq qadoq topilmasa, qidiruv faqat tanilgan miqdor va o‘lchov birligini nomdan ajratadi. Foydalanuvchi kiritgan miqdor tasdiqlangan mahsulot yoki foydalanish uchun ruxsat hisoblanmaydi. Boshqa kuchdagi mahsulot avtomatik tanlanmaydi. WADA qoidalari mavjud bazadan olinadi.
+
+`node tools/test-drug-search.cjs` nomlar, dozalar, qo‘shma so‘rovlar va xato yozuvlarni sinaydi. `node tools/test-on-demand.cjs` uchun yuqoridagi Chrome sinovi muhitidan foydalaning. U dastlabki yuklanish, 4 ta test moduli, musobaqa rejasi, ikki qidiruv oynasi va oflayn ishlashni tekshiradi.

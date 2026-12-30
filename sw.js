@@ -1,15 +1,16 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
-const CACHE_NAME = 'doping-app-plan1';
+const CACHE_NAME = 'doping-app-lite1';
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
 const CORE = [
-  './', './css/styles.css?v=plan1', './js/data.js?v=uzmed1',
-  './js/app.js?v=plan1', './js/competition.js?v=plan1', './js/drug-lookup.js?v=uzmed1',
-  './js/search.js?v=uzmed1', './manifest.json'
+  './', './css/styles.css?v=lite1', './js/data.js?v=lite1',
+  './js/app.js?v=lite1', './js/drug-lookup.js?v=lite1',
+  './js/search.js?v=lite1', './manifest.json'
 ].map(local);
-const STATIC = new Set(CORE.concat([
+const OPTIONAL = ['quiz','competition'].map(name=>local('./js/'+name+'.js?v=lite1'));
+const STATIC = new Set(CORE.concat(OPTIONAL,[
   './js/rxnorm-index.json?v=uzmed1', './js/local-products.json?v=uzmed1',
-  './assets/img/hero-banner.jpg?v=20261114_v24', './logo.png',
+  './assets/img/hero-banner.webp', './assets/img/favicon.png',
   ...['rahbar','murabbiy','sportchi','metodist'].map(role=>'./assets/img/icon-'+role+'.webp'),
   ...['inter-latin','inter-latin-ext','inter-cyrillic','space-grotesk-latin','space-grotesk-latin-ext']
     .map(name=>'./assets/fonts/'+name+'-wght-normal.woff2')
@@ -26,11 +27,20 @@ self.addEventListener('activate', event => {
     // Optional visuals must not delay activation or block offline search on failure.
     if (self.navigator.connection?.saveData) return;
     const cache=await caches.open(CACHE_NAME);
-    const extras=[...STATIC].filter(url=>!CORE.includes(url) && !url.endsWith('.json?v=uzmed1'));
+    const extras=[...STATIC].filter(url=>!CORE.includes(url) && !OPTIONAL.includes(url) && !url.endsWith('.json?v=uzmed1'));
     await Promise.allSettled(extras.map(async url=>{
       if(!await cache.match(url)) await cache.add(new Request(url,{cache:'force-cache'}));
     }));
   })());
+});
+// Only replay a first-visit request that ran before this worker could serve it.
+self.addEventListener('message',event=>{
+  const name=event.data?.cacheFeature;
+  if(name!=='quiz' && name!=='competition')return;
+  const url=local('./js/'+name+'.js?v=lite1');
+  event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{
+    if(!await cache.match(url))await cache.add(new Request(url,{cache:'force-cache'}));
+  }).catch(()=>{}));
 });
 self.addEventListener('fetch', event => {
   const request=event.request;

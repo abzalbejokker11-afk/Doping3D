@@ -146,6 +146,43 @@
       .replace(/(\d)\s*(?:mg|мг)\s*\+\s*(?=\d+(?:\.\d+)?\s*(?:mg|мг))/gi,'$1/')
       .replace(/(formula|формула)\+(?=\s|$)/gi,'$1 Plus');
   }
+  // A strength is a literal on the package, never a dose recommendation.
+  // Parse only a complete suffix. Do not strip brand qualifiers, unknown words,
+  // combined strengths or the second ingredient in a multi-drug query.
+  function splitStrength(query) {
+    const text=String(query).normalize('NFKC').trim();
+    if(text.length>180 || !/\d/.test(text))return null;
+    const match=/^(.*?)(\d{1,8}(?:[.,]\d{1,6})?\s*(?:mg|мг|mkg|mcg|μg|ug|мкг|g|г|ml|мл|iu|ме|%)(?:\s*\/\s*(?:\d{1,6}(?:[.,]\d{1,4})?\s*)?(?:ml|мл|g|г|dose|doza|доза|дозу))?)$/iu.exec(text);
+    if(!match)return null;
+    const name=match[1].trim().replace(/®$/,'').trim().replace(/\s+/g,' ');
+    if(!/^[a-zа-яёўқғҳ]+(?:[ ’ʻʼ'‐‑–-][a-zа-яёўқғҳ]+)*$/iu.test(name))return null;
+    return {name,value:match[2]};
+  }
+  function strengthLookup(dose) {
+    // Only an exact standalone ingredient inherits a reviewed rule. Product
+    // variants of a different strength must never be substituted.
+    const key=normalize(dose.name);
+    const ids=exact.get(key)||[];
+    const candidates=ids.map(i=>records[i]);
+    const rule=ingredientRule(dose.name);
+    const baseProducts=packageIndex.get(packageKey(dose.name))||[];
+    const item=baseProducts.length===1?baseProducts[0]:null;
+    // Legacy brand records identify ingredients but have no verified package strength.
+    const brand=item && !item.checked && !item.amounts?.length &&
+      [item.name,item.ru].some(n=>packageKey(n)===packageKey(dose.name)) ? item : null;
+    const refs=candidates.filter(r=>['IN','reference','BN'].includes(r.kind));
+    const ref=!baseProducts.length && refs.length===1?refs[0]:null;
+    const result={dose:dose.value,exactRule:rule,exactProduct:null,variants:[],
+      brand:rule?null:brand,exactReference:rule?null:ref,matches:[]};
+    if(rule || brand || ref){
+      const record=rule || (brand && candidates.find(r=>r.product===brand)) || ref;
+      if(record)result.matches=[{record,score:1}];
+    }else if(!candidates.length){
+      // A correction still requires a click. Never suggest a different formulation.
+      result.matches=find(dose.name).matches.filter(m=>m.record.kind!=='product' && !/\d/.test(m.record.name));
+    }
+    return result;
+  }
   function ingredientRule(inn){
     const ids=(exact.get(normalize(inn))||[]).filter(i=>records[i].kind==='rule');
     return ids.length===1?records[ids[0]]:null;
@@ -153,6 +190,7 @@
   function packageKey(value) {
     return dosageText(value).normalize('NFKC').toLowerCase().trim().replace(/®/g,'')
       .replace(/[а-яёўқғҳ]/g,c=>translit[c] || '')
+      .replace(/(\d)\s*(?:μg|mcg|ug)(?=\s|$|\/)/g,'$1 mkg')
       .replace(/(\d)\s*(mg|mkg|ml)(?=\s|$|\/)/g,'$1 $2')
       .replace(/\s*\/\s*/g,'/').replace(/\s*%/g,'%')
       .replace(/([a-z])[-‐‑–](?=[a-z])/g,'$1 ').replace(/\s+/g,' ');
@@ -235,6 +273,10 @@
     const hasUnparsedText = /[^a-zа-яёўқғҳ0-9\sʼʻ‘’'.\-]/i.test(String(query).normalize('NFKC'));
     var exactRule = !hasUnparsedText && ruleHits.length === 1 ? records[ruleHits[0]] : null;
     const key=packageKey(query), productHits=packageIndex.get(key)||[];
+    if(!productHits.length && !exactRule) {
+      const dose=splitStrength(query);
+      if(dose)return strengthLookup(dose);
+    }
     const choose=exactRule||productHits.length>1||productHits[0]?.choose?.some(alias=>packageKey(alias)===key);
     var refHits = hits.filter(function (i) { return ['reference','IN','BN'].includes(records[i].kind); });
     var exactReference = !exactRule && !productHits.length && refHits.length ? records[refHits[0]] : null;
@@ -254,6 +296,8 @@
     var candidates = Array.from(counts.keys()).sort(function (a,b) { return counts.get(b)-counts.get(a); }).slice(0,350);
     var matches = candidates.map(function (i) {
       var r = records[i], score = 0;
+      // A partial or malformed strength must not offer a different package.
+      if (r.kind==='product' && /\d/.test(q))return {record:r, score:0};
       r.keys.forEach(function (k) {
         if (q === k) { score = 1; return; }
         if (Math.abs(q.length-k.length) > Math.max(4, q.length * .5)) return;
@@ -302,7 +346,7 @@
       :'Musobaqada har qanday inyeksiya (bo‘g‘im ichiga ham), og‘iz orqali (og‘iz shilliq qavati ham) va rektal yo‘llar taqiqlangan. Boshqa yo‘llar uchun WADA shartlarini tekshiring.';
     return '';
   }
-  root.DrugLookup = {ingredientRule, dosageText, find:find, warm:warm, sources:sources, normalize:normalize,
+  root.DrugLookup = {ingredientRule, dosageText, splitStrength, find:find, warm:warm, sources:sources, normalize:normalize,
     note:note, isExact:function(q){
       if (packageIndex.has(packageKey(q))) return true;
       const ids=exact.get(normalize(q)) || [];
