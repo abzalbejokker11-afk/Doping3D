@@ -13,30 +13,30 @@
   // P1, page 20, verified separately for the 2026 and 2027 Lists.
   const sports = [
     ['football','Futbol','Футбол'],['athletics','Yengil atletika','Лёгкая атлетика'],
-    ['swimming','Suzish','Плавание'],['wrestling','Kurash','Борьба'],['boxing','Boks','Бокс'],
-    ['judo','Dzyudo','Дзюдо'],['weightlifting','Og‘ir atletika','Тяжёлая атлетика'],
+    ['swimming','Suziş','Плавание'],['wrestling','Kuraş','Борьба'],['boxing','Boks','Бокс'],
+    ['judo','Dzyudo','Дзюдо'],['weightlifting','Oğir atletika','Тяжёлая атлетика'],
     ['cycling','Velosport','Велоспорт'],['gymnastics','Gimnastika','Гимнастика'],
     ['basketball','Basketbol','Баскетбол'],['volleyball','Voleybol','Волейбол'],
     ['taekwondo','Taekvondo','Тхэквондо'],['tennis','Tennis','Теннис'],
-    ['archery','Kamondan otish','Стрельба из лука','WA','always'],
-    ['shooting','O‘q otish','Стрелковый спорт','ISSF, IPC','always'],
+    ['archery','Kamondan otiş','Стрельба из лука','WA','always'],
+    ['shooting','Öq otiş','Стрелковый спорт','ISSF, IPC','always'],
     ['freediving','Fridiving','Фридайвинг','CMAS','always'],
     ['spearfishing','Suv ostida ov','Подводная охота','CMAS','always'],
-    ['target','Suv ostida nishonga otish','Подводная стрельба по мишеням','CMAS','always'],
+    ['target','Suv ostida nişonga otiş','Подводная стрельба по мишеням','CMAS','always'],
     ['auto','Avtosport','Автоспорт','FIA','competition'],
     ['billiards','Bilyard','Бильярд','WCBS','competition'],
     ['darts','Darts','Дартс','WDF','competition'],
     ['golf','Golf','Гольф','IGF','competition'],
     ['minigolf','Mini-golf','Мини-гольф','WMF','competition'],
-    ['other','Boshqa sport turi','Другой вид спорта']
+    ['other','Boşqa sport turi','Другой вид спорта']
   ];
   const tasks = [
-    ['list','Sport turim va musobaqa yiliga tegishli qoidalarni tekshirdim.','Проверены правила для моего вида спорта и года соревнования.'],
-    ['meds','Dorilarimning faol moddalari, dozasi va qo‘llash yo‘lini tekshirdim.','Проверены действующие вещества, дозы и способы применения лекарств.'],
-    ['tue','TUE kerakligini aniqladim. Zarur bo‘lsa, ruxsat muddati va tan olinishini tekshirdim.','Необходимость ТИ уточнена. Если ТИ нужно, проверены его срок и признание.'],
-    ['supplements','Qo‘shimchalar tarkibi va ifloslanish xavfini mutaxassis bilan baholadim.','Риск загрязнения и состав добавок обсуждены со специалистом.'],
-    ['travel','Safar rejasini tekshirdim. Talab etilsa, ADAMS ma’lumotlarini yangiladim.','Проверен план поездки. При необходимости сведения в ADAMS обновлены.'],
-    ['documents','Shaxsni tasdiqlovchi hujjat va zarur tibbiy hujjatlarni tayyorladim.','Документ, удостоверяющий личность, и нужные медицинские документы подготовлены.']
+    ['list','Sport turim va musobaqa yiliga tegişli qoidalarni tekşirdim.','Проверены правила для моего вида спорта и года соревнования.'],
+    ['meds','Dorilarimning faol moddalari, dozasi va qöllaş yölini tekşirdim.','Проверены действующие вещества, дозы и способы применения лекарств.'],
+    ['tue','TUE kerakligini aniqladim. Zarur bölsa, ruxsat muddati va tan olinişini tekşirdim.','Необходимость ТИ уточнена. Если ТИ нужно, проверены его срок и признание.'],
+    ['supplements','Qöşimçalar tarkibi va ifloslaniş xavfini mutaxassis bilan baholadim.','Риск загрязнения и состав добавок обсуждены со специалистом.'],
+    ['travel','Safar rejasini tekşirdim. Talab etilsa, ADAMS ma’lumotlarini yangiladim.','Проверен план поездки. При необходимости сведения в ADAMS обновлены.'],
+    ['documents','Şaxsni tasdiqlovçi hujjat va zarur tibbiy hujjatlarni tayyorladim.','Документ, удостоверяющий личность, и нужные медицинские документы подготовлены.']
   ];
   const empty = () => ({date:'',time:'',sport:'',done:[]});
   let persistent = true;
@@ -66,15 +66,15 @@
   }
   function storageNotice() {
     byId('storage').textContent=persistent
-      ? t('Reja faqat shu brauzerda saqlanadi.','План сохраняется только в этом браузере.')
-      : t('Saqlash imkonsiz. Reja sahifa yopilguncha ishlaydi.','Сохранение недоступно. План действует до закрытия страницы.');
+      ? t('Reja faqat şu brauzerda saqlanadi.','План сохраняется только в этом браузере.')
+      : t('Saqlaş imkonsiz. Reja sahifa yopilgunça işlaydi.','Сохранение недоступно. План действует до закрытия страницы.');
   }
   function tick() {
     const now=new Date(), s=dateState(now,plan);
     const clock=byId('clock'), value=byId('value');
     const timed=s.mode==='timed';
     const remaining=timed || s.mode==='days';
-    const caption=remaining?t('Musobaqagacha','До соревнования'):t('Musobaqa sanasi','Дата соревнования');
+    const caption=remaining?t('Musobaqagaça','До соревнования'):t('Musobaqa sanasi','Дата соревнования');
     if(byId('caption').textContent!==caption)byId('caption').textContent=caption;
     clock.hidden=!timed;
     value.hidden=timed;
@@ -108,21 +108,21 @@
     byId('common').hidden=!url;
     byId('cross-year').hidden=year===new Date().getFullYear();
     byId('wada').href=url?url+'#page=20':'https://www.wada-ama.org/en/prohibited-list';
-    byId('wada').textContent=url?'WADA '+year+' · P1 ↗':t('WADA ro‘yxati ↗','Список WADA ↗');
+    byId('wada').textContent=url?'WADA '+year+' · P1 ↗':t('WADA röyxati ↗','Список WADA ↗');
     if(!url){
       rule.dataset.type='alert';
-      rule.textContent=t(year+'-yil qoidalari bu rejada yo‘q. O‘sha yil uchun rasmiy ro‘yxatni va federatsiya talablarini tekshiring.',
+      rule.textContent=t(year+'-yil qoidalari bu rejada yöq. Öşa yil uçun rasmiy röyxatni va federatsiya talablarini tekşiring.',
         'Правила на '+year+' год в план не внесены. Уточните список за нужный год и требования федерации.');
     } else if(!sport || plan.sport==='other'){
-      rule.textContent=t('Beta-blokatorlar uchun P1 cheklovi sport va federatsiyaga bog‘liq. Yo‘nalishingiz ro‘yxatda bo‘lmasa, federatsiyangizdan aniqlashtiring.',
+      rule.textContent=t('Beta-blokatorlar uçun P1 çeklovi sport va federatsiyaga boğliq. Yönalişingiz röyxatda bölmasa, federatsiyangizdan aniqlaştiring.',
         'Ограничения P1 для бета-блокаторов зависят от вида спорта и федерации. Если дисциплины нет, уточните в своей федерации.');
     } else if(sport[4]){
       rule.dataset.type='alert';
       rule.textContent=sport[3]+' · P1. '+(sport[4]==='always'
-        ?t('Beta-blokatorlar musobaqa vaqtida ham, undan tashqarida ham taqiqlangan.','Бета-блокаторы запрещены как в соревновательный, так и во внесоревновательный период.')
+        ?t('Beta-blokatorlar musobaqa vaqtida ham, undan taşqarida ham taqiqlangan.','Бета-блокаторы запрещены как в соревновательный, так и во внесоревновательный период.')
         :t('Beta-blokatorlar musobaqa davrida taqiqlangan.','Бета-блокаторы запрещены в соревновательный период.'));
     } else {
-      rule.textContent=t('Bu sport P1 dagi beta-blokatorlar ro‘yxatida ko‘rsatilmagan. Har bir dorining tarkibi va boshqa cheklovlarni alohida tekshiring.',
+      rule.textContent=t('Bu sport P1 dagi beta-blokatorlar röyxatida körsatilmagan. Har bir dorining tarkibi va boşqa çeklovlarni alohida tekşiring.',
         'Этот вид спорта не указан в разделе P1 о бета-блокаторах. Проверьте состав каждого препарата и остальные ограничения.');
     }
     const target=byId('reminder');
@@ -132,9 +132,9 @@
       const soon=ref<stamp(ymd(new Date()));
       const date=labelDate(ref);
       target.textContent=soon
-        ?t('Startga 30 kundan kam qoldi. Agar TUE kerak bo‘lsa, hozir vakolatli tashkilot bilan bog‘laning.',
+        ?t('Startga 30 kundan kam qoldi. Agar TUE kerak bölsa, hozir vakolatli taşkilot bilan boğlaning.',
           'До старта меньше 30 дней. Если нужно ТИ, свяжитесь с компетентной организацией сейчас.')
-        :t('Agar modda faqat musobaqada taqiqlangan bo‘lsa, TUE uchun odatda '+date+' gacha murojaat qiling (startdan 30 kun oldin).',
+        :t('Agar modda faqat musobaqada taqiqlangan bölsa, TUE uçun odatda '+date+' gaça murojaat qiling (startdan 30 kun oldin).',
           'Если вещество запрещено только в соревновании, обычно заявление на ТИ подают не позднее '+date+' (за 30 дней до старта).');
     }
   }
@@ -142,7 +142,7 @@
     const count=plan.done.length;
     byId('progress').value=count;
     byId('done').textContent=count+' / '+tasks.length;
-    byId('jump').textContent=t('Ro‘yxat','Список')+' · '+count+'/'+tasks.length+' ↓';
+    byId('jump').textContent=t('Röyxat','Список')+' · '+count+'/'+tasks.length+' ↓';
     byId('completion').hidden=count!==tasks.length;
   }
   function populate() {
@@ -165,9 +165,9 @@
     const options=sports.map(([id,uz,ru,fed])=>`<option value="${id}">${t(uz,ru)}${fed?' · '+fed:''}</option>`);
     dialog.innerHTML=`
       <div class="cp-head">
-        <div><p>${t('Sportchi yordamchisi','Помощник спортсмена')}</p>
+        <div><p>${t('Sportçi yordamçisi','Помощник спортсмена')}</p>
           <h2 id="plan-title">${t('Musobaqa rejasi','План соревнования')}</h2></div>
-        <button type="button" autofocus id="plan-close" aria-label="${t('Yopish','Закрыть')}">×</button>
+        <button type="button" autofocus id="plan-close" aria-label="${t('Yopiş','Закрыть')}">×</button>
       </div>
       <div class="cp-scroll">
         <div class="cp-grid">
@@ -191,13 +191,13 @@
               <select id="plan-sport"><option value="">${t('Sport turini tanlang','Выберите вид спорта')}</option>${options.join('')}</select>
               <p id="plan-restriction" aria-live="polite"></p>
               <p class="cp-hint" id="plan-common">${t(
-                'Barcha sportlarda S0–S5 va M1–M3 doim, S6–S9 musobaqa davrida amal qiladi. Istisnolarni rasmiy ro‘yxatdan tekshiring. Taymer sportdagi taqiq davrini belgilamaydi.',
+                'Barça sportlarda S0–S5 va M1–M3 doim, S6–S9 musobaqa davrida amal qiladi. Istisnolarni rasmiy röyxatdan tekşiring. Taymer sportdagi taqiq davrini belgilamaydi.',
                 'Для всех видов спорта S0–S5 и M1–M3 действуют постоянно, S6–S9 — в соревновательный период. Сверьте исключения со списком. Таймер не определяет период запрета.')}</p>
               <p id="plan-cross-year" class="cp-hint" hidden>${t(
-                'Dori qidiruvi joriy yil qoidalarini ko‘rsatadi. Musobaqa yili uchun alohida ro‘yxatni ham tekshiring.',
+                'Dori qidiruvi joriy yil qoidalarini körsatadi. Musobaqa yili uçun alohida röyxatni ham tekşiring.',
                 'Поиск препаратов показывает правила текущего года. Сверьтесь также со списком на год соревнования.')}</p>
               <div class="cp-links">
-                <button type="button" id="plan-check">${t('Dorini tekshirish','Проверить препарат')} →</button>
+                <button type="button" id="plan-check">${t('Dorini tekşiriş','Проверить препарат')} →</button>
                 <a id="plan-wada" target="_blank" rel="noopener noreferrer"></a>
               </div>
             </section>
@@ -208,26 +208,26 @@
                 <strong id="plan-done" aria-live="polite"></strong></div>
               <progress id="plan-progress" max="${tasks.length}" aria-labelledby="plan-task-title" value="0"></progress>
               ${tasks.map(([id,uz,ru])=>`<label class="cp-task"><input type="checkbox" id="plan-task-${id}" value="${id}" autocomplete="off"><span>${t(uz,ru)}</span></label>`).join('')}
-              <p id="plan-completion" role="status" hidden>${t('Ro‘yxat to‘ldirildi. Bu tibbiy ruxsat yoki TUE bermaydi.','Все пункты отмечены. Это не медицинский допуск и не разрешение на ТИ.')}</p>
+              <p id="plan-completion" role="status" hidden>${t('Röyxat töldirildi. Bu tibbiy ruxsat yoki TUE bermaydi.','Все пункты отмечены. Это не медицинский допуск и не разрешение на ТИ.')}</p>
             </section>
             <section class="cp-card cp-tue">
               <details id="plan-guide">
-                <summary><span>${t('TUE yo‘riqnomasi','Как получить ТИ (TUE)')}</span></summary>
-                <p>${t('Terapevtik istisno (TUE) tibbiy zaruratda taqiqlangan modda yoki usuldan belgilangan shartlarda foydalanishga beriladigan ruxsatdir.',
+                <summary><span>${t('TUE yöriqnomasi','Как получить ТИ (TUE)')}</span></summary>
+                <p>${t('Terapevtik istisno (TUE) tibbiy zaruratda taqiqlangan modda yoki usuldan belgilangan şartlarda foydalanişga beriladigan ruxsatdir.',
                   'Разрешение на терапевтическое использование (ТИ) позволяет по медицинским показаниям применять запрещённую субстанцию или метод на определённых условиях.')}</p>
                 <ol>
-                  <li>${t('Shifokorga sportchi ekaningizni ayting. Davolanishni o‘zingizcha o‘zgartirmang. TUE kerakligini va ruxsat etilgan muqobillarni aniqlashtiring.',
+                  <li>${t('Şifokorga sportçi ekaningizni ayting. Davolanişni özingizça özgartirmang. TUE kerakligini va ruxsat etilgan muqobillarni aniqlaştiring.',
                     'Скажите врачу, что вы спортсмен. Не меняйте лечение самостоятельно. Уточните необходимость ТИ и допустимые альтернативы.')}</li>
-                  <li>${t('Davo belgilanishi bilan imkon qadar erta murojaat qiling. Modda faqat musobaqada taqiqlangan bo‘lsa, odatda kamida 30 kun oldin ariza bering.',
+                  <li>${t('Davo belgilanişi bilan imkon qadar erta murojaat qiling. Modda faqat musobaqada taqiqlangan bölsa, odatda kamida 30 kun oldin ariza bering.',
                     'Обратитесь сразу после назначения лечения. Если субстанция запрещена только в соревновании, обычно заявление подают минимум за 30 дней до старта.')}</li>
-                  <li>${t('Tashxis, tekshiruv natijalari, doza, qo‘llash yo‘li va muddatini shifokor bilan rasmiylashtiring. Arizani bitta vakolatli tashkilotga yuboring.',
+                  <li>${t('Taşxis, tekşiruv natijalari, doza, qöllaş yöli va muddatini şifokor bilan rasmiylaştiring. Arizani bitta vakolatli taşkilotga yuboring.',
                     'С врачом подготовьте диагноз, результаты обследований, дозу, способ и срок применения. Подайте заявку в одну компетентную организацию.')}</li>
-                  <li>${t('O‘zbekiston milliy darajasida UzNADAga, xalqaro darajada tegishli xalqaro federatsiyaga murojaat qiling. Darajangizni tashkilot bilan tasdiqlang.',
+                  <li>${t('Özbekiston milliy darajasida UzNADAga, xalqaro darajada tegişli xalqaro federatsiyaga murojaat qiling. Darajangizni taşkilot bilan tasdiqlang.',
                     'На национальном уровне в Узбекистане обратитесь в UzNADA, на международном — в свою международную федерацию. Уточните свой уровень у организации.')}</li>
-                  <li>${t('Ariza topshirish ruxsat berilganini anglatmaydi. Qaror, amal muddati va shartlarni tekshiring. Xalqaro startda mavjud TUE tan olinishini aniqlashtiring.',
+                  <li>${t('Ariza topşiriş ruxsat berilganini anglatmaydi. Qaror, amal muddati va şartlarni tekşiring. Xalqaro startda mavjud TUE tan olinişini aniqlaştiring.',
                     'Подача заявки не означает одобрения. Проверьте решение, срок и условия. Перед международным стартом уточните признание действующего ТИ.')}</li>
                 </ol>
-                <p class="cp-urgent">${t('Shoshilinch yordamni kechiktirmang. Tibbiy hujjatlarni saqlang va imkon qadar tez vakolatli tashkilotga murojaat qiling. Davolanishdan keyin ariza berish faqat ayrim holatlarda mumkin.',
+                <p class="cp-urgent">${t('Şoşilinç yordamni keçiktirmang. Tibbiy hujjatlarni saqlang va imkon qadar tez vakolatli taşkilotga murojaat qiling. Davolanişdan keyin ariza beriş faqat ayrim holatlarda mumkin.',
                   'Не откладывайте экстренную помощь. Сохраните документы и как можно скорее свяжитесь с организацией. Подать заявление после лечения можно лишь в определённых случаях.')}</p>
               </details>
               <p id="plan-reminder" hidden></p>
@@ -238,7 +238,7 @@
             </section>
           </div>
         </div>
-        <div class="cp-foot"><p id="plan-storage" role="status"></p><button type="button" id="plan-clear">${t('Rejani tozalash','Очистить план')}</button></div>
+        <div class="cp-foot"><p id="plan-storage" role="status"></p><button type="button" id="plan-clear">${t('Rejani tozalaş','Очистить план')}</button></div>
       </div>`;
     byId('jump').onclick=()=>{
       const heading=byId('task-title');
@@ -247,7 +247,7 @@
     };
     byId('close').onclick=()=>dialog.close();
     byId('clear').onclick=()=>{
-      if(!confirm(t('Sana, sport turi va barcha belgilar o‘chirilsinmi?','Удалить дату, вид спорта и все отметки?')))return;
+      if(!confirm(t('Sana, sport turi va barça belgilar öçirilsinmi?','Удалить дату, вид спорта и все отметки?')))return;
       plan=empty();
       save(true);
       populate();
@@ -264,7 +264,7 @@
         link.href='#musobaqa';
         link.className='plan-link plan-return';
         link.setAttribute('aria-haspopup','dialog');
-        link.dataset.uz='← Musobaqa rejasiga qaytish';
+        link.dataset.uz='← Musobaqa rejasiga qaytiş';
         link.dataset.ru='← Вернуться к плану';
         link.textContent=t(link.dataset.uz,link.dataset.ru);
         checker.querySelector('#ai-sub').after(link);
@@ -280,7 +280,7 @@
     if(el===byId('date')){
       if(!el.validity.valid){el.reportValidity();el.value=plan.date;return;}
       if(plan.date && plan.date!==el.value && plan.done.length){
-        if(!confirm(t('Sana o‘zgarsa, yangi musobaqa uchun barcha belgilar tozalanadi. Davom etasizmi?',
+        if(!confirm(t('Sana özgarsa, yangi musobaqa uçun barça belgilar tozalanadi. Davom etasizmi?',
           'При смене даты отметки для нового соревнования будут сброшены. Продолжить?'))){
           el.value=plan.date;return;
         }

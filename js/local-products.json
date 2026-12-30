@@ -1,5 +1,5 @@
 {
-  "description": "O‘zbekiston uchun ishlab chiqaruvchi yo‘riqnomalari va mahsulot sahifalari. Amaldagi ro‘yxat yoki sotuv holatini tasdiqlamaydi.",
+  "description": "Özbekiston davlat reyestri, işlab çiqaruvçilar yöriqnomalari va mahsulot sahifalari. Hozirgi röyxatdan ötiş yoki sotuv holatini tasdiqlamaydi.",
   "substances": {
     "Losartan": [
       "Lozartan kaliy",
@@ -140,6 +140,14 @@
     "Nimesulide": [
       "Nimesulid",
       "Нимесулид"
+    ],
+    "Propyphenazone": [
+      "Propifenazon",
+      "Пропифеназон"
+    ],
+    "Pheniramine maleate": [
+      "Feniramin maleat",
+      "Фенирамина малеат"
     ]
   },
   "products": [
@@ -175,9 +183,9 @@
       "ingredients": [
         "Meldonium"
       ],
-      "form": "Shakl va dozani qadoqdan tekshiring",
+      "form": "Şakl va dozani qadoqdan tekşiring",
       "manufacturer": "JSC Grindeks",
-      "registration": "Ishlab chiqaruvchi ma’lumoti",
+      "registration": "Işlab çiqaruvçi ma’lumoti",
       "source": "https://grindeks.com/en/jsc-grindeks-and-world-anti-doping-agency-have-agreed-on-cooperation/",
       "year": 2016,
       "formRu": "Уточните форму и дозу на упаковке",
@@ -1104,7 +1112,7 @@
       "amounts": [
         "75 mg/3 ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "KRKA",
       "checked": "2026-12-29",
@@ -1125,7 +1133,7 @@
       "amounts": [
         "40 mg/ml"
       ],
-      "form": "Inyeksiya uchun suspenziya",
+      "form": "Inyeksiya uçun suspenziya",
       "formRu": "Суспензия для инъекций",
       "manufacturer": "KRKA",
       "checked": "2026-12-29",
@@ -1149,7 +1157,7 @@
       "amounts": [
         "4 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "KRKA",
       "checked": "2026-12-29",
@@ -1198,7 +1206,7 @@
       "amounts": [
         "4 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1222,7 +1230,7 @@
       "amounts": [
         "10 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1242,7 +1250,7 @@
       "amounts": [
         "5 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1330,7 +1338,7 @@
       "amounts": [
         "0.25%"
       ],
-      "form": "Ko‘z tomchisi",
+      "form": "Köz tomçisi",
       "formRu": "Глазные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1349,7 +1357,7 @@
       "amounts": [
         "0.5%"
       ],
-      "form": "Ko‘z tomchisi",
+      "form": "Köz tomçisi",
       "formRu": "Глазные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1368,7 +1376,7 @@
       "amounts": [
         "10 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1389,7 +1397,7 @@
       "amounts": [
         "250 mkg/ml"
       ],
-      "form": "Ingalyatsiya uchun eritma",
+      "form": "Ingalyatsiya uçun eritma",
       "formRu": "Раствор для ингаляций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1412,7 +1420,7 @@
         "0.2 mg/ml",
         "1 mg/ml"
       ],
-      "form": "Ingalyatsiya uchun eritma",
+      "form": "Ingalyatsiya uçun eritma",
       "formRu": "Раствор для ингаляций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1432,7 +1440,7 @@
       "amounts": [
         "1 mg/ml"
       ],
-      "form": "Ingalyatsiya uchun eritma",
+      "form": "Ingalyatsiya uçun eritma",
       "formRu": "Раствор для ингаляций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1452,7 +1460,7 @@
       "amounts": [
         "2 mg/ml"
       ],
-      "form": "Ingalyatsiya uchun eritma",
+      "form": "Ingalyatsiya uçun eritma",
       "formRu": "Раствор для ингаляций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1474,7 +1482,7 @@
       "amounts": [
         "24 mg/ml"
       ],
-      "form": "Vena ichiga yuboriladigan eritma",
+      "form": "Vena içiga yuboriladigan eritma",
       "formRu": "Раствор для внутривенного введения",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1497,7 +1505,7 @@
       "amounts": [
         "5 mg/ml"
       ],
-      "form": "Ichish uchun tomchi",
+      "form": "Içiş uçun tomçi",
       "formRu": "Капли для приёма внутрь",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1536,7 +1544,7 @@
       "amounts": [
         "100 mg/ml"
       ],
-      "form": "Inyeksiya va ingalyatsiya uchun eritma",
+      "form": "Inyeksiya va ingalyatsiya uçun eritma",
       "formRu": "Раствор для инъекций и ингаляций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1556,7 +1564,7 @@
       "amounts": [
         "100 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1576,7 +1584,7 @@
       "amounts": [
         "200 mg/ml"
       ],
-      "form": "Inyeksiya uchun eritma",
+      "form": "Inyeksiya uçun eritma",
       "formRu": "Раствор для инъекций",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1598,7 +1606,7 @@
       "amounts": [
         "100 mg/ml"
       ],
-      "form": "Ichish uchun eritma",
+      "form": "Içiş uçun eritma",
       "formRu": "Раствор для приёма внутрь",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1619,7 +1627,7 @@
       "amounts": [
         "0.1%"
       ],
-      "form": "Ko‘z tomchisi",
+      "form": "Köz tomçisi",
       "formRu": "Глазные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1641,7 +1649,7 @@
       "amounts": [
         "0.01%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1660,7 +1668,7 @@
       "amounts": [
         "0.025%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1679,7 +1687,7 @@
       "amounts": [
         "0.05%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1698,7 +1706,7 @@
       "amounts": [
         "0.05%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1717,7 +1725,7 @@
       "amounts": [
         "0.1%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "Jurabek Laboratories",
       "checked": "2026-12-29",
@@ -1740,17 +1748,17 @@
       "amounts": [
         "0.01%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "NIKA PHARM",
       "checked": "2026-12-29",
       "source": "https://nikapharm.uz/product/rinoksil-baby"
     },
     {
-      "name": "Rinoksil Kids tomchi 0.025%",
+      "name": "Rinoksil Kids tomçi 0.025%",
       "ru": "Риноксил Кидс капли 0,025%",
       "aliases": [
-        "Rinoksil Kids tomchi",
+        "Rinoksil Kids tomçi",
         "Риноксил Кидс капли",
         "Rinoksil",
         "Rinoxil",
@@ -1764,7 +1772,7 @@
       "amounts": [
         "0.025%"
       ],
-      "form": "Burun tomchisi",
+      "form": "Burun tomçisi",
       "formRu": "Назальные капли",
       "manufacturer": "NIKA PHARM",
       "checked": "2026-12-29",
@@ -2242,6 +2250,414 @@
       "checked": "2026-12-29",
       "source": "https://www.krka.uz/_assets/PIL_for_Septanazal_for_UZB_in_RU-1.pdf",
       "route": "spray"
+    },
+    {
+      "name": "Sitramon-P Radiks",
+      "ru": "Цитрамон-П Радикс",
+      "aliases": [
+        "Sitramon",
+        "Citramon",
+        "Цитрамон",
+        "Sitramon P",
+        "Citramon P",
+        "Цитрамон П",
+        "Citramon P Radiks",
+        "Цитрамон П Radiks"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid",
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "amounts": [
+        "240 mg",
+        "180 mg",
+        "30 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "Radiks",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/M 01102/10/16",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/4764"
+    },
+    {
+      "name": "Sitramon-P Herbal Pharma",
+      "ru": "Цитрамон-П Хербал Фарма",
+      "aliases": [
+        "Sitramon",
+        "Citramon",
+        "Цитрамон",
+        "Sitramon P",
+        "Citramon P",
+        "Цитрамон П",
+        "Citramon P Herbal Pharma",
+        "Цитрамон П Herbal Pharma"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid",
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "amounts": [
+        "240 mg",
+        "180 mg",
+        "30 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "Herbal Pharma",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/M 03499/09/20",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/44787"
+    },
+    {
+      "name": "Sitramon P Dalximfarm",
+      "ru": "Цитрамон П Дальхимфарм",
+      "aliases": [
+        "Sitramon",
+        "Citramon",
+        "Цитрамон",
+        "Sitramon P",
+        "Citramon P",
+        "Цитрамон П",
+        "Citramon P Dalhimfarm",
+        "Sitramon P Dalhimfarm"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid",
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "amounts": [
+        "240 mg",
+        "180 mg",
+        "30 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "Дальхимфарм",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 00468/06/15",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/21140"
+    },
+    {
+      "name": "Sitramon-Borimed",
+      "ru": "Цитрамон-Боримед",
+      "aliases": [
+        "Sitramon",
+        "Citramon",
+        "Цитрамон",
+        "Citramon-Borimed"
+      ],
+      "ingredients": [
+        "Acetylsalicylic acid",
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "amounts": [
+        "220 mg",
+        "200 mg",
+        "27 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "Борисовский завод медицинских препаратов",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 01354/02/16",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/33023"
+    },
+    {
+      "name": "Trimol 250/150/30 mg",
+      "ru": "Тримол 250/150/30 мг",
+      "aliases": [
+        "Trimol"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Propyphenazone",
+        "Caffeine"
+      ],
+      "amounts": [
+        "250 mg",
+        "150 mg",
+        "30 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "Ajanta Pharma Limited",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 01857/06/16",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/20923"
+    },
+    {
+      "name": "Trimol Forte 500/150/30 mg",
+      "ru": "Тримол Форте 500/150/30 мг",
+      "aliases": [
+        "Trimol",
+        "Trimol Forte"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Propyphenazone",
+        "Caffeine"
+      ],
+      "amounts": [
+        "500 mg",
+        "150 mg",
+        "30 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "Ajanta Pharma Limited",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 00788/09/15",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/29629"
+    },
+    {
+      "name": "Ibuklin 400/325 mg",
+      "ru": "Ибуклин 400/325 мг",
+      "aliases": [
+        "Ibuklin"
+      ],
+      "ingredients": [
+        "Ibuprofen",
+        "Paracetamol"
+      ],
+      "amounts": [
+        "400 mg",
+        "325 mg"
+      ],
+      "form": "Plyonka bilan qoplangan tabletka",
+      "formRu": "Таблетка в плёночной оболочке",
+      "manufacturer": "Dr. Reddy’s Laboratories Ltd.",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 00201/03/15",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/8280"
+    },
+    {
+      "name": "Ibuklin Junior 100/125 mg",
+      "ru": "Ибуклин Юниор 100/125 мг",
+      "aliases": [
+        "Ibuklin",
+        "Ibuklin Junior",
+        "Ibuklin Yunior"
+      ],
+      "ingredients": [
+        "Ibuprofen",
+        "Paracetamol"
+      ],
+      "amounts": [
+        "100 mg",
+        "125 mg"
+      ],
+      "form": "Dispers tabletka",
+      "formRu": "Диспергируемая таблетка",
+      "manufacturer": "Dr. Reddy’s Laboratories Ltd.",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 00201/03/15/1",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/46520"
+    },
+    {
+      "name": "Nurofen 200 mg",
+      "ru": "Нурофен 200 мг",
+      "aliases": [
+        "Nurofen"
+      ],
+      "ingredients": [
+        "Ibuprofen"
+      ],
+      "amounts": [
+        "200 mg"
+      ],
+      "form": "Qoplangan tabletka",
+      "formRu": "Таблетка в оболочке",
+      "manufacturer": "Reckitt Benckiser Healthcare International Ltd.",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 03693/11/17",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/38878"
+    },
+    {
+      "name": "Nurofen Express 200 mg",
+      "ru": "Нурофен Экспресс 200 мг",
+      "aliases": [
+        "Nurofen",
+        "Nurofen Express",
+        "Nurofen Ekspress"
+      ],
+      "ingredients": [
+        "Ibuprofen"
+      ],
+      "amounts": [
+        "200 mg"
+      ],
+      "form": "Kapsula",
+      "formRu": "Капсула",
+      "manufacturer": "Patheon Softgels B.V.",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 03942/01/18",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/28521"
+    },
+    {
+      "name": "Nurofen Express Forte 400 mg",
+      "ru": "Нурофен Экспресс Форте 400 мг",
+      "aliases": [
+        "Nurofen",
+        "Nurofen Express",
+        "Nurofen Ekspress",
+        "Nurofen Express Forte",
+        "Nurofen Ekspress Forte"
+      ],
+      "ingredients": [
+        "Ibuprofen"
+      ],
+      "amounts": [
+        "400 mg"
+      ],
+      "form": "Kapsula",
+      "formRu": "Капсула",
+      "manufacturer": "Patheon Softgels B.V.",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 11037/08/25",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/45935"
+    },
+    {
+      "name": "Panadol 500 mg",
+      "ru": "Панадол 500 мг",
+      "aliases": [
+        "Panadol"
+      ],
+      "ingredients": [
+        "Paracetamol"
+      ],
+      "amounts": [
+        "500 mg"
+      ],
+      "form": "Tabletka",
+      "formRu": "Таблетка",
+      "manufacturer": "GlaxoSmithKline (Dangarvan) Ltd.",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 06268/05/19",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/37441"
+    },
+    {
+      "name": "Panadol bolalar 120 mg/5 ml",
+      "ru": "Панадол детский 120 мг/5 мл",
+      "aliases": [
+        "Panadol",
+        "Panadol bolalar",
+        "Панадол детский"
+      ],
+      "ingredients": [
+        "Paracetamol"
+      ],
+      "amounts": [
+        "120 mg/5 ml"
+      ],
+      "form": "Oğiz orqali qabul qilinadigan suspenziya",
+      "formRu": "Суспензия для приёма внутрь",
+      "manufacturer": "SAS Farmaclair",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 07261/12/19",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/36517"
+    },
+    {
+      "name": "Panadol bolalar 125 mg",
+      "ru": "Панадол детский 125 мг",
+      "aliases": [
+        "Panadol",
+        "Panadol bolalar",
+        "Панадол детский"
+      ],
+      "ingredients": [
+        "Paracetamol"
+      ],
+      "amounts": [
+        "125 mg"
+      ],
+      "form": "Rektal şamça",
+      "formRu": "Ректальный суппозиторий",
+      "manufacturer": "SAS Farmaclair",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 06267/05/19",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/28099"
+    },
+    {
+      "name": "Teraflu limon 325/10/20/50 mg",
+      "ru": "Терафлю лимон 325/10/20/50 мг",
+      "aliases": [
+        "Teraflu",
+        "Theraflu",
+        "Терафлю",
+        "Teraflu limon",
+        "Theraflu limon",
+        "Терафлю лимон"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Phenylephrine",
+        "Pheniramine maleate",
+        "Ascorbic acid"
+      ],
+      "amounts": [
+        "325 mg",
+        "10 mg",
+        "20 mg",
+        "50 mg"
+      ],
+      "form": "Eritma uçun kukun, limonli",
+      "formRu": "Порошок для раствора, лимонный",
+      "manufacturer": "Delpharm Orleans",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 07275/12/19",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/41649"
+    },
+    {
+      "name": "Teraflu Ekstra limon 650/10/20 mg",
+      "ru": "Терафлю Экстра лимон 650/10/20 мг",
+      "aliases": [
+        "Teraflu",
+        "Theraflu",
+        "Терафлю",
+        "Teraflu Ekstra",
+        "Theraflu Extra",
+        "Teraflu Extra",
+        "Teraflu Ekstra limon",
+        "Терафлю Экстра",
+        "Терафлю Экстра лимон"
+      ],
+      "ingredients": [
+        "Paracetamol",
+        "Phenylephrine",
+        "Pheniramine maleate"
+      ],
+      "amounts": [
+        "650 mg",
+        "10 mg",
+        "20 mg"
+      ],
+      "form": "Eritma uçun kukun, limonli",
+      "formRu": "Порошок для раствора, лимонный",
+      "manufacturer": "Delpharm Orleans",
+      "checked": "2026-12-30",
+      "registry": true,
+      "registration": "DV/X 07262/12/19",
+      "source": "https://www.uzpharm-control.uz/registry/drugs/43234"
     }
   ]
 }

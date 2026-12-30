@@ -9,8 +9,12 @@ const text=name=>fs.readFileSync(path.join(root,name),'utf8');
 const html=text('index.html'),worker=text('sw.js');
 const body=html.match(/<script id="nx-early">([^<]+)<\/script>/)[1];
 const meta=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+const key=html.match(/<meta name="turnstile-sitekey" content="([^"]*)">/)[1];
+const frame=key?'frame-src https://antidoni-tg.abzalbejokker11.workers.dev/challenge':"frame-src 'none'";
+assert.doesNotMatch(meta,/challenges\.cloudflare\.com/);
+assert.equal(meta.split(';').filter(s=>s.trim().startsWith('frame-src ')).length,1);
 for(const directive of ["base-uri 'none'","form-action 'none'","object-src 'none'",
-  "frame-src 'none'","script-src-attr 'none'","style-src-elem 'self'","worker-src 'self'"]){
+  frame,"script-src-attr 'none'","style-src-elem 'self'","worker-src 'self'"]){
   assert.ok(meta.split(';').map(s=>s.trim()).includes(directive),directive);
 }
 assert.match(html,/<meta name="referrer" content="no-referrer">/);

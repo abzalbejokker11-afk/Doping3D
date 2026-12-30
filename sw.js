@@ -1,31 +1,31 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
 // Generated asset pins start
 const PINS = Object.freeze({
-  "index.html": "sha384-68bm8EjToqo72wmcrJi9jtz/xFm3oheM7JeE/IE2LmIZxgCK8LSveilAUpyJ0QFk",
-  "css/styles.css": "sha384-ZqSUCTWC7+3eafHRyVxczfcqbDPQiT9LxMznjRVCRJEkX/mLrg1Y0xCMlQAJ71an",
-  "js/data.js": "sha384-gjeBW4N0L9QT8/1RSi1kuwaLVxKiuE7VgrWe9lUyJ5EAQH/xODzNSu0ARALQNV//",
-  "js/app.js": "sha384-GE/PsMHytICqUB/ztGA4fXxOGQDVScrWY8QMHyfzG/RPUe/yWFDigZrnoC4oTI7k",
-  "js/drug-lookup.js": "sha384-PqCJEV/oKa+HMtN1tefEOAcDQgi3NkJp72HxdnHm/GtO8SxSKg+aj5Wv5rlLiU9U",
-  "js/search.js": "sha384-UsvP7Ix3vuBFnYr2sslkvY+inooU9RX3EDUU2/6YzxVd0AmvJOfETxZgLW/lxbag",
-  "manifest.json": "sha384-163c6F9qU9yT6LPyhTdrwuNvXPME0tA+oQtn3W7+SJyOR/yzPSwH965N0lr8uoas",
-  "js/quiz.js": "sha384-Sy8TNZbzjI9YQYEDSppr8gzqr/GfgOtbfm7KPLqg4fsJtJSNhVvTYr23s14B5nTs",
-  "js/competition.js": "sha384-L82OkJjPz9xA+IdyIRcd51li92z5Rf+cf346Qr+Ir3U/GvsWYSFlhRL7Yo1+cYC7",
+  "index.html": "sha384-1E3mr5sZibYHc0jP/CzNq0zTK90uFpeb3H0YU62Fp/3Q7iyxDb49mkHN3pKgvSt3",
+  "css/styles.css": "sha384-DkbPLDdI2YOJuK1LEyQKFqKzLF3udzQy7Smp+KGyO5vrVjJQ2FU8xOgkdBy2OM4X",
+  "js/data.js": "sha384-3ZIwmIYJsiJalfGtvhfhKCdet3/md4QAajSsVIyn/blvZF3v93Zos6VeltFf0GuT",
+  "js/app.js": "sha384-xvaNO0AzQTkROUm4j+C8eL8GCKf6HYFIT8/60KCu+OvOFNXWDFeqynGP22GOgcNK",
+  "js/drug-lookup.js": "sha384-QvnJlUMcXwHb69MuYZSzcyPG8bO/hjwK9pT4Mq5y8DDogVSdkzzKXjRR/Jlj6fFq",
+  "js/search.js": "sha384-2hbnLL62YVPeaTrwYOqzJKuv3oOVDuEM2E7WOoYX9glCksOjb3JT2A3hKDitVB/d",
+  "manifest.json": "sha384-jfbUDdeMMmfuMzOTf4Is+ESUQlLryFBLpjJ73vnvzOHzVnuP7i3lMF7/27KqcLdM",
+  "js/quiz.js": "sha384-jQruekLExr/WsYFso+tTWr2Jd5horNZJkf7+IVQ7XYHqWadhBIfqlR+ZFupBWvYw",
+  "js/competition.js": "sha384-MwlEmY56aje1LuYgTCRHk/A/hPrrAbej3n6qi35VNBoF6k+bMXHoU0FbVAXNHvqI",
   "js/rxnorm-index.json": "sha384-JaqJF2PI0uPEe2RrR2pP364VDR7VHS1sJ4geYQNTD2vyFaArB1OOlL1NDDfw3BU9",
-  "js/local-products.json": "sha384-6gXqinhOJJ7fLuDeXB4x4kuDCDXgsfRNXwb4J7IcUc1Wx7r6AOhDOzgM7wzBMfEJ",
-  "audio/transcripts.json": "sha384-4P8Z2AXp4jWjO25UUzSxrJKhDD/VE1czzpU5Pvqs2J0HV3Z++zN5io5Z88NQh+vk"
+  "js/local-products.json": "sha384-k0+xg0Bn4h8PUhg134R1hqAj/pzGpVMnEKg3AegjwPjof6k6BrBaSYQmM1czcUCI",
+  "audio/transcripts.json": "sha384-CbMy10dgqkbXauZMJGoZosAD2If9DdkBJ1nAmw/r5pDpNe3WDEpMTTnCDZK3qXos"
 });
-const CACHE_NAME = 'doping-app-1dca6286a6935795c94b';
+const CACHE_NAME = 'doping-app-f6a1fb5c8e54b2ab764d';
 // Generated asset pins end
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
 const CORE = [
-  './', './css/styles.css?v=shared1', './js/data.js?v=shared1',
-  './js/app.js?v=guard1', './js/drug-lookup.js?v=guard1',
-  './js/search.js?v=guard1', './manifest.json'
+  './', './css/styles.css?v=audit1', './js/data.js?v=audit1',
+  './js/app.js?v=audit1', './js/drug-lookup.js?v=audit1',
+  './js/search.js?v=audit1', './manifest.json'
 ].map(local);
-const OPTIONAL = ['quiz','competition'].map(name=>local('./js/'+name+'.js?v=lite1'));
+const OPTIONAL = ['quiz','competition'].map(name=>local('./js/'+name+'.js?v=audit1'));
 const STATIC = new Set(CORE.concat(OPTIONAL,[
-  './audio/transcripts.json?v=20261112_v14', './js/rxnorm-index.json?v=uzmed1', './js/local-products.json?v=uzmed1',
+  './audio/transcripts.json?v=audit1', './js/rxnorm-index.json?v=uzmed1', './js/local-products.json?v=audit1',
   './assets/img/hero-banner.webp', './assets/img/favicon.png',
   ...['rahbar','murabbiy','sportchi','metodist'].map(role=>'./assets/img/icon-'+role+'.webp'),
   ...['inter-latin','inter-latin-ext','inter-cyrillic','space-grotesk-latin','space-grotesk-latin-ext']
@@ -58,7 +58,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('message',event=>{
   const name=event.data?.cacheFeature;
   if(name!=='quiz' && name!=='competition')return;
-  const url=local('./js/'+name+'.js?v=lite1');
+  const url=local('./js/'+name+'.js?v=audit1');
   event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{
     if(!await cache.match(url))await cache.add(releaseRequest(url,'force-cache'));
   }).catch(()=>{}));

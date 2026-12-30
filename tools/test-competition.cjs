@@ -34,11 +34,11 @@ async function test() {
     });
     await p.clock.setFixedTime(new Date('2026-12-29T19:00:00+05:00'));
     await date('2026-12-28');
-    assert.match(await read('value'),/Sana o‘tgan/);
+    assert.match(await read('value'),/Sana ötgan/);
     await date('2026-12-29');
     assert.match(await read('value'),/bugun/);
     await p.fill('#plan-time','18:00');
-    assert.match(await read('value'),/Start vaqti o‘tdi/);
+    assert.match(await read('value'),/Start vaqti ötdi/);
     await p.fill('#plan-time','');
     await date('2026-12-30');
     assert.equal(await read('value'),'1 kun');
@@ -51,19 +51,19 @@ async function test() {
     assert.match(await p.getAttribute('#plan-wada','href'),/2027.*page=20/);
     for(const sport of ['archery','shooting','freediving','spearfishing','target']){
       await choose(sport);
-      assert.match(await read('restriction'),/undan tashqarida ham/);
+      assert.match(await read('restriction'),/undan taşqarida ham/);
     }
     for(const sport of ['auto','billiards','darts','golf','minigolf']){
       await choose(sport);
       assert.match(await read('restriction'),/musobaqa davrida taqiqlangan/);
     }
     await choose('football');
-    assert.match(await read('restriction'),/alohida tekshiring/);
+    assert.match(await read('restriction'),/alohida tekşiring/);
     await choose('other');
     assert.match(await read('restriction'),/federatsiyangizdan/);
     await choose('archery');
     await date('2028-01-28');
-    assert.match(await read('restriction'),/2028-yil qoidalari bu rejada yo‘q/);
+    assert.match(await read('restriction'),/2028-yil qoidalari bu rejada yöq/);
     assert.equal(await p.locator('#plan-reminder').isVisible(),false);
     await date('2027-02-10');
     await p.click('#plan-jump');

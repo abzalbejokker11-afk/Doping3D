@@ -102,7 +102,12 @@ function switchTab(modal,tab) {
 }
 
 function toggleFaq(head){head.parentElement.classList.toggle('open')}
-function filterFaq(){const q=document.getElementById('faq-search').value.toLowerCase();document.querySelectorAll('.faq-item').forEach(i=>{const t=(i.querySelector('.faq-q span').textContent+i.querySelector('.faq-a').textContent).toLowerCase();i.style.display=t.includes(q)?'':'none'})}
+function filterFaq(){
+  const q=_normUz(document.getElementById('faq-search').value);
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.style.display=_normUz(item.textContent).includes(q)?'':'none';
+  });
+}
 
 
 
@@ -126,7 +131,7 @@ function renderWada(rows,answer){
   const ru=window.CUR_LANG==='ru';
   table.tHead.hidden=Boolean(answer);
   if(answer){
-    count.textContent=ru?'Проверка препарата':'Dori tekshiruvi';
+    count.textContent=ru?'Проверка препарата':'Dori tekşiruvi';
     body.innerHTML='<tr><td class="wada-answer" colspan="5">'+answer.html+'</td></tr>';
     return;
   }
@@ -202,7 +207,7 @@ const userInfo    = {rahbar:{},murabbiy:{},metodist:{},sportchi:{}};
 const userAnswers = {rahbar:{},murabbiy:{},metodist:{},sportchi:{}};
 const _quizDone = {};
 
-// ── Ro'yxatga olish va test boshlash ──
+// ── Röyxatga oliş va test boşlaş ──
 function _cleanName(s, max) {
   return String(s || '').replace(/[<>&"`\\\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, max || 60);
 }
@@ -237,7 +242,7 @@ async function startQuiz(role) {
     vaqt: new Date()
   };
 
-  // Telegram ga ro'yxatga olish xabari yuborish (adminga)
+  // Telegram ga röyxatga oliş xabari yuboriş (adminga)
   if (userInfo[role].notify) sendRegNotify(role);
 
   document.getElementById(role+'-reg').style.display = 'none';
@@ -248,7 +253,7 @@ async function startQuiz(role) {
   qDiv.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-// ── Ro'yxat xabari adminga ──
+// ── Röyxat xabari adminga ──
 async function sendRegNotify(role) {
   const info = userInfo[role];
   const sana = new Date().toLocaleString('uz-UZ', {
@@ -265,10 +270,10 @@ async function sendRegNotify(role) {
 ━━━━━━━━━━━━━━━━━━━━
 ⏳ Test boşlandi...`;
 
-  await tgSend(ADMIN_ID, text);
+  await tgSend(role, text);
 }
 
-// ── Savollarni chizish ──
+// ── Savollarni çiziş ──
 function renderQuiz(role) {
   const container = document.getElementById(role+'-q');
   if (!container || container.children.length > 0) return;
@@ -290,7 +295,7 @@ function selectOpt(role, qi, oi) {
     .forEach((el,i) => el.classList.toggle('selected', i===oi));
 }
 
-// ── Natijani tekshirish ──
+// ── Natijani tekşiriş ──
 function checkQuiz(role) {
   if (_quizDone[role]) return;
   const qs = (window.CUR_LANG==='ru' && window.quizDataRu && quizDataRu[role]) ? quizDataRu[role] : quizData[role];
@@ -328,10 +333,10 @@ function checkQuiz(role) {
       ${passed ? tr('res_pass') : pct>=60 ? tr('res_mid') : tr('res_low')}
     </div>`;
 
-  // Admin ga natija yuborish
+  // Admin ga natija yuboriş
   if (userInfo[role].notify) sendResultToAdmin(role, score, pct, passed);
 
-  // Natijani saqlash (localStorage)
+  // Natijani saqlaş (localStorage)
   saveQuizResult(role, score, qs.length);
   updateDashboard();
   window.dispatchEvent(new Event('quiz-progress'));
@@ -339,14 +344,14 @@ function checkQuiz(role) {
   if (passed && userInfo[role].ism) showCertificate(role, score, pct);
   else if (passed) {
     const note=document.createElement('p');
-    note.textContent=window.CUR_LANG==='ru'?'Тест пройден без имени. Для именного подтверждения укажите имя перед следующим тестом.':'Testni ismsiz topshirdingiz. Tasdiqnoma olish uchun keyingi test oldidan ism kiriting.';
+    note.textContent=window.CUR_LANG==='ru'?'Тест пройден без имени. Для именного подтверждения укажите имя перед следующим тестом.':'Testni ismsiz topşirdingiz. Tasdiqnoma oliş uçun keyingi test oldidan ism kiriting.';
     res.appendChild(note);
   }
 
   res.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-// ── Qayta boshlash ──
+// ── Qayta boşlaş ──
 function resetQuiz(role) {
   document.getElementById(role+'-notify').checked = false;
   delete certMeta[role];
@@ -371,35 +376,129 @@ function resetQuiz(role) {
 // ── TELEGRAM FUNKSIYALARI ──
 // ════════════════════════════════════════
 
-async function telegramRequest(payload) {
-  if (!window.isSecureContext || window.top!==window || location.hostname!=='doping.uz')return null;
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),20000);
-  try {
-    const response=await fetch(TG_PROXY_URL,{
-      method:'POST', credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload), signal:controller.signal
+// The challenge runs on the Worker origin. Third-party code never runs
+// alongside test participants' names, results or medicine inputs.
+const remoteChecks = (() => {
+  const setting = key => document.querySelector('meta[name="'+key+'"]')?.content || '';
+  const key = setting('turnstile-sitekey');
+  const enabled = window.isSecureContext && window.top===window &&
+    location.origin==='https://doping.uz' && /^[a-zA-Z0-9_-]{8,100}$/.test(key);
+  const channel = enabled && setting('certificate-channel')==='on';
+  const ai = enabled && setting('drug-parse')==='on';
+  let active=false;
+  function challenge(action) {
+    if(active || !enabled || !navigator.onLine)return Promise.resolve(null);
+    return new Promise(resolve=>{
+      const ru=window.CUR_LANG==='ru';
+      const dialog=document.createElement('dialog');
+      dialog.className='worker-check';
+      const label=ru?'Проверка Cloudflare':'Cloudflare tekşiruvi';
+      dialog.setAttribute('aria-label',label);
+      const frame=document.createElement('iframe');
+      frame.title=label;
+      frame.referrerPolicy='no-referrer';
+      frame.width='175';frame.height='165';
+      frame.src=TG_PROXY_URL+'/challenge';
+      const cancel=document.createElement('button');
+      cancel.type='button';
+      cancel.textContent=ru?'Отменить':'Bekor qiliş';
+      dialog.append(frame,cancel);
+      document.body.append(dialog);
+      const timer=setTimeout(()=>finish(null),90000);
+      function finish(token){
+        clearTimeout(timer);
+        window.removeEventListener('message',receive);
+        window.removeEventListener('pagehide',abort);
+        dialog.remove();
+        active=false;
+        resolve(token);
+      }
+      function abort(){finish(null);}
+      function receive(event){
+        if(event.origin!==TG_PROXY_URL || event.source!==frame.contentWindow)return;
+        if(event.data?.type==='doping-ready'){
+          frame.contentWindow.postMessage({type:'doping-config',sitekey:key,action},TG_PROXY_URL);
+        } else if(event.data?.type==='doping-challenge'){
+          const token=event.data.token;
+          finish(typeof token==='string' && token.length<=2048 ? token : null);
+        }
+      }
+      active=true;
+      cancel.onclick=abort;
+      dialog.oncancel=abort;
+      window.addEventListener('message',receive);
+      window.addEventListener('pagehide',abort);
+      try {dialog.showModal();} catch {abort();}
     });
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {return null;} finally {clearTimeout(timer);}
+  }
+  async function submit(payload,stillValid=()=>true){
+    const parse=Object.hasOwn(payload,'name');
+    if(!enabled || (parse&&!ai) || (payload.chatId===CERT_CHANNEL&&!channel))return null;
+    const token=await challenge(parse?'drug_parse':'telegram');
+    if(!token || !stillValid())return null;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    try{
+      const response=await fetch(TG_PROXY_URL+(parse?'/drug-parse':'/'),{
+        method:'POST', credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...payload,turnstileToken:token}), signal:controller.signal
+      });
+      if(!response.ok)return null;
+      return await response.json();
+    }catch{return null;}finally{clearTimeout(timer);}
+  }
+  return Object.freeze({enabled,ai,channel,submit});
+})();
+if(!remoteChecks.enabled){
+  document.querySelectorAll('input[id$="-notify"]').forEach(input=>{
+    input.checked=false;
+    input.disabled=true;
+    const label=input.closest('label');
+    if(label){
+      const uz='Telegram vaqtinça ulanmagan. Testni qurilmangizda topşirişingiz mumkin.';
+      const ru='Telegram временно недоступен. Тест можно пройти на устройстве.';
+      const note=label.querySelector('span');
+      if(note){
+        note.dataset.uz=uz;
+        note.dataset.ru=ru;
+        note.textContent=note.dataset.uz;
+      }
+    }
+  });
 }
-function tgSend(chatId,text) {
-  return telegramRequest({action:'sendMessage',chatId,text});
+async function tgSend(role,text) {
+  const current=userInfo[role];
+  if(!current?.notify)return;
+  const response=await remoteChecks.submit({action:'sendMessage',chatId:ADMIN_ID,text},
+    ()=>userInfo[role]===current && current.notify);
+  if(response?.ok!==true && userInfo[role]===current){
+    const box=document.getElementById(role+'-q');
+    const note=document.createElement('p');
+    note.setAttribute('role','status');
+    note.textContent=window.CUR_LANG==='ru'?'Отправка в Telegram не подтверждена.':'Telegramga yuborilgani tasdiqlanmadi.';
+    box.prepend(note);
+  }
 }
-async function tgSendPhoto(chatId,canvas,caption) {
+async function tgSendPhoto(canvas,caption,stillValid) {
+  // Keep the original download at full resolution. A Telegram preview
+  // is rendered separately so that it fits the Worker's 2 MiB bound.
+  const preview=document.createElement('canvas');
+  preview.width=1200;preview.height=800;
+  const ctx=preview.getContext('2d',{alpha:false});
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(canvas,0,0,preview.width,preview.height);
   const photoBase64=await new Promise(resolve=>{
-    canvas.toBlob(blob=>{
-      if (!blob) return resolve(null);
+    preview.toBlob(blob=>{
+      if(!blob || blob.size>2*1024*1024)return resolve(null);
       const reader=new FileReader();
       reader.onload=()=>resolve(reader.result);
       reader.onerror=()=>resolve(null);
       reader.readAsDataURL(blob);
-    }, 'image/png');
+    },'image/png');
   });
   if(!photoBase64) return null;
-  return telegramRequest({action:'sendPhoto',chatId,photoBase64,caption});
+  return remoteChecks.submit({action:'sendPhoto',chatId:CERT_CHANNEL,photoBase64,caption,consent:true},stillValid);
 }
 
 // Admin ga natija
@@ -429,30 +528,23 @@ ${bars}
 🏅 <b>Status:</b> ${status}
 ━━━━━━━━━━━━━━━━━━━━
 🕐 <b>Sana:</b> ${sana}
-🌐 sportedu.uz | UzNADO`;
+🌐 sportedu.uz | UzNADA`;
 
-  await tgSend(ADMIN_ID, text);
+  await tgSend(role, text);
 }
 
 // ════════════════════════════════════════
 // ── SERTIFIKAT (Canvas) ──
 // ════════════════════════════════════════
-// Telegram xatosini aniq va tushunarli matnga aylantirish
-function tgErrText(r) {
-  if (!r) return tr('cert_ch_net');
-  const d = String(r.description || '').toLowerCase();
-  if (d.includes('chat not found')) return tr('tg_e_chat');
-  if (d.includes('not enough rights') || d.includes('need administrator') || d.includes('have no rights')) return tr('tg_e_rights');
-  if (d.includes('kicked') || d.includes('not a member') || d.includes('bot was blocked')) return tr('tg_e_kicked');
-  if (d.includes('unauthorized') || r.error_code === 401) return tr('tg_e_token');
-  return tr('tg_e_other');
+function tgErrText() {
+  return window.CUR_LANG==='ru'?'Публикация не подтверждена.':'Kanalga joylangani tasdiqlanmadi.';
 }
 
-const certMeta = {}; // har bir rol uchun sertifikat ma'lumotlari (qayta yuborish uchun)
+const certMeta = {}; // har bir rol uçun sertifikat ma'lumotlari (qayta yuboriş uçun)
 
 
 function _certDate(isRu) {
-  /* Chrome'da uz-UZ oy nomlari buzilmasligi uchun Toshkent vaqti bilan toza oy nomlari */
+  /* Chrome'da uz-UZ oy nomlari buzilmasligi uçun Toşkent vaqti bilan toza oy nomlari */
   const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tashkent', day:'numeric', month:'numeric', year:'numeric'}).formatToParts(new Date());
   const g = t => +parts.find(p => p.type === t).value;
   const uz = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
@@ -526,6 +618,10 @@ function showCertificate(role, score, pct) {
       </div>
     </div>`;
 
+  if(!remoteChecks.channel){
+    certDiv.querySelector('.cert-tg-btn').remove();
+    document.getElementById('cert-channel-status-'+role).remove();
+  }
   const meta = certMeta[role];
   drawCert(role, info.ism, info.tashkilot, roleNames[role], score, pct, certId, sana).then(()=>{
     if (certMeta[role]!==meta) return;
@@ -543,7 +639,7 @@ async function sendCertToChannel(role) {
   if (!canvas || !meta?.ready || !info.ism || !btn || btn.disabled) return;
   const consent=window.CUR_LANG==='ru'
     ?'Опубликовать подтверждение с именем, организацией и баллами в открытом Telegram-канале @antidopi? Его смогут видеть другие люди.'
-    :'Ismingiz, tashkilotingiz va ballingiz yozilgan tasdiqnomani ochiq @antidopi Telegram kanaliga joylaysizmi? Uni boshqalar ham ko‘ra oladi.';
+    :'Ismingiz, taşkilotingiz va ballingiz yozilgan tasdiqnomani oçiq @antidopi Telegram kanaliga joylaysizmi? Uni boşqalar ham köra oladi.';
   if (!window.confirm(consent)) return;
   if (btn) { btn.disabled = true; btn.textContent = tr('cert_ch_sending'); }
   if (status) {
@@ -570,10 +666,10 @@ async function sendCertToChannel(role) {
 🆔 ${meta.certId}
 🏅 <b>${resLabel}:</b> ${statusLabel}
 ━━━━━━━━━━━━━━━━━━
-🌐 sportedu.uz | UzNADO`;
+🌐 sportedu.uz | UzNADA`;
 
   try {
-    const result = await tgSendPhoto(CERT_CHANNEL, canvas, caption);
+    const result = await tgSendPhoto(canvas,caption,()=>certMeta[role]===meta && canvas.isConnected);
     const ok = result?.ok === true;
     const errText = tgErrText(result);
     if (status) {
@@ -605,18 +701,18 @@ async function sendCertToChannel(role) {
 const QR_N=25;
 const QR_ROWS=["1fd4c7f","104b541","1755f5d","1745e5d","174945d","105cc41","1fd557f","000e500","1460225","10be74b","137af3d","1420368","1ee3141","011db63","1851e0d","04a34b8","1fd8ff2","0014911","1fde151","1044b12","174bbf1","174d396","1755cbb","10475b0","1fd8f49"];
 
-// ═══ SERTIFIKAT SHABLONI — haqiqiy dizayn rasmi (base64, offlayn ishlaydi) ═══
+// ═══ SERTIFIKAT ŞABLONI — haqiqiy dizayn rasmi (base64, offlayn işlaydi) ═══
 const CERT_W = 2000, CERT_H = 1333;
 const CERT_TEAL = '#1BA5B0', CERT_NAVY = '#16283c', CERT_GRAY = '#6b7a92';
 const CERT_ROW_BG = '#f6f5fb';   // panel/qator foni (namunadan olingan)
-const CERT_NAME_BG = '#fdfaff'; // ism maydoni foni (sal ochroq)
-// Piksel maydonlari (2000x1333 shablon o'lchamida, taxminiy aniqlangan):
-const CERT_TITLE_BOX  = [710, 275, 1700, 412]; // O'zlashtirildi sarlavhasi
+const CERT_NAME_BG = '#fdfaff'; // ism maydoni foni (sal oçroq)
+// Piksel maydonlari (2000x1333 şablon ölçamida, taxminiy aniqlangan):
+const CERT_TITLE_BOX  = [710, 275, 1700, 412]; // Özlaştirildi sarlavhasi
 const CERT_MAZKUR_BOX = [538, 538, 1872, 575]; // Tasdiq matni qatori
 const CERT_NAME_BOX   = [751, 607, 1676, 674];   // Ism-familiya
-const CERT_ORG_BOX   = [751, 690, 1676, 730];   // Tashkilot / muassasa nomi
-const CERT_ROLE_BOX  = [995, 818, 1600, 864];   // "... bo'yicha malaka testi"
-const CERT_SCORE_BOX = [995, 870, 1600, 924];   // "N/20 to'g'ri javob — X%"
+const CERT_ORG_BOX   = [751, 690, 1676, 730];   // Taşkilot / muassasa nomi
+const CERT_ROLE_BOX  = [995, 818, 1600, 864];   // "... böyiça malaka testi"
+const CERT_SCORE_BOX = [995, 870, 1600, 924];   // "N/20 töğri javob — X%"
 const CERT_DATE_BOX  = [900, 1020, 1075, 1090]; // Berilgan sana
 const CERT_ID_BOX    = [1350, 1015, 1650, 1090];// Qayd ID
 const CERT_TEMPLATE_SRC = 'assets/img/ozlashtirildi-template.jpg?v=20261115_v35';
@@ -630,7 +726,7 @@ function loadCertTemplate(){
     img.onerror = () => { console.warn('Sertifikat şabloni yuklanmadi'); resolve(null); };
     img.src = CERT_TEMPLATE_SRC;
   });
-  // Poppins shrifti tayyor bo'lishini ham kutamiz (mavjud bo'lsa)
+  // Poppins şrifti tayyor bölişini ham kutamiz (mavjud bölsa)
   if (document.fonts && document.fonts.load) {
     Promise.all([
       document.fonts.load('700 40px Poppins'),
@@ -639,7 +735,7 @@ function loadCertTemplate(){
   }
   return _certTemplatePromise;
 }
-// Shablon faqat tasdiqnoma yaratilayotganda (lazy) yuklanadi
+// Şablon faqat tasdiqnoma yaratilayotganda (lazy) yuklanadi
 
 
 
@@ -650,7 +746,7 @@ function drawCert(role, ism, tashkilot, roleName, score, pct, certId, sana) {
   const ctx = canvas.getContext('2d');
 
   const finish = (img) => {
-    // 1) Haqiqiy sertifikat shablonini chizish (o'zgarmas dizayn)
+    // 1) Haqiqiy sertifikat şablonini çiziş (özgarmas dizayn)
     if (img) ctx.drawImage(img, 0, 0, CERT_W, CERT_H);
     else { ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,CERT_W,CERT_H); }
 
@@ -659,7 +755,7 @@ function drawCert(role, ism, tashkilot, roleName, score, pct, certId, sana) {
     const isRu = (window.CUR_LANG === 'ru');
     const roleNamesRu = { rahbar: 'Руководитель', murabbiy: 'Тренер', metodist: 'Методист', sportchi: 'Спортсмен' };
 
-    // ── 1. SARLAVHA: O'ZLASHTIRILDI (RU: ОСВОЕНО) ──
+    // ── 1. SARLAVHA: ÖZLAŞTIRILDI (RU: ОСВОЕНО) ──
     const titleText = isRu ? "ОСВОЕНО" : "ÖZLAŞTIRILDI";
     drawCertField(ctx, img, CERT_TITLE_BOX, titleText, {
       font: 'Poppins', weight: 800, color: CERT_NAVY, align:'center',
@@ -681,8 +777,8 @@ function drawCert(role, ism, tashkilot, roleName, score, pct, certId, sana) {
       maxSizeRatio: 0.86, minSize: 18, bg: CERT_NAME_BG
     });
 
-    // ── TASHKILOT / MUASSASA ──
-    // Tashkilot kiritilmasa ham shablondagi namuna matn (boshqa muassasa nomi) tozalanadi
+    // ── TAŞKILOT / MUASSASA ──
+    // Taşkilot kiritilmasa ham şablondagi namuna matn (boşqa muassasa nomi) tozalanadi
     drawCertField(ctx, img, CERT_ORG_BOX, (tashkilot && tashkilot !== '—') ? tashkilot : '', {
       font: 'Poppins', weight: 500, color: CERT_GRAY, align:'center',
       maxSizeRatio: 0.7, minSize: 14
@@ -721,13 +817,13 @@ function drawCert(role, ism, tashkilot, roleName, score, pct, certId, sana) {
   return loadCertTemplate().then(finish);
 }
 
-// Ma'lum bir maydonni fon rangi bilan tozalab, yangi matnni markazlashtirib yozadi
+// Ma'lum bir maydonni fon rangi bilan tozalab, yangi matnni markazlaştirib yozadi
 function drawCertField(ctx, img, box, text, opt) {
   const [left, top, right, bottom] = box;
   const w = right-left, h = bottom-top;
-  // Fonni tozalash: shu maydon atrofidagi neytral (deyarli oq) fon rangi bilan tekis qoplaymiz.
-  // Shablonning bu qismlari deyarli bir xil och rangda bo'lgani uchun (oq/och lavanda),
-  // tekis to'ldirish original dizaynni buzmaydi va qo'shni matnlarga tegmaydi.
+  // Fonni tozalaş: şu maydon atrofidagi neytral (deyarli oq) fon rangi bilan tekis qoplaymiz.
+  // Şablonning bu qismlari deyarli bir xil oç rangda bölgani uçun (oq/oç lavanda),
+  // tekis töldiriş original dizaynni buzmaydi va qöşni matnlarga tegmaydi.
   if (!window.CERT_TEMPLATE_CLEAN) {
     ctx.fillStyle = opt.bg || CERT_ROW_BG;
     ctx.fillRect(left-6, top-6, w+12, h+12);
@@ -748,7 +844,7 @@ function drawCertField(ctx, img, box, text, opt) {
   ctx.fillText(text, x, y);
 }
 
-// Yorliq (label) + qiymat juftligini chizadi (masalan "Berilgan sana:" + sana)
+// Yorliq (label) + qiymat juftligini çizadi (masalan "Berilgan sana:" + sana)
 function drawCertLabelValue(ctx, img, box, label, value) {
   const [left, top, right, bottom] = box;
   const w = right-left, h = bottom-top;
@@ -770,7 +866,7 @@ function drawCertLabelValue(ctx, img, box, label, value) {
   ctx.fillText(value, left, top + h*0.82);
 }
 
-// Matnni yoy bo'ylab chizish
+// Matnni yoy böylab çiziş
 function arcText(ctx, text, cx, cy, r, a1, a2, font, color, flip){
   ctx.save(); ctx.fillStyle=color; ctx.font=font;
   ctx.textAlign='center';
@@ -786,7 +882,7 @@ function arcText(ctx, text, cx, cy, r, a1, a2, font, color, flip){
   ctx.restore();
 }
 
-// Oltiburchak yo'li
+// Oltiburçak yöli
 function hexPath(ctx,cx,cy,r){
   ctx.beginPath();
   for(let i=0;i<6;i++){
@@ -803,7 +899,7 @@ function downloadCert(role, ism) {
   const canvas = document.getElementById(role+'-canvas');
   if (!canvas) return;
   const isRu = (window.CUR_LANG === 'ru');
-  const prefix = isRu ? 'Osvoeno_' : 'Ozlashtirildi_';
+  const prefix = isRu ? 'Osvoeno_' : 'Ozlaştirildi_';
   const a = document.createElement('a');
   a.download = prefix + ism.replace(/\s+/g,'_') + '_Antidoping.png';
   canvas.toBlob(blob=>{
@@ -961,7 +1057,7 @@ function renderScenarios(){
 function pickScenario(id,ci){
   const sc=activeScenarios().find(s=>s.id===id);
   const ch=sc.choices[ci];
-  // Barcha tugmalarni o'chirish
+  // Barça tugmalarni öçiriş
   sc.choices.forEach((_,i)=>{
     const btn=document.getElementById(`sc-btn-${id}-${i}`);
     btn.disabled=true;
@@ -975,7 +1071,7 @@ function pickScenario(id,ci){
   res.style.border=`1.5px solid ${ch.correct?'#86efac':'#fca5a5'}`;
   res.style.color=ch.correct?'#14532d':'#7f1d1d';
   res.innerHTML=ch.result;
-  // Qayta o'ynash tugmasi
+  // Qayta öynaş tugmasi
   setTimeout(()=>{
     const resetBtn=document.createElement('button');
     resetBtn.textContent=tr('retry');
@@ -985,27 +1081,6 @@ function pickScenario(id,ci){
   },500);
 }
 renderScenarios();
-
-async function sendRemind(type){
-  const tgid=document.getElementById('rem-tgid').value.trim();
-  const ism=_cleanName(document.getElementById('rem-ism').value, 60)||'Sportçi';
-  const res=document.getElementById('remind-result');
-  if(!tgid||!/^\d{5,12}$/.test(tgid)){
-    res.style.display='block';
-    res.innerHTML=`<div style="padding:12px;background:#fee2e2;border-radius:10px;font-size:13px;color:#991b1b">❌ Telegram ID töğri kiriting (faqat raqamlar, 5-12 ta)</div>`;
-    return;
-  }
-  const msg=remindMessages[type];
-  const text=msg.text.replace(/{ism}/g, escapeHTML(ism));
-  res.style.display='block';
-  res.innerHTML=`<div style="padding:12px;background:#eff6ff;border-radius:10px;font-size:13px;color:var(--blue)">⏳ Yuborilmoqda...</div>`;
-  const r=await tgSend(tgid,text);
-  if(r&&r.ok){
-    res.innerHTML=`<div style="padding:12px;background:#dcfce7;border-radius:10px;font-size:13px;color:#15803d;font-weight:700">${msg.emoji} Eslatma muvaffaqiyatli yuborildi!</div>`;
-  }else{
-    res.innerHTML=`<div style="padding:12px;background:#fee2e2;border-radius:10px;font-size:13px;color:#991b1b">❌ Yuborişda xato. Avval @uzdopingcom_bot ga /start yuboring!</div>`;
-  }
-}
 
 // ═══ HAMBURGER MENU ═══
 function toggleMobileNav() {
@@ -1049,7 +1124,7 @@ window.__progressBar = document.createElement('div');
 window.__progressBar.style.cssText = 'position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:9999;transition:width .1s;width:0%';
 document.body.prepend(window.__progressBar);
 
-// ═══ QUIZ NATIJASINI SAQLASH (localStorage) ═══
+// ═══ QUIZ NATIJASINI SAQLAŞ (localStorage) ═══
 // Only retain progress on this device. Older named entries are not re-saved.
 function readProgress() {
   try {
@@ -1090,7 +1165,7 @@ function loadSavedResults() {
 loadSavedResults();
 
 
-// ── Yig'ish va almashtirish dvigateli ──
+// ── Yiğiş va almaştiriş dvigateli ──
 const _i18nTextNodes=[], _htmlSwaps=[], _phSwaps=[];
 function collectI18n(root){
   try{
@@ -1107,13 +1182,13 @@ function collectI18n(root){
     });
     PH_I18N.forEach(pair=>{
       const el=root.querySelector('#'+pair[0]);
-      if(el)_phSwaps.push({el,uz:el.placeholder,ru:pair[1]});
+      if(el)_phSwaps.push({el,uz:el.placeholder,ru:pair[1],labelUz:el.getAttribute('aria-label'),labelRu:pair[2]});
     });
   }catch(e){console.warn('i18n collect xato:',e);}
 }
 collectI18n(document.body);
 
-// FAQ bo'limini ochish/yopish
+// FAQ bölimini oçiş/yopiş
 function toggleFaqSection(){
   const body=document.getElementById('faq-section-body');
   const arrow=document.getElementById('faq-section-arrow');
@@ -1126,7 +1201,10 @@ function toggleFaqSection(){
 function applyTranslations(lang){
   _i18nTextNodes.forEach(o=>{o.node.nodeValue = lang==='ru'?o.ru:o.uz;});
   _htmlSwaps.forEach(o=>{o.el.innerHTML = lang==='ru'?o.ru:o.uz;});
-  _phSwaps.forEach(o=>{o.el.placeholder = lang==='ru'?o.ru:o.uz;});
+  _phSwaps.forEach(o=>{
+    o.el.placeholder = lang==='ru'?o.ru:o.uz;
+    if(o.labelRu)o.el.setAttribute('aria-label',lang==='ru'?o.labelRu:o.labelUz);
+  });
 }
 function setLang(lang){
   window.CUR_LANG = lang;
@@ -1148,7 +1226,7 @@ if(window.CUR_LANG==='ru') setLang('ru');
 (function(){
 'use strict';
 
-/* ── CSV EKSPORT (PhD tadqiqot statistikasi uchun) ── */
+/* ── CSV EKSPORT (PhD tadqiqot statistikasi uçun) ── */
 window.exportResultsCSV = function(){
   var data = readProgress();
   var roles = Object.keys(data);
@@ -1231,7 +1309,7 @@ window.drawCertQR = function(ctx){
   try { syncThemeBtn(document.documentElement.classList.contains('dark')); } catch(e){}
 })();
 
-/* ── YUMSHOQ MODAL OVOZI (SCROLL SHIVIRLASHISIZ, MURABBIY/METODIST/MODAL UCHUN SOKIN OHANG) ── */
+/* ── YUMŞOQ MODAL OVOZI (SCROLL ŞIVIRLAŞISIZ, MURABBIY/METODIST/MODAL UÇUN SOKIN OHANG) ── */
 (function(){
   'use strict';
   var ctx = null, enabled = true, lastT = 0;
@@ -1263,7 +1341,7 @@ window.drawCertQR = function(ctx){
   function softChime(){
     if(!enabled) return;
     var now = Date.now(); if(now - lastT < 160) return; lastT = now;
-    // Yumshoq, mayin G4 -> C5 ohangi (hech qanday keskin chiyillashsiz)
+    // Yumşoq, mayin G4 -> C5 ohangi (heç qanday keskin çiyillaşsiz)
     softTone(392.00, 0.00, 0.026, 0.28);
     softTone(523.25, 0.08, 0.022, 0.36);
   }
@@ -1280,7 +1358,7 @@ window.drawCertQR = function(ctx){
       return _om.apply(this, arguments);
     };
   }
-  // Klaviatura bilan role/extra kartalarni ochish
+  // Klaviatura bilan role/extra kartalarni oçiş
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Enter' && e.key !== ' ') return;
     var card = e.target && e.target.closest && e.target.closest('.role-card, .extra-card, .lc-guide-bar');
@@ -1301,7 +1379,7 @@ panels.forEach(function(p, i){
   p.classList.add('flip3d');
   p.setAttribute('data-flip', flips[i % 3]);
   p.style.transitionDelay = (i * 180) + 'ms';
-  // panel ichidagi qatorlar ketma-ket chapdan kirib keladi
+  // panel içidagi qatorlar ketma-ket çapdan kirib keladi
   var rows = p.querySelectorAll(':scope > div:last-child > div');
   Array.prototype.forEach.call(rows, function(r, j){
     r.classList.add('rowslide');
@@ -1310,38 +1388,13 @@ panels.forEach(function(p, i){
 });
 if(grid) grid.classList.add('flip-wrap');
 
-// S1–M3 chiplari pop bo'lib chiqadi
+// S1–M3 çiplari pop bölib çiqadi
 var chipWrap = band.querySelector('div[style*="flex-wrap"]');
 var chips = chipWrap ? Array.prototype.slice.call(chipWrap.children) : [];
 chips.forEach(function(c, i){
   c.classList.add('popçip');
   c.style.transitionDelay = (700 + i * 65) + 'ms';
 });
-
-// ── RAQAM SANAGICHLARI (2005, 25K+, 34, 99.1%) ──
-var counters = [];
-panels.forEach(function(p){
-  var nums = p.querySelectorAll('div[style*="font-weight:900"]');
-  Array.prototype.forEach.call(nums, function(el){
-    var m = /^([0-9]+(?:\.[0-9]+)?)(.*)$/.exec(el.textContent.trim());
-    if(m) counters.push({el:el, target:parseFloat(m[1]), suffix:m[2], dec:(m[1].indexOf('.')>-1)?1:0});
-  });
-});
-function runCounters(){
-  if(reduced) return;
-  counters.forEach(function(c){
-    var t0 = null, DUR = 1300;
-    function step(ts){
-      if(!t0) t0 = ts;
-      var k = Math.min((ts - t0) / DUR, 1);
-      k = 1 - Math.pow(1 - k, 3); // ease-out
-      c.el.textContent = (c.target * k).toFixed(c.dec) + c.suffix;
-      if(k < 1) requestAnimationFrame(step);
-      else c.el.textContent = c.target.toFixed(c.dec).replace(/\.0$/,'') + c.suffix;
-    }
-    requestAnimationFrame(step);
-  });
-}
 
 if(!('IntersectionObserver' in window) || reduced){
   band.classList.add('gathered');
@@ -1350,7 +1403,6 @@ if(!('IntersectionObserver' in window) || reduced){
     entries.forEach(function(en){
       if(en.isIntersecting){
         band.classList.add('gathered');
-        runCounters();
         io.unobserve(band); // bir marta
       }
     });
@@ -1365,7 +1417,7 @@ if(!('IntersectionObserver' in window) || reduced){
 var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var lastFire = 0;
 
-/* 3D shar spritelari (oldindan chizib olinadi — sekin qurilmalarga yengil) */
+/* 3D şar spritelari (oldindan çizib olinadi — sekin qurilmalarga yengil) */
 var SPRITES = [];
 ['#f0c040','#ffd700','#e8a020','#fff3c4','#ffedb0'].forEach(function(col){
   var s = document.createElement('canvas'); s.width = s.height = 32;
@@ -1396,7 +1448,7 @@ function fanfare(){
   if(!C) return;
   try{
     var c = new C();
-    // G'alaba arpejio (yumshoqroq): do-mi-sol-do + yakuniy akkord
+    // Ğalaba arpejio (yumşoqroq): do-mi-sol-do + yakuniy akkord
     [[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.36]].forEach(function(n){
       var o=c.createOscillator(), g=c.createGain();
       o.type='sine'; o.frequency.value=n[0];
@@ -1435,7 +1487,7 @@ window.celebrate3D = function(){
   ctx.scale(dpr, dpr);
   var W = innerWidth, H = innerHeight;
 
-  /* 3D zarrachalar: z-chuqurlik bilan */
+  /* 3D zarraçalar: z-çuqurlik bilan */
   var parts = [];
   var bursts = [[W*.5, H*.32, 0], [W*.25, H*.42, 18], [W*.75, H*.42, 36], [W*.5, H*.55, 54]];
   bursts.forEach(function(b){
@@ -1466,14 +1518,14 @@ window.celebrate3D = function(){
       p.rot += p.vr; p.life -= p.fade;
       if(p.life <= 0 || p.y > H + 30) continue;
       alive = true;
-      var depth = 1 + p.z * .55;               // 3D: yaqin — katta, uzoq — kichik
+      var depth = 1 + p.z * .55;               // 3D: yaqin — katta, uzoq — kiçik
       var size = Math.max(p.r * depth, 1.2);
       ctx.globalAlpha = Math.max(Math.min(p.life, .3 + p.z*.2 + .7), 0) * Math.max(p.life,0);
       if(p.star){
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.scale(Math.abs(Math.cos(frames*.06 + i)) * .6 + .55, 1); // 3D aylanish illyuziyasi
+        ctx.scale(Math.abs(Math.cos(frames*.06 + i)) * .6 + .55, 1); // 3D aylaniş illyuziyasi
         var ss = size * 3.2;
         ctx.drawImage(STAR, -ss/2, -ss/2, ss, ss);
         ctx.restore();
@@ -1488,7 +1540,7 @@ window.celebrate3D = function(){
   loop();
 };
 
-/* Sertifikat chizilganda avtomatik ishga tushadi */
+/* Sertifikat çizilganda avtomatik işga tuşadi */
 if(typeof drawCert === 'function'){
   var _dc2 = drawCert;
   drawCert = function(){
@@ -1548,12 +1600,12 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape' && overlay && overlay.style.display === 'block') closeTozaModal();
 });
 
-/* Yashil panel ham, menyu ham — bir xil: darhol oynada ochadi */
+/* Yaşil panel ham, menyu ham — bir xil: darhol oynada oçadi */
 window.toggleToza = function(){ openTozaModal(); };
 if(typeof scrollToSec === 'function'){
   var _sts = scrollToSec;
   scrollToSec = function(id){
-    if(id === 'toza-sec'){ openTozaModal(); return; } // skroll YO'Q — oyna darhol ochiladi
+    if(id === 'toza-sec'){ openTozaModal(); return; } // skroll YÖQ — oyna darhol oçiladi
     return _sts.apply(this, arguments);
   };
 }
@@ -1610,7 +1662,7 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape' && overlay && overlay.style.display === 'block') closeDashModal();
 });
 
-/* Panel ham, menyu ham darhol oynada ochadi */
+/* Panel ham, menyu ham darhol oynada oçadi */
 window.toggleDash = function(){ openDashModal(); };
 if(typeof scrollToSec === 'function'){
   var _sts = scrollToSec;
@@ -1645,11 +1697,11 @@ function orb(sz,cls){
 }
 
 var T={
-  cta1:{uz:'🚀 Darsni hoziroq boshlash',ru:'🚀 Начать урок сейчас'},
-  cta2:{uz:'🔍 AI bilan dori tekshirish',ru:'🔍 Проверить препарат с ИИ'},
+  cta1:{uz:'🚀 Darsni hoziroq boşlaş',ru:'🚀 Начать урок сейчас'},
+  cta2:{uz:'🔍 Dorini tekşiriş',ru:'🔍 Проверить препарат'},
   c1:{uz:'📚 64 mavzu',ru:'📚 64 тем'},c2:{uz:'📝 80 test savol',ru:'📝 80 тестов'},
   c3:{uz:'🏅 Özlaştirildi (75%+)',ru:'🏅 Освоено (75%+)'},c4:{uz:'🌐 UZ · RU',ru:'🌐 UZ · RU'},
-  fab:{uz:'Dorini AI bilan tekşir',ru:'Проверить препарат с ИИ'},
+  fab:{uz:'Dorini tekşiriş',ru:'Проверить препарат'},
   dwHead:{uz:'📊 Mening progressim',ru:'📊 Мой прогресс'},dwMod:{uz:'Modullar',ru:'Модули'},dwCert:{uz:'Özlaştirildi',ru:'Освоено'},
   dwHint:{uz:'Hali test topşirilmagan. Birinçi darsni boşlang va natijangizni bu yerda kuzating!',ru:'Тестов пока нет. Начните первый урок и следите за результатом здесь!'},
   dwBtn:{uz:'Darsni boşlaş →',ru:'Начать урок →'},dwFull:{uz:'Töliq dashboard →',ru:'Полный дашборд →'},
@@ -1661,7 +1713,7 @@ function build(){
   const cta=document.getElementById('nx-cta2');
   if(cta) cta.addEventListener('click',e=>{e.preventDefault();openAI();});
 
-  /* 2. AI bo'limi: qidiruv maydoni ichidagi kichik orb */
+  /* 2. AI bölimi: qidiruv maydoni içidagi kiçik orb */
   var inp=$('#ai-drug-input');
   if(inp&&!$('.nx-ai-field')){
     var f=D.createElement('div');f.className='nx-ai-field';
@@ -1669,18 +1721,18 @@ function build(){
     f.insertAdjacentHTML('afterbegin',orb(34,'sm'));
   }
 
-  /* 4. AI suzuvchi tugma */
+  /* 4. AI suzuvçi tugma */
   if(!$('.nx-fab')){
-    var fab=D.createElement('button');fab.type='button';fab.className='nx-fab nx-ui';fab.setAttribute('aria-label','AI');
+    var fab=D.createElement('button');fab.type='button';fab.className='nx-fab nx-ui';fab.setAttribute('aria-label',t('fab'));
     fab.innerHTML=orb(58)+'<span class="nx-tip" '+tx('fab')+'></span>';
     fab.onclick=openAI;D.body.appendChild(fab);
   }
 
-  /* 5. O'ng chet: glass mini-dashboard */
+  /* 5. Öng çet: glass mini-dashboard */
   if(!$('#nx-dashw')){
     var w=D.createElement('aside');w.className='nx-dashw nx-ui';w.id='nx-dashw';
     w.innerHTML='<button type="button" class="nx-dw-tab" aria-label="Dashboard">📊</button>'+
-     '<div class="nx-dw-body"><button type="button" class="nx-dw-x" aria-label="Yopish">✕</button><div class="nx-dw-head" '+tx('dwHead')+'></div>'+
+     '<div class="nx-dw-body"><button type="button" class="nx-dw-x" aria-label="Yopiş">✕</button><div class="nx-dw-head" '+tx('dwHead')+'></div>'+
      '<div class="nx-dw-ring" id="nx-dw-ring"><span id="nx-dw-pct">0%</span></div>'+
      '<div class="nx-dw-row"><span '+tx('dwMod')+'></span><b id="nx-dw-m">0/4</b></div>'+
      '<div class="nx-dw-row"><span '+tx('dwCert')+'></span><b id="nx-dw-c">0</b></div>'+
@@ -1705,24 +1757,25 @@ function build(){
 
 }
 
-/* Navdagi AI havolasini orb bilan bezash */
+/* Navdagi AI havolasini orb bilan bezaş */
 function decorateNav(){
   var a=$('header nav a[data-arg0="checker-sec"]');
   if(!a)return;
   if(!$('.nx-orb',a)){
-    a.innerHTML='<span class="nx-emo">🤖 </span>'+orb(20,'sm')+'<span class="nx-nav-lbl" data-uz="AI Dori" data-ru="ИИ Лекарства">AI Dori</span>';
+    a.innerHTML='<span class="nx-emo">🔍 </span>'+orb(20,'sm')+'<span class="nx-nav-lbl" data-uz="Dorilar" data-ru="Лекарства">Dorilar</span>';
   }
   var lbl=$('.nx-nav-lbl',a);
   if(lbl)lbl.textContent=lbl.getAttribute('data-'+lang());
 }
 
-/* Til bo'yicha matnlar */
+/* Til böyiça matnlar */
 function applyLang(){
   $$('[data-t]').forEach(function(e){
     var k=e.getAttribute('data-t');
     if(T[k])e.textContent=t(k);
   });
   $$('[data-uz]').forEach(function(e){e.textContent=e.getAttribute('data-'+lang());});
+  $('.nx-fab')?.setAttribute('aria-label',t('fab'));
   decorateNav();
   updateDash();
 }
@@ -1748,7 +1801,7 @@ function updateDash(){
   $('#nx-dw-btn').textContent=s.done===0?t('dwBtn'):t('dwFull');
 }
 
-/* Hero raqamlari: sanash animatsiyasi */
+/* Hero raqamlari: sanaş animatsiyasi */
 function countUp(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   $$('.hero-stats .num').forEach(function(el){
@@ -1763,7 +1816,7 @@ function countUp(){
   });
 }
 
-/* Kartalar sekin paydo bo'lishi */
+/* Kartalar sekin paydo bölişi */
 function reveal(){
   if(!('IntersectionObserver' in window))return;
   H.classList.add('nx-js');
@@ -1781,7 +1834,7 @@ function reveal(){
   setTimeout(function(){els.forEach(function(e){e.classList.add('nx-in');});},4000);
 }
 
-/* Klaviatura va ekran o'quvchi: onclick bor, lekin tugma bo'lmagan elementlarni (kartalar, mavzular, test variantlari) fokuslanadigan qilish */
+/* Klaviatura va ekran öquvçi: onclick bor, lekin tugma bölmagan elementlarni (kartalar, mavzular, test variantlari) fokuslanadigan qiliş */
 function a11y(){
   var sel='.acc-head,.q-opt,.faq-q,[data-action=toggleFaqSection]';
   function mark(e){if(e.getAttribute('tabindex')===null){e.setAttribute('tabindex','0');e.setAttribute('role','button');}}
@@ -1871,8 +1924,8 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   function ensureTranscripts() {
     if (transcriptsLoaded) return Promise.resolve();
     if (transcriptsPromise) return transcriptsPromise;
-    const transcriptIntegrity='sha384-4P8Z2AXp4jWjO25UUzSxrJKhDD/VE1czzpU5Pvqs2J0HV3Z++zN5io5Z88NQh+vk';
-    transcriptsPromise = fetch('audio/transcripts.json?v=20261112_v14',{
+    const transcriptIntegrity='sha384-CbMy10dgqkbXauZMJGoZosAD2If9DdkBJ1nAmw/r5pDpNe3WDEpMTTnCDZK3qXos';
+    transcriptsPromise = fetch('audio/transcripts.json?v=audit1',{
       integrity:transcriptIntegrity, mode:'same-origin', redirect:'error', credentials:'omit'
     })
       .then(r => r.ok ? r.json() : null)
@@ -1898,7 +1951,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
       .finally(() => {
         if (!transcriptsLoaded) {
           transcriptsPromise=null;
-          $('audioScriptText').textContent=isRu()?'Не удалось загрузить текст. Откройте урок снова.':'Matn yuklanmadi. Darsni qayta oching.';
+          $('audioScriptText').textContent=isRu()?'Не удалось загрузить текст. Откройте урок снова.':'Matn yuklanmadi. Darsni qayta oçing.';
         }
       });
     return transcriptsPromise;
@@ -2092,7 +2145,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   });
   countVisit();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=guard1',{updateViaCache:'none'})
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=audit1',{updateViaCache:'none'})
       .catch(() => console.warn('Offline cache unavailable.')), {once:true});
   }
 })();
@@ -2102,7 +2155,7 @@ const loadFeature = (() => {
   const pending=new Map();
   return function(name) {
     if (pending.has(name)) return pending.get(name);
-    const src={quiz:'./js/quiz.js?v=lite1',competition:'./js/competition.js?v=lite1'}[name];
+    const src={quiz:'./js/quiz.js?v=audit1',competition:'./js/competition.js?v=audit1'}[name];
     const integrity=document.querySelector('meta[name="integrity-'+name+'"]')?.content;
     if (!src || !integrity) return Promise.reject(new Error('Missing asset integrity'));
     const ready=new Promise((resolve,reject)=>{
@@ -2128,7 +2181,7 @@ const loadFeature = (() => {
 })();
 function featureUnavailable() {
   alert(window.CUR_LANG==='ru'?'Раздел не загрузился. Проверьте подключение и попробуйте ещё раз.':
-    'Bo‘lim yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.');
+    'Bölim yuklanmadi. Internetni tekşirib, qayta urinib köring.');
 }
 
 // The saved date badge stays available without loading the planner or quiz bank.
@@ -2156,10 +2209,10 @@ const planCalendar = (() => {
   function heading(state) {
     switch(state.mode){
       case 'empty': return t('Sanani tanlang','Выберите дату');
-      case 'past': return t('Sana o‘tgan','Дата прошла');
+      case 'past': return t('Sana ötgan','Дата прошла');
       case 'today': return t('Musobaqa bugun','Соревнование сегодня');
-      case 'started': return t('Start vaqti o‘tdi','Время старта прошло');
-      case 'invalid': return t('Vaqtni tekshiring','Проверьте время');
+      case 'started': return t('Start vaqti ötdi','Время старта прошло');
+      case 'invalid': return t('Vaqtni tekşiring','Проверьте время');
       default: return state.days ? dayLabel(state.days) : t('Bugun','Сегодня');
     }
   }
