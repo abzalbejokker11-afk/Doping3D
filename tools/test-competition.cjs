@@ -15,7 +15,17 @@ async function test() {
     });
     const date=v=>p.fill('#plan-date',v);
     const choose=v=>p.selectOption('#plan-sport',v);
-    const read=id=>p.innerText('#plan-'+id);
+    // Sections below the fold use content-visibility:auto. Check the live
+    // rendered text only after the browser has painted the requested section.
+    const read=async id=>{
+      const el=p.locator('#plan-'+id);
+      await el.scrollIntoViewIfNeeded();
+      await p.waitForFunction(key=>{
+        const node=document.getElementById('plan-'+key);
+        return node && !node.hidden && node.innerText.trim().length>0;
+      },id);
+      return el.innerText();
+    };
     await p.goto(new URL('#musobaqa',base).href);
     await p.waitForSelector('#competition-plan[open]');
     await p.evaluate(async()=>{
