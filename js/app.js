@@ -372,11 +372,12 @@ function resetQuiz(role) {
 // ════════════════════════════════════════
 
 async function telegramRequest(payload) {
+  if (!window.isSecureContext || window.top!==window || location.hostname!=='doping.uz')return null;
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),20000);
   try {
     const response=await fetch(TG_PROXY_URL,{
-      method:'POST', credentials:'omit', cache:'no-store', redirect:'error',
+      method:'POST', credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(payload), signal:controller.signal
     });
@@ -1183,6 +1184,11 @@ window.clearMyResults = function(){
     localStorage.removeItem('nx_recent');
     ['rahbar','murabbiy','metodist','sportchi'].forEach(function(r){ localStorage.removeItem('quiz_'+r); });
   }catch(e){}
+  // Clear completed results in the current tab too, including any named certificate.
+  // Leave unfinished tests and the separately stored competition plan alone.
+  for(const role of Object.keys(roleNames)){
+    if(_quizDone[role] && document.getElementById(role+'-reg'))resetQuiz(role);
+  }
   loadSavedResults();
   if(typeof updateDashboard==='function') updateDashboard();
   window.dispatchEvent(new Event('storage'));
@@ -1865,7 +1871,10 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   function ensureTranscripts() {
     if (transcriptsLoaded) return Promise.resolve();
     if (transcriptsPromise) return transcriptsPromise;
-    transcriptsPromise = fetch('audio/transcripts.json?v=20261112_v14')
+    const transcriptIntegrity='sha384-4P8Z2AXp4jWjO25UUzSxrJKhDD/VE1czzpU5Pvqs2J0HV3Z++zN5io5Z88NQh+vk';
+    transcriptsPromise = fetch('audio/transcripts.json?v=20261112_v14',{
+      integrity:transcriptIntegrity, mode:'same-origin', redirect:'error', credentials:'omit'
+    })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && Array.isArray(data.lessons)) {
@@ -1878,7 +1887,6 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
               lessons[idx].sub_ru = item.sub_ru || lessons[idx].sub_ru;
               lessons[idx].text_uz = item.text_uz || '';
               lessons[idx].text_ru = item.text_ru || '';
-              lessons[idx].docx = item.docx || lessons[idx].docx;
             }
           });
           transcriptsLoaded = true;
@@ -1954,7 +1962,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
     const dlOne = $('audioDlOne');
     if (dlOne) {
       const fileNum = String(x.id).padStart(2, '0');
-      dlOne.href = x.docx || ('audio/words/audio_dars_' + fileNum + '.docx');
+      dlOne.href = 'audio/words/audio_dars_' + fileNum + '.docx';
       dlOne.textContent = ru ? ('📄 Скачать урок ' + fileNum + ' (Word)') : ('📄 ' + fileNum + '-darsni yuklaş (Word)');
     }
     const dlAll = $('audioDlAll');
@@ -2072,7 +2080,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   // Only a page-view pixel, after opt-in. No tracker script, session replay or link tracking.
   const metrics=document.getElementById('page-metrics');
   function countVisit() {
-    if (!metrics.checked || location.hostname !== 'doping.uz') return;
+    if (!metrics.checked || !window.isSecureContext || window.top!==window || location.hostname !== 'doping.uz') return;
     const image=new Image(1,1);
     image.referrerPolicy='no-referrer';
     image.src='https://mc.yandex.ru/watch/114124242';
@@ -2084,7 +2092,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   });
   countVisit();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=shared1')
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=guard1',{updateViaCache:'none'})
       .catch(() => console.warn('Offline cache unavailable.')), {once:true});
   }
 })();

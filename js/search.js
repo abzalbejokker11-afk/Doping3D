@@ -301,12 +301,18 @@ function init(){
     },{rootMargin:'240px'});
     observer.observe(box);
   }
-  D.getElementById('clear-drugs')?.addEventListener('click',()=>{
+  // Remove historical entries from early releases. Never persist current queries.
+  try { localStorage.removeItem('nx_recent'); } catch {}
+  function clearDrugFields(){
     clearTimeout(lt);hideSug();
     for(const id of ['ai-drug-input','drug-input'])D.getElementById(id).value='';
     for(const id of ['ai-result','drug-results'])D.getElementById(id).replaceChildren();
     window.setWadaChip('all');
-  });
+  }
+  D.getElementById('clear-drugs')?.addEventListener('click',clearDrugFields);
+  // Do not leave medicine names visible when the browser restores a history snapshot.
+  window.addEventListener('pagehide',clearDrugFields);
+  window.addEventListener('pageshow',event=>{if(event.persisted)clearDrugFields();});
   D.addEventListener('drug-lookup-ready',function(){
     var ai=$('#ai-drug-input'), ar=$('#ai-result'), di=$('#drug-input'), dr=$('#drug-results');
     if(ai&&ai.value.trim()&&ar&&ar.innerHTML)ar.innerHTML=run(ai.value.trim()).html;

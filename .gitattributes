@@ -3,3 +3,5 @@
 *.css text eol=lf
 *.html text eol=lf
 *.woff2 binary
+*.json text eol=lf
+*.yml text eol=lf
