@@ -1,26 +1,48 @@
 // Doping.uz — Antidoping Ta'lim Portali Data & i18n Dictionaries
 
 const wadaData=[
-{cat:"S1",name:"Testosteron va anabolik steroidlar",ex:"Testosteron, Nandrolon, Stanozolol, Metandienon, Boldenon, Trenbolon, Oksandrolon, Turinabol, Epitestosteron",eff:"Oqsil sintezi oşiriş, muşak ösişi, kuç va bardoşlilik",risk:"Oliy"},
-{cat:"S1",name:"SARM (Selektiv androgen reseptor modulyatori)",ex:"Ostarine (MK-2866), Ligandrol (LGD-4033), Andarine (S-4)",eff:"Anabolik — BAD tarkibida yaşirin holda topiladi",risk:"Oliy"},
-{cat:"S1",name:"Klenbuterol",ex:"Klenbuterol HCl — göşt orqali kirişi mumkin!",eff:"Anabolik + yoğ yoqiş. Mahalliy sertifikatsiz göşt xavfi katta",risk:"Oliy"},
-{cat:"S2",name:"Eritropoetin (EPO) va qon gormonlari",ex:"EPO, Darbepoetin alfa, CERA, Hematid",eff:"Qon kislorod taşiş qobiliyatini oşiriş — çidamlilik uçun",risk:"Oliy"},
-{cat:"S2",name:"Ösiş gormoni va insulinsimon omillar",ex:"Somatropin (hGH), IGF-1, MGF, Mecasermin",eff:"Muşak ösişi, tiklaniş tezlaştiriş, yoğ kuyiş",risk:"Oliy"},
-{cat:"S4",name:"Metabolik modulyatorlar",ex:"Insulinlar, insulin ta’sirini takrorlovchi moddalar, meldoniy, trimetazidin, kardarin (GW501516)",eff:"Tibbiy zarurat bo‘lsa, TUE masalasini mutaxassis bilan aniqlang.",risk:"Oliy"},
-{cat:"S3",name:"Beta-2 agonistlar",ex:"Salbutamol, formoterol, salmeterol, vilanterol, terbutalin",eff:"Har doim taqiqlanadi. Faqat ayrim ingalyatsion moddalar uchun doza va vaqtga bog‘liq istisnolar bor.",risk:"Oliy"},
-{cat:"S4",name:"Gormon antagonistlari va modulyatorlar",ex:"Tamoksifen, Klomifen, Anastrozol, Letrozol, Fulvestrant",eff:"Estrogen kamaytiradi — testosteron effektini oşiriş uçun işlatiladi (maskirovka)",risk:"Oliy"},
-{cat:"S5",name:"Diuretiklar va maskirovka vositalari",ex:"Furosemid, Gidroxlorotiazid, Spironolakton, Triamteren, Probenetsid",eff:"Siydik miqdorini oşiriş — taqiqlangan moddalarni suyultiriş uçun işlatiladi",risk:"Oliy"},
-{cat:"S6",name:"Amfetamin va derivatlari",ex:"Amfetamin, Dekstroamfetamin, Metilfenidat, DMAA, Dimetilbutilamin",eff:"CNS stimulyatsiya, çarçoqni kamaytiriş, agressivlik oşiriş",risk:"Oliy"},
-{cat:"S6",name:"Efedrin va psevdoefedrin",ex:"Efedrin (>10 mkg/ml), Psevdoefedrin (>150 mkg/ml) — sovuq va gripp dorilarda!",eff:"Stimulyator. Sovuqqa qarşi dorilarda yaşirin holda böladi — EHTIYOT",risk:"Oliy"},
-{cat:"Monitoring",name:"Kofein (monitoring dasturi)",ex:"Kofe, çoy, kakao — WADA Monitoring dasturida kuzatiladi (taqiqlanmagan, siydik çegarasi 2004-yilda bekor qilingan)",eff:"CNS stimulyatsiya — me’yorida ruxsat etilgan; energetik içimliklarda yaşirin moddalar xavfi bor",risk:"Past"},
-{cat:"S7",name:"Narkotik analgetiklar",ex:"Morfin, Metadon, Oksikodon, Hidromorfon, Buprenorfin, Tramadol",eff:"Oğriqni bartaraf etiş, ruhiy holat özgartiriş",risk:"Oliy"},
-{cat:"S8",name:"Kannabinoidlar",ex:"THC, tabiiy va sintetik kannabinoidlar",eff:"Musobaqa davrida taqiqlanadi. Kannabidiol (CBD) istisno. CBD mahsulotlarida boshqa kannabinoidlar ham bo‘lishi mumkin.",risk:"Oliy"},
-{cat:"S9",name:"Glyukokortikoidlar",ex:"Deksametazon, prednizolon, metilprednizolon",eff:"Musobaqada har qanday inyeksiya, jumladan bo‘g‘im ichiga, og‘iz orqali (og‘iz shilliq qavati ham) va rektal qo‘llash taqiqlanadi.",risk:"Oliy"},
-{cat:"M1",name:"Qon va oksigen manipulyatsiyasi",ex:"Avtogemotransfuziya (öz qoni), allogenik qon quyiş, sun’iy O2 taşuvçilar (HBOC)",eff:"Qon kislorod siğimini sun’iy oşiriş — EPO muqobili",risk:"Oliy"},
-{cat:"M2",name:"Kimyoviy va fizik manipulyatsiya",ex:"Namuna almashtirish, namunaga boshqa modda qo‘shish",eff:"Doping nazorati namunasining yaxlitligi yoki haqiqiyligini buzish.",risk:"Oliy"},
-{cat:"M3",name:"Gen va hujayralar dopingi",ex:"EPO geni, IGF-1 geni, miostatin blokeri, CRISPR asosida manipulyatsiya",eff:"Genetik darajada qobiliyatni özgartiriş — hali töliq aniqlanmaydi",risk:"Oliy"}
+{cat:"S1",name:"Testosteron va anabolik steroidlar",ex:"Testosteron, Nandrolon, Stanozolol, Metandienon, Boldenon, Trenbolon, Oksandrolon, Turinabol, Epitestosteron",eff:"Oqsil sintezi oşiriş, muşak ösişi, kuç va bardoşlilik",risk:"Oliy",ru:["Тестостерон и анаболические стероиды","Тестостерон, нандролон, станозолол, метандиенон, болденон, тренболон, оксандролон, туринабол, эпитестостерон","Анаболическое действие."]},
+{cat:"S1",name:"SARM (Selektiv androgen reseptor modulyatori)",ex:"Ostarine (MK-2866), Ligandrol (LGD-4033), Andarine (S-4)",eff:"Anabolik — BAD tarkibida yaşirin holda topiladi",risk:"Oliy",ru:["Селективные модуляторы андрогенных рецепторов (SARM)","Остарин, лигандрол, андарин","Могут присутствовать в добавках."]},
+{cat:"S1",name:"Klenbuterol",ex:"Klenbuterol HCl — göşt orqali kirişi mumkin!",eff:"Anabolik + yoğ yoqiş. Mahalliy sertifikatsiz göşt xavfi katta",risk:"Oliy",ru:["Кленбутерол","Кленбутерол","Анаболическое действие."]},
+{cat:"S2",name:"Eritropoetin (EPO) va qon gormonlari",ex:"EPO, Darbepoetin alfa, CERA, Hematid",eff:"Qon kislorod taşiş qobiliyatini oşiriş — çidamlilik uçun",risk:"Oliy",ru:["Эритропоэтин (ЭПО) и другие стимуляторы эритропоэза","ЭПО, дарбэпоэтин альфа, CERA, пегинесатид","Влияют на образование эритроцитов."]},
+{cat:"S2",name:"Ösiş gormoni va insulinsimon omillar",ex:"Somatropin (hGH), IGF-1, MGF, Mecasermin",eff:"Muşak ösişi, tiklaniş tezlaştiriş, yoğ kuyiş",risk:"Oliy",ru:["Гормон роста и факторы роста","Соматропин (hGH), ИФР-1, MGF, мекасермин","Влияют на рост тканей."]},
+{cat:"S4",name:"Metabolik modulyatorlar",ex:"Insulinlar, insulin ta’sirini takrorlovchi moddalar, meldoniy, trimetazidin, kardarin (GW501516)",eff:"Tibbiy zarurat bo‘lsa, TUE masalasini mutaxassis bilan aniqlang.",risk:"Oliy",ru:["Модуляторы метаболизма","Инсулины, миметики инсулина, мельдоний, триметазидин, кардарин (GW501516)","При необходимости лечения уточните вопрос ТИ со специалистом."]},
+{cat:"S3",name:"Beta-2 agonistlar",ex:"Salbutamol, formoterol, salmeterol, vilanterol, terbutalin",eff:"Har doim taqiqlanadi. Faqat ayrim ingalyatsion moddalar uchun doza va vaqtga bog‘liq istisnolar bor.",risk:"Oliy",ru:["Бета-2-агонисты","Сальбутамол, формотерол, салметерол, вилантерол, тербуталин","Запрещены всегда. Для отдельных ингаляционных веществ действуют исключения с ограничениями дозы и времени."]},
+{cat:"S4",name:"Gormon antagonistlari va modulyatorlar",ex:"Tamoksifen, Klomifen, Anastrozol, Letrozol, Fulvestrant",eff:"Estrogen kamaytiradi — testosteron effektini oşiriş uçun işlatiladi (maskirovka)",risk:"Oliy",ru:["Антагонисты и модуляторы гормонов","Тамоксифен, кломифен, анастрозол, летрозол, фулвестрант","Влияют на гормональную регуляцию."]},
+{cat:"S5",name:"Diuretiklar va maskirovka vositalari",ex:"Furosemid, Gidroxlorotiazid, Spironolakton, Triamteren, Probenetsid",eff:"Siydik miqdorini oşiriş — taqiqlangan moddalarni suyultiriş uçun işlatiladi",risk:"Oliy",ru:["Диуретики и маскирующие агенты","Фуросемид, гидрохлоротиазид, спиронолактон, триамтерен, пробенецид","Возможен маскирующий эффект."]},
+{cat:"S6",name:"Amfetamin va derivatlari",ex:"Amfetamin, Dekstroamfetamin, Metilfenidat, DMAA, Dimetilbutilamin",eff:"CNS stimulyatsiya, çarçoqni kamaytiriş, agressivlik oşiriş",risk:"Oliy",ru:["Амфетамин и производные","Амфетамин, декстроамфетамин, метилфенидат, DMAA, диметилбутиламин","Стимулируют центральную нервную систему."]},
+{cat:"S6",name:"Efedrin va psevdoefedrin",ex:"Efedrin, psevdoefedrin",eff:"Siydik namunasidagi chegaralar dorining qabul qilish dozasini bildirmaydi.",risk:"Oliy",ru:["Эфедрин и псевдоэфедрин","Эфедрин, псевдоэфедрин","Пороги в пробе мочи не равны дозе лекарства."]},
+{cat:"Monitoring",name:"Kofein (monitoring dasturi)",ex:"Kofein",eff:"Monitoring taqiqni anglatmaydi. Mahsulotdagi boshqa moddalarni ham tekshiring.",risk:"Past",ru:["Кофеин (программа мониторинга)","Кофеин","Мониторинг отличается от запрета. Проверьте остальные вещества в составе."]},
+{cat:"S7",name:"Narkotik analgetiklar",ex:"Morfin, Metadon, Oksikodon, Hidromorfon, Buprenorfin, Tramadol",eff:"Oğriqni bartaraf etiş, ruhiy holat özgartiriş",risk:"Oliy",ru:["Наркотические анальгетики","Морфин, метадон, оксикодон, гидроморфон, бупренорфин, трамадол","Обезболивающее действие."]},
+{cat:"S8",name:"Kannabinoidlar",ex:"THC, tabiiy va sintetik kannabinoidlar",eff:"Musobaqa davrida taqiqlanadi. Kannabidiol (CBD) istisno. CBD mahsulotlarida boshqa kannabinoidlar ham bo‘lishi mumkin.",risk:"Oliy",ru:["Каннабиноиды","ТГК, природные и синтетические каннабиноиды","Запрещены в соревновании. Каннабидиол (CBD) является исключением. Средства с CBD могут содержать другие каннабиноиды."]},
+{cat:"S9",name:"Glyukokortikoidlar",ex:"Deksametazon, prednizolon, metilprednizolon",eff:"Musobaqada har qanday inyeksiya, jumladan bo‘g‘im ichiga, og‘iz orqali (og‘iz shilliq qavati ham) va rektal qo‘llash taqiqlanadi.",risk:"Oliy",ru:["Глюкокортикоиды","Дексаметазон, преднизолон, метилпреднизолон","В соревновании запрещены все инъекционные, пероральные (включая слизистую рта) и ректальный пути."]},
+{cat:"M1",name:"Qon va oksigen manipulyatsiyasi",ex:"Avtogemotransfuziya (öz qoni), allogenik qon quyiş, sun’iy O2 taşuvçilar (HBOC)",eff:"Qon kislorod siğimini sun’iy oşiriş — EPO muqobili",risk:"Oliy",ru:["Манипуляции с кровью и её компонентами","Переливание крови, искусственные переносчики кислорода","Влияют на перенос кислорода. См. исключения в разделе M1."]},
+{cat:"M2",name:"Kimyoviy va fizik manipulyatsiya",ex:"Namuna almashtirish, namunaga boshqa modda qo‘shish",eff:"Doping nazorati namunasining yaxlitligi yoki haqiqiyligini buzish.",risk:"Oliy",ru:["Химические и физические манипуляции","Подмена пробы, добавление в неё постороннего вещества","Нарушение целостности или подлинности пробы."]},
+{cat:"M3",name:"Gen va hujayralar dopingi",ex:"EPO geni, IGF-1 geni, miostatin blokeri, CRISPR asosida manipulyatsiya",eff:"Genetik darajada qobiliyatni özgartiriş — hali töliq aniqlanmaydi",risk:"Oliy",ru:["Генный и клеточный допинг","Манипуляции с генами ЭПО или ИФР-1, редактирование генов","Подробные условия приведены в разделе M3."]},
+{cat:"P1",name:"Beta-blokatorlar",ex:"Bisoprolol, propranolol, timolol",eff:"Cheklov sport turi va musobaqa davriga bog‘liq. Modda nomini kiriting va federatsiya talablarini tekshiring.",risk:"Shartli",ru:["Бета-блокаторы","Бисопролол, пропранолол, тимолол","Ограничения зависят от вида спорта и периода. Введите название вещества и сверьтесь с правилами федерации."]},
+{cat:"S0",name:"Tasdiqlanmagan moddalar",ex:"Boshqa bo‘limlarga kirmaydigan, insonni davolash uchun hech bir davlat sog‘liqni saqlash organi tasdiqlamagan farmakologik moddalar",eff:"S0 shartlariga mos moddalar har doim taqiqlangan. Qidiruvda topilmagan nomga avtomatik S0 maqomi berilmaydi.",risk:"—",ru:["Неодобренные вещества","Фармакологические вещества вне других разделов, не одобренные ни одним государственным органом здравоохранения для лечения людей","Вещества, соответствующие критериям S0, запрещены всегда. Отсутствие названия в поиске само по себе не означает S0."]}
 ];
 
+
+
+// Shared browsing view. Only catalogue text is used for group rows. Individual
+// drug decisions are made by DrugLookup, never by matching a description here.
+function wadaHead(ru){
+  return '<tr>'+(ru?['Кат.','Название','Примеры','Действие','Риск']:
+    ['Kat.','Modda nomi','Misollar','Ta’siri','Xavf darajasi']).map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+}
+function wadaRows(rows,ru,escape){
+  return rows.map(item=>{
+    const [name,examples,effect]=ru?item.ru:[item.name,item.ex,item.eff];
+    const risk=ru?({Oliy:'Высокий',Past:'Низкий',Shartli:'Зависит от условий'}[item.risk]||item.risk):item.risk;
+    return '<tr class="wada-row" data-cat="'+escape(item.cat)+'">'+
+      '<td class="wada-col-cat"><span class="'+(item.cat[0]==='S'?'badge-s':'badge-m')+'">'+escape(item.cat)+'</span></td>'+
+      '<td class="wada-col-name"><strong>'+escape(name)+'</strong></td>'+
+      '<td class="wada-col-ex"><span class="wada-mob-lbl">🧪 '+(ru?'Примеры':'Misollar')+': </span>'+escape(examples)+'</td>'+
+      '<td class="wada-col-eff"><span class="wada-mob-lbl">⚡ '+(ru?'Действие':'Ta’siri')+': </span>'+escape(effect)+'</td>'+
+      '<td class="wada-col-risk"><span class="'+(item.risk==='Oliy'?'badge-s':'badge-m')+'">'+escape(risk)+'</span></td></tr>';
+  }).join('');
+}
 
 const glossData=[
 {term:"AAF",en:"Adverse Analytical Finding",def:"Doping-kontrol namunasida taqiqlangan modda yoki uning metaboliti aniqlanişi. ADRV boşlaş uçun asos. Sportçi 10 kun içida B-namuna söraş huquqiga ega."},
@@ -392,6 +414,10 @@ const RU_DICT = {
 "Antidoping Luğat":"Антидопинговый словарь","WADA atamalarining özbekça izohli luğati — 35+ atama, qidiruv va alifbo filtri.":"Толковый словарь терминов WADA — 35+ терминов, поиск и алфавитный фильтр.",
 "🎥 5 film":"🎥 5 фильмов","🏆 Оскар":"🏆 Оскар","📖 Tahlil":"📖 Анализ","📋 12 holat":"📋 12 случаев","❌→✅ Tahlil":"❌→✅ Анализ","📜 WADA qoida":"📜 Правила WADA","🔤 35+ atama":"🔤 35+ терминов","🔍 Qidiruv":"🔍 Поиск","📌 Harflar":"📌 Алфавит",
 "WADA Ma’lumotlar Bazasi":"База данных WADA","Taqiqlangan moddalar va usullar":"Запрещённые вещества и методы",
+"✨ Barchasi":"✨ Все","P1 Beta-blokatorlar":"P1 Бета-блокаторы","S0 Tasdiqlanmagan":"S0 Неодобренные","Monitoring":"Мониторинг",
+"S1 Anaboliklar":"S1 Анаболики","S2 Peptidlar":"S2 Пептиды","S3 Beta-2":"S3 Бета-2","S4 Gormonlar":"S4 Гормоны","S5 Diuretiklar":"S5 Диуретики","S6 Stimulyator":"S6 Стимуляторы","S7 Narkotik":"S7 Наркотики","S8 Kannabinoid":"S8 Каннабиноиды","S9 Glyukokort.":"S9 Глюкокорт.","M1 Qon":"M1 Кровь","M2 Kimyoviy":"M2 Химические","M3 Gen":"M3 Гены",
+"S1 Anabolik steroidlar":"S1 Анаболические стероиды","S2 Peptid gormonlar":"S2 Пептидные гормоны","S3 Beta-2 agonistlar":"S3 Бета-2-агонисты","S4 Gormon antagonistlari":"S4 Антагонисты гормонов","S6 Stimulyatorlar":"S6 Стимуляторы","S7 Narkotiklar":"S7 Наркотики","S8 Kannabinoidlar":"S8 Каннабиноиды","S9 Glyukokortikoidlar":"S9 Глюкокортикоиды","M1 Qon manipulyatsiyasi":"M1 Манипуляции с кровью","M2 Kimyoviy manipulyatsiya":"M2 Химические манипуляции","M3 Gen dopingi":"M3 Генный допинг",
+"📱 Mobil qurilmada to'liq qulay ko'rinish":"📱 Мобильный вид",
 "Barça kategoriyalar":"Все категории","Modda nomi":"Название вещества","Misollar":"Примеры","Ta’siri":"Действие","Xavf darajasi":"Уровень риска",
 "Özbekistonda birinçi":"Впервые в Узбекистане","AI Dori Tekşirgiç":"ИИ-проверка лекарств",
 "Istalgan dori, qöşimça yoki mahsulot nomini yozing — AI Dori Tekşirgiç WADA 2026 qoidalari asosida javob beradi":"Введите название любого лекарства, добавки или продукта — ИИ-проверка ответит по правилам WADA 2026",

@@ -28,9 +28,9 @@
     ['Nandrolon','Нандролон','nandrolone','S1','always'],
     ['Stanozolol','Станозолол','stanozolol','S1','always'],
     ['Oksandrolon','Оксандролон','oxandrolone','S1','always'],
-    ['Klenbuterol','Кленбутерол','clenbuterol','S1','always'],
-    ['Ostarin','Остарин','ostarine|enobosarm|энобосарм','S1','always'],
-    ['Eritropoetin','Эритропоэтин','erythropoietin|epo','S2','always'],
+    ['Klenbuterol','Кленбутерол','clenbuterol|clenbuterol hcl|klenbuterol hcl','S1','always'],
+    ['Ostarin','Остарин','ostarine|enobosarm|энобосарм|mk-2866|mk2866','S1','always'],
+    ['Eritropoetin','Эритропоэтин','erythropoietin|epo|эпо','S2','always'],
     ['Anastrozol','Анастрозол','anastrozole','S4','always'],
     ['Klomifen','Кломифен','clomifene|clomiphene','S4','always'],
     ['Tamoksifen','Тамоксифен','tamoxifen','S4','always'],
@@ -67,13 +67,37 @@
     ,['Oksikodon','Оксикодон','oxycodone','S7','competition']
     ,['Metadon','Метадон','methadone','S7','competition']
     ,['Buprenorfin','Бупренорфин','buprenorphine','S7','competition']
-    ,['Gidromorfon','Гидроморфон','hydromorphone','S7','competition']
+    ,['Gidromorfon','Гидроморфон','hydromorphone|hidromorfon','S7','competition']
     ,['Budesonid','Будесонид','budesonide','S9','conditional']
     ,['Flutikazon','Флутиказон','fluticasone','S9','conditional']
     ,['Metilprednizolon','Метилпреднизолон','methylprednisolone','S9','conditional']
     ,['Gidrokortizon','Гидрокортизон','hydrocortisone','S9','conditional']
     ,['Triamsinolon atsetonid','Триамцинолона ацетонид','triamcinolone acetonide','S9','conditional']
   ];
+  // Additional exact names from the educational table, checked against both lists.
+  // Classification is never inferred from a substring in an example or a group heading.
+  rules.push(
+    ['Metandienon','Метандиенон','metandienone','S1','always'],
+    ['Boldenon','Болденон','boldenone','S1','always'],
+    ['Trenbolon','Тренболон','trenbolone','S1','always'],
+    ['Turinabol','Туринабол','dehydrochlormethyltestosterone|dehydrochloromethyltestosterone|oral turinabol','S1','always'],
+    ['Epitestosteron','Эпитестостерон','epitestosterone','S1','always'],
+    ['Ligandrol','Лигандрол','lgd-4033|lgd4033','S1','always'],
+    ['Andarin','Андарин','andarine','S1','always'],
+    ['Darbepoetin alfa','Дарбэпоэтин альфа','darbepoetin|darbepoetin alfa|дарбепоэтин альфа','S2','always'],
+    ['CERA','CERA','continuous erythropoietin receptor activator','S2','always'],
+    ['Peginesatid','Пегинесатид','peginesatide|hematid|hematide','S2','always'],
+    ['Somatropin','Соматропин','hgh|human growth hormone|growth hormone|o‘sish gormoni|гормон роста','S2','always'],
+    ['IGF-1','ИФР-1','igf1|mecasermin|mekasermin|мекасермин','S2','always'],
+    ['MGF','MGF','mechano growth factor','S2','always'],
+    ['Letrozol','Летрозол','letrozole','S4','always'],
+    ['Fulvestrant','Фулвестрант','fulvestrant','S4','always'],
+    ['Probenetsid','Пробенецид','probenecid|probenesid','S5','always'],
+    ['Dekstroamfetamin','Декстроамфетамин','dexamfetamine|dextroamphetamine','S6','competition'],
+    ['DMAA','DMAA','methylhexaneamine|1 3 dimethylamylamine','S6','competition'],
+    ['Dimetilbutilamin','Диметилбутиламин','1 3 dimethylbutylamine|dmba','S6','competition'],
+    ['THC','ТГК','tetrahydrocannabinol|tetragidrokannabinol|тетрагидроканнабинол','S8','competition']
+  );
   // P1 and S3 examples listed in both editions (pp. 20 and 9).
   [
     ['Atsebutolol','Ацебутолол','acebutolol'],['Alprenolol','Альпренолол','alprenolol'],
