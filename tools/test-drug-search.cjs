@@ -27,6 +27,29 @@ vm.runInContext(read('search.js'), context);
   lookup.year=()=>2026;
   const run = q => context.NXSearch.run(q).html;
   assert.equal(lookup.ready(), true);
+  // The group/code lookup is informational. Only verified exact names receive a status.
+  for(const cls of ['S0','S1','S2','S3','S4','S5','S6','S7','S8','S9','M1','M2','M3','P1','Monitoring']){
+    const group=context.NXSearch.run(cls);
+    assert.ok(group.groups.length && group.groups.every(row=>row.cat===cls),cls);
+    assert.equal(group.tops.length,0);
+  }
+  assert.match(run('WADA S5'),/Diuretiklar/);
+  assert.match(run('Р1'),/Beta-blokatorlar/);
+  for(const [cls,names] of Object.entries({
+    S1:['Boldenon','Trenbolon','Metandienon','Turinabol','Epitestosteron','Ligandrol','Andarin','MK-2866','LGD-4033'],
+    S2:['Darbepoetin alfa','CERA','Hematid','Somatropin','hGH','IGF-1','MGF','Mecasermin','ЭПО'],
+    S4:['Letrozol','Fulvestrant'],S5:['Probenetsid'],S6:['DMAA','Dimetilbutilamin','Dekstroamfetamin'],
+    S7:['Hidromorfon'],S8:['THC','ТГК'],P1:['Bisoprolol','Бисопролол']
+  })){
+    for(const q of names){
+      assert.equal(lookup.find(q).exactRule?.cls,cls,q);
+      assert.ok(run(q).includes('WADA 2026 · '+cls),q);
+      assert.doesNotMatch(run(q),/class="wada-row"/,q);
+    }
+  }
+  assert.doesNotMatch(run('CBD'),/WADA 2026 · S8/);
+  assert.doesNotMatch(run('THC D'),/WADA 2026 · S8/);
+  assert.doesNotMatch(run('Unknown S5'),/class="wada-row"|WADA 2026 · S5/);
   assert.ok(lookup.size() > 19000);
   assert.equal(lookup.find('Фуросемид').exactRule.cls, 'S5');
   assert.equal(lookup.find('Furosemid D').exactRule, null);
@@ -160,7 +183,10 @@ vm.runInContext(read('search.js'), context);
   assert.match(run('Фуросемид'), /WADA 2027/);
   assert.match(run('Лориста Н'), /WADA 2027 · S5/);
   assert.match(run('Фуросемид 40 мг'),/WADA 2027 · S5/);
+  assert.match(run('THC'),/WADA 2027 · S8/);
   lookup.year=()=>2028;
+  assert.doesNotMatch(run('S5'),/class="wada-row"/);
+  assert.doesNotMatch(run('THC'),/WADA 2027 · S8|Запрещено в соревновании/);
   assert.doesNotMatch(run('Фуросемид 40 мг'), /Запрещено всегда|WADA 2027 · S5/);
   assert.doesNotMatch(run('Лориста Н'),/Запрещено всегда|WADA 2027|WADA 2028/);
   assert.match(run('Лориста Н'),/Правила на этот год/);

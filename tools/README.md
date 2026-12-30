@@ -53,3 +53,11 @@ Test savollari (`js/quiz.js`) va reja oynasi (`js/competition.js`) foydalanuvchi
 Avval qadoqdagi to‘liq nom va konsentratsiya tekshiriladi. Aniq qadoq topilmasa, qidiruv faqat tanilgan miqdor va o‘lchov birligini nomdan ajratadi. Foydalanuvchi kiritgan miqdor tasdiqlangan mahsulot yoki foydalanish uchun ruxsat hisoblanmaydi. Boshqa kuchdagi mahsulot avtomatik tanlanmaydi. WADA qoidalari mavjud bazadan olinadi.
 
 `node tools/test-drug-search.cjs` nomlar, dozalar, qo‘shma so‘rovlar va xato yozuvlarni sinaydi. `node tools/test-on-demand.cjs` uchun yuqoridagi Chrome sinovi muhitidan foydalaning. U dastlabki yuklanish, 4 ta test moduli, musobaqa rejasi, ikki qidiruv oynasi va oflayn ishlashni tekshiradi.
+
+## WADA jadvali va ikkala dori qidiruvi
+
+Uchala maydon ham `NXSearch.run` natijasini ko‘rsatadi. Jadvaldagi guruhlar va misollar ma’lumot uchun berilgan. Dori maqomini aniqlash uchun guruh matnidan qisman moslik olinmaydi. Bo‘sh WADA qidiruvida odatdagi jadval turadi. Guruh tanlansa jadvaldagi qidiruv tozalanadi, yangi nom kiritilganda barcha guruhlar tekshiriladi. Uch maydon mustaqil, bittasidagi so‘rov boshqasiga yozilmaydi.
+
+Rasmiy hujjatlar — [WADA 2026](https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf) va [WADA 2027](https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_26_august_2026_2.pdf). S1 va S2 misollari 5–8-betlarda, S4 misollari 10–11-betlarda, S8 18-betda. Nomlarning yozilishini tekshirish uchun [somatropin](https://www.ema.europa.eu/en/medicines/human/referrals/somatropin), [Hematide](https://pubmed.ncbi.nlm.nih.gov/21816551/), [Turinabol](https://pubmed.ncbi.nlm.nih.gov/29544993/) va [SARM](https://pubmed.ncbi.nlm.nih.gov/31734960/) manbalari ham ishlatildi.
+
+`node tools/test-shared-search.cjs` mahalliy Chrome sinovida uchala maydonning natija matni, manbalari va variantlarini solishtiradi. 320, 360 va 1280 piksel, UZ va RU, katalog yuklanishi, bir nechta dori, filtr, xato yozuv, oflayn rejim va tozalash tekshiriladi.

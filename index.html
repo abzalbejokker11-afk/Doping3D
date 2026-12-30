@@ -6,7 +6,7 @@
 <meta name="integrity-quiz" content="sha384-Sy8TNZbzjI9YQYEDSppr8gzqr/GfgOtbfm7KPLqg4fsJtJSNhVvTYr23s14B5nTs">
 <meta name="integrity-competition" content="sha384-L82OkJjPz9xA+IdyIRcd51li92z5Rf+cf346Qr+Ir3U/GvsWYSFlhRL7Yo1+cYC7">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'strict-dynamic' 'sha384-eMoohs/RrKj6YaEUmuCi0JvxKOHJXpJEyrYAPZJo37lp1NkZAP/Ju0NVxqJk7iBc' 'sha384-vbKs2L30yTim4W+L54AcN+jcNSsewcvD7Hh8cHJ/ovcWPh4iSQBDoRiJuwhGwlLs' 'sha384-8idk/WfmfVxr8TXdiKycl03uhWfViH4FjwfcUzekSdZ3juvJpIrOstYB1ZReGh8S' 'sha384-yGZANw6KI12XRDhl3l0wYigAIOXK639WxodXivF5hcZktiKHsAgCKu7xpM/HixRX' 'sha384-bnZx2Rj8L9sTuEH+p9UFjkRP8PFjFKT3RSyjsX7zvkD848Sdq6fdR+A5cYVSpYM/'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://mc.yandex.ru; media-src 'self' blob:; connect-src 'self' https://antidoni-tg.abzalbejokker11.workers.dev; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'strict-dynamic' 'sha384-eMoohs/RrKj6YaEUmuCi0JvxKOHJXpJEyrYAPZJo37lp1NkZAP/Ju0NVxqJk7iBc' 'sha384-gjeBW4N0L9QT8/1RSi1kuwaLVxKiuE7VgrWe9lUyJ5EAQH/xODzNSu0ARALQNV//' 'sha384-dBf0GyPjwXYm0veNeuepd8uCaE8Wtcg5bFU7B1f1mYjuyJqcx+CHhlpzcKrYsozh' 'sha384-gdADML/uLUTrnFjBFIcZ+2YuNvag97MBq1RqKr3PJdQVk83FZfoQ39hsztJEPXVq' 'sha384-/Zk6/JX2LYWJq3PN/dIsaO9bAAXWe1G2yam7gEMX3MetefRBtnb4osTC3P2h7zrT'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://mc.yandex.ru; media-src 'self' blob:; connect-src 'self' https://antidoni-tg.abzalbejokker11.workers.dev; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script id="nx-early">document.documentElement.classList.add('nx','nx-js');try{if(localStorage.getItem('site_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
@@ -113,7 +113,7 @@
 
 <link rel="preload" as="image" href="assets/img/hero-banner.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin-wght-normal.woff2">
-<link rel="stylesheet" href="css/styles.css?v=lite1">
+<link rel="stylesheet" href="css/styles.css?v=shared1">
 </head>
 <body>
 
@@ -421,7 +421,7 @@
     <div class="section-sub">WADA ro‘yxatidan tanlangan misollar. S0–S5 va M1–M3 har doim, S6–S9 musobaqa davrida taqiqlanadi. P1 ayrim sportlarga tegishli. Istisnolarni rasmiy ro‘yxatdan tekshiring.</div>
     <p class="wada-source"><a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer" data-uz="WADA rasmiy ro‘yxati ↗" data-ru="Официальный список WADA ↗">WADA rasmiy ro‘yxati ↗</a> · <a href="https://www.wada-ama.org/en/athletes-support-personnel/therapeutic-use-exemptions-tues" target="_blank" rel="noopener noreferrer" data-uz="Terapevtik istisno (TUE) ↗" data-ru="Терапевтическое использование (ТИ) ↗">Terapevtik istisno (TUE) ↗</a></p>
     <div class="search-bar">
-      <input type="text" id="wada-search" placeholder="Modda nomini qidiring (masalan: Testosteron, EPO, Klenbuterol)...">
+      <input type="search" id="wada-search" aria-label="WADA" aria-controls="wada-body" maxlength="2500" enterkeyhint="search" class="ym-disable-keys" autocomplete="off" spellcheck="false" placeholder="Modda nomini qidiring (masalan: Testosteron, EPO, Klenbuterol)...">
       <select id="wada-filter" aria-label="WADA kategoriyasi">
         <option value="all">Barça kategoriyalar</option>
         <option value="S1">S1 Anabolik steroidlar</option>
@@ -436,6 +436,9 @@
         <option value="M1">M1 Qon manipulyatsiyasi</option>
         <option value="M2">M2 Kimyoviy manipulyatsiya</option>
         <option value="M3">M3 Gen dopingi</option>
+        <option value="P1">P1 Beta-blokatorlar</option>
+        <option value="S0">S0 Tasdiqlanmagan</option>
+        <option value="Monitoring">Monitoring</option>
       </select>
     </div>
     <div class="wada-chips-wrap">
@@ -453,6 +456,9 @@
         <button type="button" class="wada-chip" data-cat="M1" data-action="setWadaChip" data-arg0="M1">M1 Qon</button>
         <button type="button" class="wada-chip" data-cat="M2" data-action="setWadaChip" data-arg0="M2">M2 Kimyoviy</button>
         <button type="button" class="wada-chip" data-cat="M3" data-action="setWadaChip" data-arg0="M3">M3 Gen</button>
+        <button type="button" class="wada-chip" data-cat="P1" data-action="setWadaChip" data-arg0="P1">P1 Beta-blokatorlar</button>
+        <button type="button" class="wada-chip" data-cat="S0" data-action="setWadaChip" data-arg0="S0">S0 Tasdiqlanmagan</button>
+        <button type="button" class="wada-chip" data-cat="Monitoring" data-action="setWadaChip" data-arg0="Monitoring">Monitoring</button>
       </div>
     </div>
     <div class="wada-meta-bar">
@@ -462,7 +468,7 @@
     <div class="wada-table-wrap" id="wada-table-wrap">
       <table class="wada-table" id="wada-table">
         <thead><tr><th>Kat.</th><th>Modda nomi</th><th>Misollar</th><th>Ta’siri</th><th>Xavf darajasi</th></tr></thead>
-        <tbody id="wada-body"></tbody>
+        <tbody id="wada-body" aria-live="polite" class="ym-hide-content"></tbody>
       </table>
     </div>
   </div>
@@ -1342,9 +1348,9 @@
 
 <dialog id="competition-plan" aria-labelledby="plan-title" class="ym-hide-content ym-disable-clickmap ym-disable-submit ym-disable-tracklink"></dialog>
 <button id="scrollTop" title="Yuqoriga" aria-label="Yuqoriga" data-action="top">⬆</button>
-<script src="js/data.js?v=lite1" integrity="sha384-vbKs2L30yTim4W+L54AcN+jcNSsewcvD7Hh8cHJ/ovcWPh4iSQBDoRiJuwhGwlLs" defer></script>
-<script src="js/app.js?v=lite1" integrity="sha384-8idk/WfmfVxr8TXdiKycl03uhWfViH4FjwfcUzekSdZ3juvJpIrOstYB1ZReGh8S" defer></script>
-<script src="js/drug-lookup.js?v=lite1" integrity="sha384-yGZANw6KI12XRDhl3l0wYigAIOXK639WxodXivF5hcZktiKHsAgCKu7xpM/HixRX" defer></script>
-<script src="js/search.js?v=lite1" integrity="sha384-bnZx2Rj8L9sTuEH+p9UFjkRP8PFjFKT3RSyjsX7zvkD848Sdq6fdR+A5cYVSpYM/" defer></script>
+<script src="js/data.js?v=shared1" integrity="sha384-gjeBW4N0L9QT8/1RSi1kuwaLVxKiuE7VgrWe9lUyJ5EAQH/xODzNSu0ARALQNV//" defer></script>
+<script src="js/app.js?v=shared1" integrity="sha384-dBf0GyPjwXYm0veNeuepd8uCaE8Wtcg5bFU7B1f1mYjuyJqcx+CHhlpzcKrYsozh" defer></script>
+<script src="js/drug-lookup.js?v=shared1" integrity="sha384-gdADML/uLUTrnFjBFIcZ+2YuNvag97MBq1RqKr3PJdQVk83FZfoQ39hsztJEPXVq" defer></script>
+<script src="js/search.js?v=shared1" integrity="sha384-/Zk6/JX2LYWJq3PN/dIsaO9bAAXWe1G2yam7gEMX3MetefRBtnb4osTC3P2h7zrT" defer></script>
 </body>
 </html>

@@ -1376,7 +1376,7 @@ html.nx #checker-sec .nxr-links a{display:inline-flex;align-items:center;min-hei
   html.nx .nx-ai-field,html.nx #drug-input{min-width:150px;flex:1 0 auto!important}
   html.nx #checker-ai>div:first-child>button,html.nx #checker-db>div:first-child>button{flex:1 0 auto;min-height:44px}
   html.nx .nx-fab{transition:opacity .15s}
-  html.nx body:has(#checker-sec input:focus) .nx-fab,html.nx body:has(.modal-overlay.open) .nx-fab{visibility:hidden}
+  html.nx body:has(#checker-sec input:focus,#wada-search:focus) .nx-fab,html.nx body:has(.modal-overlay.open) .nx-fab{visibility:hidden}
   html.nx .modal-overlay:not(.open){backdrop-filter:none!important}
   html.nx #checker-sec .nxr-foot,html.nx #checker-sec .nxr-sum{flex-wrap:wrap}
 }
@@ -1536,3 +1536,13 @@ html.dark #competition-plan{
   #plan-caption{font-size:13px}
   #competition-plan #plan-jump{font-size:12px;padding:5px 7px}
 }
+
+/* Reuse the checker result in the existing WADA table on light and dark surfaces. */
+#wada-table:has(.wada-answer){table-layout:fixed}
+#wada-table .wada-answer{padding:0;border:0;background:transparent;overflow-wrap:anywhere}
+#wada-table .wada-answer .nxr-wrap{margin-top:0}
+#wada-table .wada-answer .nxr-chip{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+html.nx:not(.dark) .wada-answer :is(.nxr-foot,.nxr-foot span,.nxr-q,.nxr-others small){color:#284969;text-shadow:none}
+html.nx.dark .wada-answer :is(.nxr-st,.nxr-links a){color:#b7e5ff}
+html.nx:not(.dark) #checker-sec .wada-table-wrap{background:#fff;border-radius:10px}
+#checker-sec .wada-table td{overflow-wrap:anywhere}

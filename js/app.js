@@ -119,57 +119,46 @@ function _normUz(s){
     .replace(/[ʻʼ’‘`´']/g,'');
 }
 
-function renderWada(d){
-  const t=document.getElementById('wada-body');
-  if(!t)return;
-  const countEl = document.getElementById('wada-count');
-  if(countEl){
-    countEl.textContent = d.length ? (d.length + (window.CUR_LANG==='ru' ? ' групп и примеров' : ' ta guruh va misol')) : (window.CUR_LANG==='ru' ? '0 примеров' : '0 ta misol');
-  }
-  if(!d.length){
-    t.innerHTML='<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--muted)">🔍 '+(window.CUR_LANG==='ru'?'Не найдено — попробуйте другой запрос':'Topilmadi — boshqa qidiruv so\x27zini sinab ko\x27ring')+'</td></tr>';
+function renderWada(rows,answer){
+  const table=document.getElementById('wada-table');
+  const body=document.getElementById('wada-body');
+  const count=document.getElementById('wada-count');
+  const ru=window.CUR_LANG==='ru';
+  table.tHead.hidden=Boolean(answer);
+  if(answer){
+    count.textContent=ru?'Проверка препарата':'Dori tekshiruvi';
+    body.innerHTML='<tr><td class="wada-answer" colspan="5">'+answer.html+'</td></tr>';
     return;
   }
-  t.innerHTML=d.map(i=>`<tr class="wada-row" data-cat="${escapeHTML(i.cat)}">
-    <td class="wada-col-cat" data-label="Kat."><span class="${i.cat[0]==='S'?'badge-s':'badge-m'}">${escapeHTML(i.cat)}</span></td>
-    <td class="wada-col-name" data-label="Modda nomi"><strong>${escapeHTML(i.name)}</strong></td>
-    <td class="wada-col-ex" data-label="Misollar"><span class="wada-mob-lbl">🧪 Misollar: </span>${escapeHTML(i.ex)}</td>
-    <td class="wada-col-eff" data-label="Ta’siri"><span class="wada-mob-lbl">⚡ Ta’siri: </span>${escapeHTML(i.eff)}</td>
-    <td class="wada-col-risk" data-label="Xavf darajasi"><span class="${i.risk==='Oliy'?'badge-s':'badge-m'}">${escapeHTML(i.risk)}</span></td>
-  </tr>`).join('');
+  table.tHead.innerHTML=wadaHead(ru);
+  count.textContent=rows.length+(ru?' групп и примеров':' ta guruh va misol');
+  body.innerHTML=wadaRows(rows,ru,escapeHTML);
 }
 
+// A selected category browses examples. A new query searches every category,
+// so an old filter can never hide a warning or one ingredient of a combination.
 function filterWada(){
-  const searchInput = document.getElementById('wada-search');
-  const filterSelect = document.getElementById('wada-filter');
-  const q=_normUz((searchInput ? searchInput.value : '').trim());
-  const f=filterSelect ? filterSelect.value : 'all';
-  let r=wadaData;
-  if(f!=='all')r=r.filter(i=>i.cat===f);
-  if(q)r=r.filter(i=>_normUz(i.name).includes(q)||_normUz(i.ex).includes(q)||_normUz(i.eff).includes(q)||_normUz(i.cat).includes(q));
-  renderWada(r);
+  const query=document.getElementById('wada-search').value.trim();
+  const category=document.getElementById('wada-filter').value;
+  if(query && window.NXSearch){
+    if(category!=='all')syncWadaFilter('all');
+    const answer=window.NXSearch.run(query);
+    if(answer.groups)return renderWada(answer.groups);
+    if(answer.html)return renderWada([],answer);
+  }
+  renderWada(category==='all'?wadaData:wadaData.filter(row=>row.cat===category));
 }
-
-function setWadaChip(cat, btn){
-  const select = document.getElementById('wada-filter');
-  if(select) select.value = cat;
-  document.querySelectorAll('.wada-chip').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+function syncWadaFilter(cat){
+  document.getElementById('wada-filter').value=cat;
+  document.querySelectorAll('.wada-chip').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+}
+function setWadaChip(cat){
+  document.getElementById('wada-search').value='';
+  syncWadaFilter(cat);
   filterWada();
 }
-window.setWadaChip = setWadaChip;
-
-// Sync select dropdown with chips
-const wSelect = document.getElementById('wada-filter');
-if (wSelect) {
-  wSelect.addEventListener('change', function(){
-    const v = this.value;
-    document.querySelectorAll('.wada-chip').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-cat') === v);
-    });
-  });
-}
-
+window.setWadaChip=setWadaChip;
+document.getElementById('wada-filter').addEventListener('change',e=>setWadaChip(e.target.value));
 renderWada(wadaData);
 
 function buildAlpha(){
@@ -2080,7 +2069,6 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   for (const [id,fn] of [['wada-search',filterWada],['faq-search',filterFaq],['gloss-search',filterGloss]]) {
     document.getElementById(id)?.addEventListener('input',fn);
   }
-  document.getElementById('wada-filter')?.addEventListener('change',filterWada);
   // Only a page-view pixel, after opt-in. No tracker script, session replay or link tracking.
   const metrics=document.getElementById('page-metrics');
   function countVisit() {
@@ -2096,7 +2084,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   });
   countVisit();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=lite1')
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=shared1')
       .catch(() => console.warn('Offline cache unavailable.')), {once:true});
   }
 })();

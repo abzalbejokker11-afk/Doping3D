@@ -44,7 +44,8 @@ function variantPicker(variants,ru){
     '</div><div class="nxr-chips">'+buttons.join('')+'</div></div>';
 }
 function listSection(src,cls,name){
-  const page={S3:9,S4:name==='Meldoniy'?11:null,S5:12,'M2.2':13,S6:['Amfetamin','Modafinil'].includes(name)?15:16,S7:17,S9:19,P1:20}[cls];
+  const page={S1:['Boldenon','Epitestosteron','Turinabol'].includes(name)?5:6,
+    S2:['Somatropin','IGF-1','MGF'].includes(name)?8:7,S3:9,S4:['Meldoniy','Insulin','Trimetazidin','Kardarin'].includes(name)?11:10,S5:12,'M2.2':13,S6:['Amfetamin','Modafinil','Dekstroamfetamin'].includes(name)?15:16,S7:17,S8:18,S9:19,P1:20}[cls];
   return page?src+'#page='+page:src;
 }
 function productCard(p,ru,src,year){
@@ -170,14 +171,43 @@ function one(q){
 function splitQ(q){
   return window.DrugLookup.dosageText(q).split(/[,;+\n]+|\s(?:va|и|and|&)\s/i).map(function(s){return s.trim();}).filter(Boolean);
 }
+// Explicit WADA codes and group names use the same educational rows in all fields.
+// No substring in a table row is sufficient to assign a status to a medicine.
+function wadaGroups(q){
+  if(typeof wadaData==='undefined' || !q || q.length>120)return null;
+  const code=q.toUpperCase().replace(/^WADA\s+/,'').replace(/^Р(?=1$)/,'P')
+    .replace(/^С(?=\d$)/,'S').replace(/^М(?=[123]$)/,'M');
+  if(/^(?:S[0-9]|P1|M[1-3]|MONITORING|МОНИТОРИНГ)$/.test(code)){
+    const cat=code==='МОНИТОРИНГ'?'MONITORING':code;
+    return wadaData.filter(row=>row.cat.toUpperCase()===cat);
+  }
+  if(q.length<4 || /[+,;\n&]/.test(q) || window.DrugLookup.isExact(q))return null;
+  const norm=s=>flat(s.toLowerCase().replace(/ö/g,'o').replace(/ş/g,'sh').replace(/ç/g,'ch').replace(/ğ/g,'g'));
+  const key=norm(q);
+  if(key.length<4)return null;
+  const rows=wadaData.filter(row=>{
+    const terms=[row.name,row.ru[0]];
+    if(row.cat.startsWith('M'))terms.push(row.ex,row.ru[1]);
+    return terms.some(s=>norm(s).includes(key));
+  });
+  return rows.length?rows:null;
+}
 function run(q){
+  q=q.trim();
+  const groups=wadaGroups(q);
+  if(groups?.length && window.DrugLookup.sources[window.DrugLookup.year()]){
+    const ru=isRu();
+    const html='<div class="wada-table-wrap"><table class="wada-table"><thead>'+wadaHead(ru)+
+      '</thead><tbody>'+wadaRows(groups,ru,esc)+'</tbody></table></div>';
+    return {html,groups,nf:false,tops:[]};
+  }
   var t0=(window.performance&&performance.now)?performance.now():Date.now(),t=T();
   if(q.length>2500)return {html:'<div class="nxr-warnbox">'+esc(isRu()?'Сократите запрос.':'So‘rovni qisqartiring.')+'</div>',nf:true,tops:[]};
   const fullName=window.DrugLookup.isExact(q);
   if(!fullName && /(^\s*[+&]|[+&]\s*$|[+&]\s*[+&])/.test(window.DrugLookup.dosageText(q))){
     return {html:'<div class="nxr-warnbox">'+esc(isRu()?'Введите все действующие вещества.':'Barcha faol moddalarni to‘liq kiriting.')+'</div>',nf:true,tops:[]};
   }
-  var parts=fullName?[q]:splitQ(q);if(!parts.length)return {html:'',nf:false,tops:[]};
+  var parts=fullName?[q]:splitQ(q);if(!parts.length)return {html:q?'<div class="nxr-warnbox">'+esc(isRu()?'Введите название препарата.':'Dori nomini kiriting.')+'</div>':'',nf:!!q,tops:[]};
   if(parts.length>50)return {html:'<div class="nxr-warnbox">'+esc(isRu()?'Проверяйте не более 50 веществ за раз.':'Bir vaqtda 50 tagacha moddani tekshiring.')+'</div>',nf:true,tops:[]};
   var multi=parts.length>1,res=parts.map(function(p){return {q:p,o:one(p)};});
   var html='<div class="nxr-wrap">';
@@ -248,7 +278,9 @@ var lt=null;
 window.aiLiveSuggest=function(){
   var inp=$('#ai-drug-input');if(!inp)return;var v=inp.value;
   var result=$('#ai-result');if(result)result.innerHTML='';
-  clearTimeout(lt);showSug(v);
+  clearTimeout(lt);
+  if(wadaGroups(v.trim())){window.aiCheckDrug();return;}
+  showSug(v);
   if(window.DrugLookup.isExact(v)||window.DrugLookup.splitStrength(v)){hideSug();window.aiCheckDrug();return;}
   if(v.trim().length>=4)lt=setTimeout(function(){var q=inp.value.trim();if(q.length>=4){hideSug();var o=run(q);$('#ai-result').innerHTML=o.html;}},240);
   else if(!v.trim())$('#ai-result').innerHTML='';
@@ -273,13 +305,22 @@ function init(){
     clearTimeout(lt);hideSug();
     for(const id of ['ai-drug-input','drug-input'])D.getElementById(id).value='';
     for(const id of ['ai-result','drug-results'])D.getElementById(id).replaceChildren();
+    window.setWadaChip('all');
   });
   D.addEventListener('drug-lookup-ready',function(){
     var ai=$('#ai-drug-input'), ar=$('#ai-result'), di=$('#drug-input'), dr=$('#drug-results');
     if(ai&&ai.value.trim()&&ar&&ar.innerHTML)ar.innerHTML=run(ai.value.trim()).html;
     if(ai&&D.activeElement===ai&&ai.value.trim()&&!ar?.innerHTML)showSug(ai.value);
     if(di&&di.value.trim()&&dr&&dr.innerHTML)window.checkDrug();
+    if($('#wada-search')?.value.trim())window.filterWada();
   });
+  const wada=$('#wada-search');
+  if(wada){
+    wada.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){e.preventDefault();window.filterWada();}
+    });
+    if(wada.value.trim())window.filterWada();
+  }
   var inp=$('#ai-drug-input');
   if(inp){
     inp.addEventListener('focus',window.DrugLookup.warm);
@@ -305,19 +346,22 @@ function init(){
     var q=c.getAttribute('data-q');if(!q)return;
     const part=c.closest('.nxr-part');
     const label=part?.querySelector('.nxr-q');
-    const current=c.closest('#drug-results')?$('#drug-input'):$('#ai-drug-input');
+    const inWada=!!c.closest('#wada-body'), inDb=!!c.closest('#drug-results');
+    const current=inWada?wada:inDb?$('#drug-input'):$('#ai-drug-input');
     if(label&&current){
       const pieces=splitQ(current.value);
       const ix=Array.from(part.parentElement.children).filter(el=>el.classList.contains('nxr-part')).indexOf(part);
       if(ix<0)return;
       pieces[ix]=q;q=pieces.join(' + ');
     }
-    var inDb=c.closest&&c.closest('#drug-results');
-    if(inDb&&$('#drug-input')){$('#drug-input').value=q;window.checkDrug();}
-    else{var i2=$('#ai-drug-input');if(i2){i2.value=q;window.aiCheckDrug();}}
+    if(!current)return;
+    current.value=q;
+    if(inWada)window.filterWada();
+    else if(inDb)window.checkDrug();
+    else window.aiCheckDrug();
   });
 }
-window.NXSearch={search:search,run:run,suggest:suggest,flat:flat,size:function(){return window.DrugLookup.size();},version:'2.2'};
+window.NXSearch={search:search,run:run,suggest:suggest,flat:flat,size:function(){return window.DrugLookup.size();},version:'2.3'};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 
 window.NXSearch.refreshLang = function(){ try{ var ai=$('#ai-drug-input'), ar=$('#ai-result'); if(ai&&ai.value.trim()&&ar&&ar.innerHTML) window.aiCheckDrug(); var di=$('#drug-input'), dr=$('#drug-results'); if(di&&di.value.trim()&&dr&&dr.innerHTML) window.checkDrug(); }catch(e){} };
