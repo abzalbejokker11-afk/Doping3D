@@ -6,9 +6,10 @@ Sayt oddiy HTML, CSS va JavaScript fayllaridan ishlaydi. Kodni o‘zgartirganda 
 node tools/test-drug-search.cjs
 node tools/refresh-integrity.cjs
 node tools/refresh-integrity.cjs --check
+node tools/test-release.cjs
 ```
 
-Ikkinchi buyruq mahalliy skriptlar va mavzu sozlamasi uchun nazorat qiymatlarini `index.html` ichida yangilaydi. Yangilangan sahifa va skriptlarni birga chiqaring. GitHub Pages fayllari uchun LF satr yakunlarini saqlang. Skript, CSS yoki ma’lumotlar yangilanganda `sw.js` ichidagi kesh nomini va tegishli fayl manzillaridagi versiyani birga o‘zgartiring.
+O‘zgargan fayl manzillaridagi versiyalarni sahifa, skript va `sw.js` ichida moslang. Ikkinchi buyruq dori kataloglari va dars matnlari, skriptlar, CSS, sahifa va oflayn nusxa uchun nazorat qiymatlarini yangilaydi. Kesh nomi avtomatik belgilanadi. Keyingi ikki buyruq fayllarni o‘zgartirmasdan tekshiradi. O‘zgargan fayllarni birga chiqaring va LF satr yakunlarini saqlang.
 
 ## Dori tekshiruvi
 
@@ -17,6 +18,8 @@ RxNorm nomlarni topishga yordam beradi. `tools/build-rxnorm-index.ps1` PowerShel
 Yil almashishidan oldin [WADA ro‘yxati](https://www.wada-ama.org/en/prohibited-list) bilan qoidalarni bandma-band tekshiring. Har yilga tegishli farqlar bo‘lsa, ularni amal qilish davri bo‘yicha ajrating. Mavjud qidiruv faqat tanlangan misollarni qamraydi. Yangi yil uchun faqat havola qo‘shish yetarli emas. Mutaxassis tasdig‘idan so‘ng jadval, o‘quv matni, test va qidiruv natijasini ikkala tilda tekshiring.
 
 ## Maxfiylik sinovi
+
+Chrome bilan `node tools/test-browser-privacy.cjs` orqali orqaga qaytishda qidiruv maydonlari tozalanishini, natijalarni o‘chirish, tashqi so‘rovlar va dars matnlarining oflayn ishlashini tekshiring.
 
 - Misol sifatida xayoliy ism ishlating. Haqiqiy xabar jo‘natmaslik uchun sinovda tashqi xizmatlarni mahalliy javob bilan almashtiring.
 - Rozilik berilmasa, yangi test natijasi ismsiz saqlanishini va Telegram so‘rovi ketmasligini tekshiring.
@@ -48,7 +51,7 @@ Avtomatik sinov uchun Chrome va `playwright-core` kerak. Loyiha ildizida mahalli
 
 ## Sahifani bosqichma-bosqich yuklash va dozali qidiruv
 
-Test savollari (`js/quiz.js`) va reja oynasi (`js/competition.js`) foydalanuvchi tegishli bo‘limni ochganda yuklanadi. Har birini oflayn ishlatish uchun avval internet bilan ochish kerak. Ularni o‘zgartirganda `js/app.js` va `sw.js` dagi fayl versiyalarini, kesh nomini va sahifadagi tegishli versiyalarni birga yangilang. `node tools/refresh-integrity.cjs` sahifa va kech yuklanadigan skriptlarning nazorat qiymatlarini yangilaydi.
+Test savollari (`js/quiz.js`) va reja oynasi (`js/competition.js`) foydalanuvchi tegishli bo‘limni ochganda yuklanadi. Har birini oflayn ishlatish uchun avval internet bilan ochish kerak. Ularni o‘zgartirganda `js/app.js` va `sw.js` dagi fayl versiyalarini va sahifadagi tegishli versiyalarni birga yangilang. `node tools/refresh-integrity.cjs` sahifa va kech yuklanadigan skriptlarning nazorat qiymatlarini yangilaydi.
 
 Avval qadoqdagi to‘liq nom va konsentratsiya tekshiriladi. Aniq qadoq topilmasa, qidiruv faqat tanilgan miqdor va o‘lchov birligini nomdan ajratadi. Foydalanuvchi kiritgan miqdor tasdiqlangan mahsulot yoki foydalanish uchun ruxsat hisoblanmaydi. Boshqa kuchdagi mahsulot avtomatik tanlanmaydi. WADA qoidalari mavjud bazadan olinadi.
 
