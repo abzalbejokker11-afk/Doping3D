@@ -102,7 +102,7 @@ nav a.active{background:var(--blue-light);color:var(--blue);font-weight:700}
 /* HERO */
 /* HERO BANNER (RASM FONDA, YOZUVLAR TEPADA) */
 .hero{background:transparent!important;padding:16px 24px 10px!important;margin-top:0!important;border-bottom:none!important;min-height:0!important;position:relative;overflow:visible}
-.hero-bg-banner{max-width:1320px;margin:0 auto 14px;border-radius:24px;overflow:hidden;position:relative;background-color:#ffffff;background-image:linear-gradient(90deg,#ffffff 0%,#edf6fd 42%,rgba(237,246,253,0) 65%),url('../assets/img/hero-banner.jpg?v=20261114_v24');background-repeat:no-repeat;background-position:right center;background-size:auto 100%;border:1px solid rgba(37,99,235,.18);box-shadow:0 16px 44px -14px rgba(15,45,95,.18);min-height:390px;display:flex;align-items:center;padding:32px 38px;transition:box-shadow .3s}
+.hero-bg-banner{max-width:1320px;margin:0 auto 14px;border-radius:24px;overflow:hidden;position:relative;background-color:#ffffff;background-image:linear-gradient(90deg,#ffffff 0%,#edf6fd 42%,rgba(237,246,253,0) 65%),url('../assets/img/hero-banner.webp');background-repeat:no-repeat;background-position:right center;background-size:auto 100%;border:1px solid rgba(37,99,235,.18);box-shadow:0 16px 44px -14px rgba(15,45,95,.18);min-height:390px;display:flex;align-items:center;padding:32px 38px;transition:box-shadow .3s}
 .hero-bg-banner:hover{box-shadow:0 22px 52px -16px rgba(15,45,95,.24)}
 .hero-glass-box{max-width:490px;background:transparent;border:none;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:12px;z-index:2}
 .hero-glass-box h1{font-family:'Space Grotesk','Inter','Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif!important;font-size:clamp(25px,2.8vw,38px)!important;font-weight:900!important;color:#0b2244!important;margin:0!important;line-height:1.15!important;letter-spacing:-0.5px!important}
@@ -1165,7 +1165,7 @@ html.nx.dark header nav a[data-arg0="checker-sec"]{color:#e0e7ff!important;backg
 html.nx.dark #theme-btn,html.nx.dark #sound-btn{border-color:rgba(148,163,184,.35)!important;color:#f1f5f9;background:rgba(15,27,56,.85)!important}
 html.nx.dark .mobile-nav{background:#0b1734;border-color:rgba(56,189,248,.28)}
 html.nx.dark .mobile-nav a{color:#e2e8f0;border-color:rgba(148,163,184,.18)}
-html.nx.dark .hero-bg-banner{background-color:#0b1834!important;background-image:linear-gradient(90deg,#0b1834 0%,rgba(11,24,52,0.96) 40%,rgba(11,24,52,0.3) 70%),url('../assets/img/hero-banner.jpg?v=20261114_v24')!important;border-color:rgba(56,189,248,.3)!important;box-shadow:0 16px 44px -14px rgba(0,0,0,.6)!important}
+html.nx.dark .hero-bg-banner{background-color:#0b1834!important;background-image:linear-gradient(90deg,#0b1834 0%,rgba(11,24,52,0.96) 40%,rgba(11,24,52,0.3) 70%),url('../assets/img/hero-banner.webp')!important;border-color:rgba(56,189,248,.3)!important;box-shadow:0 16px 44px -14px rgba(0,0,0,.6)!important}
 html.nx.dark .hero-glass-box{background:transparent!important;border:none!important;box-shadow:none!important}
 @media(max-width:900px){html.nx.dark .hero-glass-box{background:rgba(11,24,52,0.92)!important;border:1px solid rgba(56,189,248,.35)!important;box-shadow:0 16px 40px -10px rgba(0,0,0,.65)!important}}
 html.nx.dark .hero-glass-box h1,html.nx.dark .hero h1{color:#f8fafc!important}

@@ -98,6 +98,7 @@ function switchTab(modal,tab) {
     b.setAttribute('aria-pressed',String(b.dataset.arg1===tab));
   });
   body.scrollTop=0;
+  if(tab==='test')loadFeature('quiz').catch(()=>{});
 }
 
 function toggleFaq(head){head.parentElement.classList.toggle('open')}
@@ -231,6 +232,14 @@ async function startQuiz(role) {
     return;
   }
   document.getElementById(role+'-ism').style.borderColor='';
+
+  const button=document.querySelector('#'+role+'-reg [data-action="startQuiz"]');
+  if(button.disabled)return;
+  button.disabled=true;
+  try { await loadFeature('quiz'); }
+  catch { featureUnavailable(); return; }
+  finally { button.disabled=false; }
+  if(!button.closest('.modal-overlay.open') || !button.closest('.tab-panel.active'))return;
 
   userInfo[role] = {
     ism,
@@ -2087,7 +2096,123 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
   });
   countVisit();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=plan1')
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=lite1')
       .catch(() => console.warn('Offline cache unavailable.')), {once:true});
   }
+})();
+
+// Only these two versioned scripts can be requested. Their digests are built into the page.
+const loadFeature = (() => {
+  const pending=new Map();
+  return function(name) {
+    if (pending.has(name)) return pending.get(name);
+    const src={quiz:'./js/quiz.js?v=lite1',competition:'./js/competition.js?v=lite1'}[name];
+    const integrity=document.querySelector('meta[name="integrity-'+name+'"]')?.content;
+    if (!src || !integrity) return Promise.reject(new Error('Missing asset integrity'));
+    const ready=new Promise((resolve,reject)=>{
+      const tag=document.createElement('script');
+      tag.integrity=integrity;
+      tag.src=src;
+      tag.onload=()=>{
+        // First visit via a deep link can precede installation of the offline worker.
+        const sw=navigator.serviceWorker;
+        if(sw && !sw.controller)sw.ready.then(reg=>reg.active?.postMessage({cacheFeature:name})).catch(()=>{});
+        resolve();
+      };
+      tag.onerror=()=>{
+        pending.delete(name);
+        tag.remove();
+        reject(new Error('Feature unavailable'));
+      };
+      document.head.append(tag);
+    });
+    pending.set(name,ready);
+    return ready;
+  };
+})();
+function featureUnavailable() {
+  alert(window.CUR_LANG==='ru'?'Раздел не загрузился. Проверьте подключение и попробуйте ещё раз.':
+    'Bo‘lim yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.');
+}
+
+// The saved date badge stays available without loading the planner or quiz bank.
+const planCalendar = (() => {
+  const key = 'doping.competition.v1';
+  const t = (uz, ru) => window.CUR_LANG === 'ru' ? ru : uz;
+  const day = 86400000;
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = date => [date.getFullYear(), pad(date.getMonth()+1), pad(date.getDate())].join('-');
+  const stamp = date => Date.parse(date + 'T00:00:00Z');
+  function dateState(now, plan) {
+    if (!plan.date) return {mode:'empty'};
+    // Compare calendar dates independently of DST. Only use elapsed time for a timed start.
+    const days=(stamp(plan.date)-stamp(ymd(now)))/day;
+    if (!plan.time) return {mode:days>0?'days':days===0?'today':'past',days};
+    const start=new Date(plan.date+'T'+plan.time+':00');
+    if (ymd(start)!==plan.date || pad(start.getHours())+':'+pad(start.getMinutes())!==plan.time) return {mode:'invalid'};
+    const seconds=Math.ceil((start-now)/1000);
+    return {mode:seconds>0?'timed':'started',days,seconds};
+  }
+  function dayLabel(n) {
+    const ru=n%10===1 && n%100!==11?'день':n%10>=2 && n%10<=4 && (n%100<12||n%100>14)?'дня':'дней';
+    return n+' '+t('kun',ru);
+  }
+  function heading(state) {
+    switch(state.mode){
+      case 'empty': return t('Sanani tanlang','Выберите дату');
+      case 'past': return t('Sana o‘tgan','Дата прошла');
+      case 'today': return t('Musobaqa bugun','Соревнование сегодня');
+      case 'started': return t('Start vaqti o‘tdi','Время старта прошло');
+      case 'invalid': return t('Vaqtni tekshiring','Проверьте время');
+      default: return state.days ? dayLabel(state.days) : t('Bugun','Сегодня');
+    }
+  }
+  function badges(plan) {
+    if (!plan) {
+      try { plan=JSON.parse(localStorage.getItem(key)); } catch {}
+    }
+    const valid=plan && typeof plan.date==='string' && /^\d{4}-\d\d-\d\d$/.test(plan.date) && Number.isFinite(stamp(plan.date));
+    const value=valid ? heading(dateState(new Date(),plan)) : '';
+    document.querySelectorAll('.plan-badge').forEach(el=>{
+      if(el.textContent!==value)el.textContent=value;
+    });
+  }
+  const refresh=()=>badges();
+  window.addEventListener('storage',e=>{if(e.key===key || e.key===null)refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(refresh).observe(document.getElementById('modal-sportchi'),{attributes:true,attributeFilter:['class']});
+  refresh();
+  return {key, t, day, pad, ymd, stamp, heading, dateState, badges};
+})();
+
+(() => {
+  const dialog=document.getElementById('competition-plan');
+  let opening=false;
+  async function syncLocation() {
+    if(location.hash!=='#musobaqa'){
+      if(dialog.open)dialog.close();
+      return;
+    }
+    if(opening||dialog.open)return;
+    opening=true;
+    try {
+      await loadFeature('competition');
+      if(location.hash==='#musobaqa')window.openCompetitionPlan();
+    } catch {
+      if(location.hash==='#musobaqa'){
+        history.replaceState(history.state,'',location.pathname+location.search);
+        featureUnavailable();
+      }
+    } finally { opening=false; }
+  }
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a.plan-link');
+    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(location.hash!=='#musobaqa')history.pushState(null,'','#musobaqa');
+    syncLocation();
+  });
+  window.addEventListener('hashchange',syncLocation);
+  document.addEventListener('DOMContentLoaded',syncLocation);
 })();

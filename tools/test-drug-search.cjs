@@ -52,6 +52,48 @@ vm.runInContext(read('search.js'), context);
   assert.match(run('Kardarin'), /S4/);
   assert.match(run('Insulin'), /S4/);
   assert.match(run('Terbutalin'), /S3/);
+  // A recognized amount must not choose a different product, route or strength.
+  for(const [text,cls] of [
+    ['Furosemid 40 mg','S5'],['Фуросемид 40мг','S5'],['Furosemide40MG','S5'],
+    ['Tramadol 50 mg','S7'],['Трамадол 50 мг','S7'],['Tramadol 0,05 g','S7'],
+    ['Salbutamol 100 mkg','S3'],['Salbutamol 100mcg','S3'],['Salbutamol 100 µg','S3'],
+    ['Сальбутамол 100 мкг/доза','S3'],['Deksametazon 2 mg/ml','S9'],['Dexamethasone 2 mg/5 ml','S9'],
+    ['Bisoprolol 2,5 mg','P1'],['Meldoniy 500 mg','S4']
+  ]){
+    assert.equal(lookup.find(text).exactRule?.cls,cls,text);
+    assert.equal(lookup.find(text).exactProduct,null,text);
+    assert.ok(run(text).includes('WADA 2026 · '+cls),text);
+    assert.match(run(text),/Siz kiritgan miqdor/,text);
+  }
+  assert.match(run('Furosemid 40 mg'),/40 mg/);
+  assert.doesNotMatch(run('Furosemid 40 mg'),/Jurabek|10 mg|nxr-chip/);
+  assert.equal(context.NXSearch.suggest('Furosemid 40 mg').length,0);
+  assert.match(run('Furosemid 10 mg/ml'),/Jurabek/);
+  assert.doesNotMatch(run('Furosemid 40 m'),/Jurabek/);
+  assert.match(run('Mildronat 500 mg'),/#page=11/);
+  assert.match(run('Mildronat 500 mg'),/S4/);
+  assert.match(run('Mildronat 500 mg'),/Doza va dori shakli tasdiqlanmagan/);
+  assert.match(run('Salbutamol 100 mkg'),/Cheklov shartlarga/);
+  assert.match(run('Ibuprofen 400 mg'),/RxNorm/);
+  assert.doesNotMatch(run('Ibuprofen 400 mg'),/Har doim taqiqlangan/);
+  assert.match(run('Furosemid 40 mg + Salbutamol 100 mkg'),/qo‘shimcha qoidalari/);
+  assert.match(run('Tramadol 50 mg, Furosemid 40 mg'),/1 Musobaqada taqiqlangan/);
+  assert.match(run('Furosemid 40mg + Unknown 1mg'),/1 Tasdiqlanmagan/);
+  assert.match(run('Furosemidd 40 mg'),/data-q="Furosemid 40 mg"/);
+  for(const text of ['Furosemid D 40 mg','Furosemid TD 40 mg','Furosemidd 40 mg',
+    'Furosemid 40','Furosemid 40 mg D','Furosemid 40 mg + 5 mg','Furosemid 40/5 mg',
+    'Furosemid 40.5.5 mg','Furosemid 40 mg/ml/5','Furosemid 40 mg test',
+    'Mildronat Plus 500 mg','Niperten 99 mg','Torassa 40 mg','Lorista H 50 mg']){
+    assert.equal(lookup.find(text).exactRule,null,text);
+    assert.doesNotMatch(run(text),/Har doim taqiqlangan|Ishlab chiqaruvchi ko‘rsatgan tarkib|WADA 2026 · S5/,text);
+  }
+  context.CUR_LANG='ru';
+  assert.match(run('Милдронат 500 мг'),/S4/);
+  assert.match(run('Фуросемид 40 мг'),/Запрещено всегда/);
+  assert.doesNotMatch(run('Фуросемид 40 мг'),/10 мг|Jurabek/);
+  assert.match(run('Трамадол 50мг'),/Запрещено в соревновании/);
+  assert.match(run('Сальбутамол 100 мкг'),/Дозировка и форма не подтверждены/);
+  context.CUR_LANG='uz';
   // Every displayed variant must round-trip. A typo or a partial name must not choose a formula.
   const catalogue=JSON.parse(read('local-products.json'));
   const local=catalogue.products.filter(p=>p.checked);
@@ -117,7 +159,9 @@ vm.runInContext(read('search.js'), context);
   lookup.year=()=>2027;
   assert.match(run('Фуросемид'), /WADA 2027/);
   assert.match(run('Лориста Н'), /WADA 2027 · S5/);
+  assert.match(run('Фуросемид 40 мг'),/WADA 2027 · S5/);
   lookup.year=()=>2028;
+  assert.doesNotMatch(run('Фуросемид 40 мг'), /Запрещено всегда|WADA 2027 · S5/);
   assert.doesNotMatch(run('Лориста Н'),/Запрещено всегда|WADA 2027|WADA 2028/);
   assert.match(run('Лориста Н'),/Правила на этот год/);
   assert.doesNotMatch(run('Фуросемид'), /Запрещено всегда/);
@@ -140,6 +184,7 @@ vm.runInContext(read('search.js'), context);
       assert.doesNotMatch(result,/Salbutamol · 1 mg/);
     }
     assert.match(offline.NXSearch.run('Furosemid').html,/S5/);
+    assert.match(offline.NXSearch.run('Furosemid 40 mg').html,/S5/);
   }
   const active=new Set(local.flatMap(p=>p.ingredients));
   const checked=inn=>!!lookup.ingredientRule(inn);
