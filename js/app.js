@@ -2265,3 +2265,75 @@ const planCalendar = (() => {
   window.addEventListener('hashchange',syncLocation);
   document.addEventListener('DOMContentLoaded',syncLocation);
 })();
+
+// Only the photo and caption rotate. Manual navigation keeps the reader in control.
+(()=>{
+ const gallery=document.querySelector('.champ-gallery');
+ if(!gallery)return;
+ const photos=[...gallery.querySelectorAll('img')],dots=[...gallery.querySelectorAll('.champ-dot')];
+ const prev=gallery.querySelector('#champ-prev'),next=gallery.querySelector('#champ-next'),play=gallery.querySelector('#champ-play');
+ const caption=gallery.querySelector('figcaption');
+ const layers=photos.map(()=>{const layer=document.createElement("img");layer.alt="";layer.className="atmosphere";gallery.parentNode.prepend(layer);return layer});
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const sport=[['Dzyudo','Дзюдо'],['2026-yilgi shaxmat bo‘yicha jahon chempioni','Чемпион мира по шахматам 2026 года'],['Boks','Бокс'],['Boks','Бокс']];
+ let position=0,paused=motion.matches,timer,generation=0,visible=true;
+ function render(){
+  const ru=document.documentElement.lang==='ru';
+  const label=(el,uz,rus)=>el.setAttribute('aria-label',ru?rus:uz);
+  gallery.setAttribute('aria-roledescription',ru?'Карусель':'Slayder');
+  label(gallery,'Sportchilar','Спортсмены');
+  label(prev,'Oldingi surat','Предыдущее фото');
+  label(next,'Keyingi surat','Следующее фото');
+  label(play,paused?'Avtomatik almashishni yoqish':'Pauza',paused?'Включить смену фото':'Пауза');
+  play.textContent=paused?'▶':'Ⅱ';
+  caption.setAttribute('aria-live',paused?'polite':'off');
+  caption.querySelector('strong').textContent=photos[position].alt;
+  caption.querySelector('span').textContent=sport[position][Number(ru)];
+  photos.forEach((photo,i)=>{
+   photo.classList.toggle('shown',position===i);
+   if(position===i&&!layers[i].hasAttribute('src'))layers[i].src=photo.src;layers[i].classList.toggle('current',position===i);
+   photo.setAttribute('aria-hidden',String(position!==i));
+   dots[i].setAttribute('aria-current',String(position===i));
+  });
+ }
+ function schedule(){
+  clearTimeout(schedule.warm);
+  if(visible&&!paused&&!document.hidden) schedule.warm=setTimeout(async()=>{const current=photos[position],upcoming=photos[(position+1)%photos.length];try{await current.decode()}catch{return}if(!paused&&visible&&!document.hidden&&!upcoming.hasAttribute("src")){upcoming.fetchPriority="low";upcoming.src=upcoming.dataset.src}},1800);
+  clearTimeout(timer);
+  if(visible&&!paused&&!document.hidden)timer=setTimeout(()=>show(position+1,false),6500);
+ }
+ function pause(){generation++;paused=true;render();schedule();}
+ async function show(index,manual=true){
+  if(manual)pause();
+  const turn=++generation;
+  const target=(index+photos.length)%photos.length;
+  const img=photos[target];
+  if(!img.hasAttribute('src')||img.complete&&!img.naturalWidth)img.src=img.dataset.src||img.src;
+  try{await img.decode();}catch{if(turn===generation)pause();return;}
+  if(turn!==generation)return;
+  position=target;
+  render();schedule();
+ }
+ prev.onclick=()=>show(position-1);
+ next.onclick=()=>show(position+1);
+ dots.forEach((dot,i)=>dot.onclick=()=>show(i));
+ play.onclick=()=>{if(!paused)return pause();paused=false;render();schedule();};
+ gallery.addEventListener('focusin',event=>{
+  if(event.target.matches(':focus-visible')&&!gallery.contains(event.relatedTarget))pause();
+ });
+ gallery.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const target={ArrowLeft:position-1,ArrowRight:position+1,Home:0,End:photos.length-1}[event.key];
+  show(target);
+ });
+ motion.addEventListener('change',()=>{if(motion.matches)pause();});
+ document.addEventListener('visibilitychange',schedule);
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  if(!visible)generation++;
+  schedule();
+ }).observe(gallery);
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ render();schedule();
+})();

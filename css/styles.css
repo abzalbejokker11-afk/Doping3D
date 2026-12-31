@@ -1613,3 +1613,162 @@ html.nx:not(.dark) #checker-sec .wada-table-wrap{background:#fff;border-radius:1
 .parse-box button:disabled{background:#52627a;color:white;cursor:default}
 .parse-answer:not(:empty){margin-top:12px}
 html.nx.dark .parse-box,html.nx.dark .parse-box label{color:#e1eeff}
+
+.champions{--ink:#102851;--accent:#1059cc;--paper:#f4f9ff;--muted-hero:#405779;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.08fr 1fr;align-items:stretch;background:linear-gradient(110deg,var(--paper),#deedff);border:1px solid #7ea7d34d;border-radius:24px;overflow:hidden;color:var(--ink);text-align:left}
+html.dark .champions{--ink:#f6fbff;--accent:#8cceff;--paper:#112142;--muted-hero:#c2d3ed;background:linear-gradient(110deg,var(--paper),#192f53)}
+.champ-copy{align-self:center;padding:clamp(20px,3vw,48px);min-width:0}
+.champ-copy p,.champ-byline p{margin:0}
+.champ-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800}
+html.nx .hero #hero-title{font:850 clamp(34px,4.15vw,60px)/1.04 Inter,Arial,sans-serif!important;letter-spacing:-.048em!important;margin:16px 0!important;text-wrap:balance;color:var(--ink)!important}
+.champ-lead{font-size:clamp(16px,1.45vw,20px);line-height:1.5;color:var(--muted-hero);max-width:46ch}
+.champ-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:23px 0 16px}
+.champ-actions a,.champions .athlete-shortcut{display:inline-flex;justify-content:center;align-items:center;border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:12px;padding:12px 16px;min-height:46px;font:700 14px/1.25 Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.champ-actions #nx-cta2{background:#1059cc;color:white;border-color:#1059cc;box-shadow:0 5px 14px #0d55ad26}
+html.nx .champ-actions .plan-link,.champions .athlete-shortcut{background:none!important;color:var(--accent)!important;padding:6px;border:0;margin:0;font-size:13px;width:auto;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.champ-actions .plan-link svg{display:none}
+.champ-count{font-size:14px;font-weight:700}
+.champions .athlete-shortcut{padding-left:0}
+.champ-gallery{margin:0;position:relative;min-width:0;min-height:360px;background:#101d31;overflow:hidden;color:#fff}
+.champ-stage,.champ-stage img{position:absolute;inset:0;width:100%;height:100%}
+.champ-stage img{opacity:0;object-fit:cover;object-position:50% 32%;transition:opacity .55s ease}
+.champ-stage img.shown{opacity:1}
+.champ-stage img:last-of-type{object-position:50% 8%}
+.champ-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,#050f23e6 96%)}
+.champ-gallery figcaption{position:absolute;z-index:1;bottom:63px;left:6%;right:4%;display:grid;gap:3px;text-shadow:0 1px 5px #000;color:white;font-size:14px}
+.champ-gallery figcaption strong{font-size:clamp(18px,2vw,28px);line-height:1.2}
+.champ-controls{display:flex;align-items:center;position:absolute;bottom:8px;left:5%;right:5%;z-index:2}
+.champ-controls button{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #ffffff6b;border-radius:50%;font:700 21px/1 Arial;color:white;background:#091932a6;cursor:pointer}
+.champ-controls .champ-dot{border:0;background:transparent;width:44px}
+.champ-dot:before{content:"";height:9px;width:9px;background:#cbd5e1;border-radius:20px}
+.champ-dot[aria-current=true]:before{width:25px;background:#fff}
+#champ-play{margin-left:auto;font-size:17px}
+.champions :focus-visible{outline:3px solid #ffb833!important;outline-offset:2px}
+.champ-byline{grid-column:1/-1;display:flex;align-items:start;justify-content:space-between;gap:16px;padding:14px 3%;font-size:12px;line-height:1.55;background:var(--paper);border-top:1px solid #95b6dd4d;color:var(--muted-hero)}
+.champ-byline b{color:var(--ink);font-size:13px}
+.champ-byline summary,.champ-byline a{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:var(--accent)}
+.champ-byline summary{white-space:nowrap}
+.champ-byline a{display:block}
+.champ-byline details[open]{max-width:540px}
+@media(max-width:820px){
+ .champions{grid-template-columns:1fr;border-radius:16px}
+ .champ-copy{padding:20px 16px 4px}
+ html.nx .hero #hero-title{font-size:clamp(30px,8vw,42px)!important;margin:10px 0!important}
+ .champ-lead{font-size:15px;line-height:1.42}
+ .champ-actions{margin:15px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+ .champ-actions a{padding:8px 4px;font-size:13px;min-height:46px}
+ html.nx .champ-actions .plan-link{grid-column:1/-1;justify-self:start;padding-left:0}
+ .champ-gallery{aspect-ratio:1.48;min-height:206px;width:100%;max-height:390px}
+ .champ-gallery figcaption{bottom:57px}
+ .champ-controls{left:4%;right:4%;bottom:6px}
+ .champ-byline{display:block;padding:12px 16px 4px}
+ .champ-count{font-size:13px}
+ .champ-kicker{font-size:12px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){.champ-stage img{transition:none}}
+.champ-stage img:nth-of-type(3){object-position:50% 7%}
+.champ-stage img:last-of-type{object-position:50% 2%}
+@media(max-width:390px){
+ .champ-controls{left:calc(50% - 132px);right:auto}
+ #champ-play{position:absolute;right:0;bottom:calc(67.56vw - 74px)}
+ .champ-gallery figcaption span{font-size:12px;line-height:1.25}
+}
+
+/* Athlete gallery */
+html.nx body .hero{padding:0!important;margin:0 auto!important;max-width:none!important;width:100%!important}
+html.nx body .champions{max-width:none;border:none;border-radius:0;grid-template-columns:41% 59%;background:#06162d;--ink:white;--accent:#7ee3ff;--muted-hero:#d1e1f3;color:white}
+.champions .champ-copy{position:relative;z-index:3;padding:38px 0 34px 4vw}
+.champions .champ-gallery{margin-left:-4vw;min-height:44vw;background:transparent;overflow:visible}
+.champions .champ-stage{isolation:isolate}
+.champions .champ-stage img{height:calc(100% - 65px);object-fit:contain;object-position:right center;transition:opacity .76s ease;mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(0deg,transparent,#000 18%);mask-composite:intersect}
+.champions .champ-stage img:first-child{mask-image:linear-gradient(90deg,#0005,#000 28%),linear-gradient(0deg,#0009,#000 20%)}
+.champions .champ-stage img:nth-child(2){object-position:right center}
+.champions .champ-stage img:nth-child(3){object-position:80% center}
+.champions .champ-stage img:nth-child(4){width:83%;left:17%;object-position:center top;mask-image:linear-gradient(90deg,transparent,#000 17% 84%,transparent),linear-gradient(0deg,transparent,#000 18%)}
+.champions .champ-stage:before{content:"";position:absolute;inset:0 0 0 -75%;background:radial-gradient(ellipse at 55% 40%,#163f71,transparent 67%);transition:background-color .76s ease;pointer-events:none}
+.champions .champ-stage:has(img:nth-child(2).shown):before{background-color:#60401e66}
+.champions .champ-stage:has(img:nth-child(3).shown):before{background-color:#007bac33}
+.champions .champ-stage:has(img:nth-child(4).shown):before{background-color:#85632044}
+.champions .champ-stage:after{background:linear-gradient(90deg,#06162d99,transparent 22%),linear-gradient(transparent 74%,#06162dd9 92%,#06162d)}
+.champions .champ-gallery figcaption{left:17%;bottom:68px}
+.champions .champ-controls{left:17%;bottom:14px}
+.champions .champ-byline{background:#06162d;color:#cddcef}
+@media(max-width:820px){
+html.nx body .champions{grid-template-columns:100%}
+.champions .champ-copy{padding:24px 20px 0}
+.champions .champ-gallery{margin:0;aspect-ratio:auto;height:calc(73vw + 116px);min-height:0;max-height:none}
+.champions .champ-stage:before{inset:-480px 0 0}
+.champions .champ-stage img:nth-child(n){height:73vw;width:100%;left:0;object-position:center top;mask-image:linear-gradient(transparent,#000 10% 89%,#0006)}
+.champions .champ-stage img:nth-child(4){height:calc(73vw + 40px);object-fit:cover}
+.champions .champ-stage:after{background:linear-gradient(transparent 63%,#06162d 78%)}
+.champions .champ-gallery figcaption{left:5%;bottom:58px}
+.champions .champ-controls{left:5%;bottom:8px}
+}
+@media(max-width:390px){.champions .champ-controls{left:calc(50% - 132px)}.champions #champ-play{right:0;bottom:calc(73vw + 62px)}}
+@media(prefers-reduced-motion:reduce){.champions .champ-stage img,.champions .champ-stage:before{transition:none}}
+.champions .champ-stage:after{background:linear-gradient(transparent 75%,#06162d 96%)}
+@media(min-width:821px){
+.champions .champ-stage img:nth-child(n){width:auto;max-width:100%;height:min(41vw,100% - 55px);left:auto;right:0;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 29%),linear-gradient(0deg,transparent,#000 21%)}
+.champions .champ-stage img:first-child{mask-image:linear-gradient(90deg,transparent,#000 26%),radial-gradient(ellipse 7% 19% at 5% 85%,#000 42%,transparent);mask-composite:add}
+.champions .champ-stage img:nth-child(4){width:58vw;object-position:center 10%;mask-image:linear-gradient(90deg,transparent,#000 23%),linear-gradient(0deg,transparent,#000 21%)}
+}
+@media(max-width:820px){
+.champions .champ-stage img:nth-child(n){height:auto;mask-image:linear-gradient(transparent,#000 9% 78%,transparent)}
+.champions .champ-stage img:first-child{mask-image:linear-gradient(transparent,#000 9% 84%,#0008 96%,transparent)}
+.champions .champ-stage img:nth-child(4){height:calc(73vw + 40px)}
+.champions .champ-stage:after{background:linear-gradient(transparent 68%,#06162d 85%)}
+}
+@media(max-width:390px){
+.champions #champ-play{right:0;bottom:53px}
+.champions .champ-gallery figcaption{right:25%}
+}
+@media(min-width:821px){
+.champions .champ-stage:after{left:-75%;background:linear-gradient(transparent 70%,#06162d 94%)}
+.champions .champ-stage img:nth-child(4){object-position:center 4%}
+}
+
+/* Pale blue hero */
+html.nx body .champions{background:#c5e6ff;--ink:#102f58;--accent:#08468c;--muted-hero:#22466a;color:var(--ink)}
+.champions .champ-stage:before{background:radial-gradient(ellipse at 12% 30%,#f3fbffcc,transparent 49%),linear-gradient(112deg,transparent 35%,#76b8f078 65%,#407bbb);background-color:#bfdeff}
+.champions .champ-stage:has(img:nth-child(2).shown):before{background-color:#d6e7ff}
+.champions .champ-stage:has(img:nth-child(3).shown):before{background-color:#b2e6fa}
+.champions .champ-stage:has(img:nth-child(4).shown):before{background-color:#c3dafa}
+.champions .champ-stage:after{background:linear-gradient(transparent 67%,#123e73 94%);mask-image:linear-gradient(90deg,transparent 42%,#000 54%)}
+.champions .champ-byline{background:#e1f2ff;color:#22466a}
+.champions .champ-copy :focus-visible{outline-color:#074385!important}
+.champions .champ-controls button:not(.champ-dot){background:#164679;border-color:#b9e0ff}
+@media(max-width:820px){
+.champions .champ-stage:before{background-image:radial-gradient(ellipse at 15% 30%,#f3fbffcf,transparent 47%),linear-gradient(transparent 38%,#76b8f05c 64%,#407bbb)}
+.champions .champ-stage:after{mask-image:none;background:linear-gradient(transparent 59%,#123e73 75%)}
+}
+html.nx body .champions{isolation:isolate;position:relative;--accent:#063877;--muted-hero:#14375b}
+.champions .atmosphere{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:14% 74%;filter:blur(8px) saturate(.75);opacity:0;transition:opacity .76s ease;pointer-events:none}
+.champions .atmosphere.current{opacity:1}
+.champions .champ-stage:before{display:none}
+.champions:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(106deg,#ebf9ffe8 0%,#c9eaffe0 26%,#bce3ffda 39%,#acd8ff80 50%,transparent 65%)}
+.champions .champ-gallery,.champions .champ-byline{position:relative;z-index:2}
+.champions .champ-byline{background:#e4f4ffed}
+.champions .champ-stage:after{background:linear-gradient(transparent 66%,#103863e8 87%,#103863fa);mask-image:linear-gradient(90deg,transparent 37%,#000 53%)}
+@media(min-width:821px){
+.champions .champ-stage img:nth-child(n){mask-image:linear-gradient(115deg,transparent 9%,#0004 19%,#000 41%),linear-gradient(0deg,transparent,#000 21%);mask-composite:intersect}
+.champions .champ-stage img:first-child{mask-image:radial-gradient(ellipse 6% 16% at 5% 85%,#000 44%,transparent),linear-gradient(108deg,transparent 9%,#000 38%),linear-gradient(0deg,transparent,#000 21%);mask-composite:add,intersect}
+}
+@media(max-width:820px){
+.champions .atmosphere{object-position:7% center;filter:blur(6px)}
+.champions:before{background:linear-gradient(166deg,#e4f6ffe8,#c9eaffd9 38%,#bde4ffda 47%,#afdfff75 58%,transparent 71%)}
+.champions .champ-stage img:nth-child(n){mask-image:linear-gradient(166deg,transparent 6%,#000 31% 73%,transparent 94%)}
+.champions .champ-stage img:first-child{mask-image:linear-gradient(166deg,transparent 5%,#000 30% 91%,transparent)}
+.champions .champ-stage:after{mask-image:none;background:linear-gradient(transparent 56%,#103863eb 74%,#103863fa)}
+}
+@media(prefers-reduced-motion:reduce){.champions .atmosphere{transition:none}}
+@media(min-width:821px){
+.champions .atmosphere{inset:auto auto -6% -2%;width:190%;height:166%;object-position:left bottom;filter:blur(12px)}
+.champions:before{background:linear-gradient(98deg,#ecf9ffe3,#cceaffd9 36%,#b5deffc7 42%,#a5d6ff47 53%,transparent 62%)}
+.champions .champ-stage img:nth-child(n){mask-image:linear-gradient(90deg,transparent,#0002 10%,#000 34%),linear-gradient(0deg,transparent,#000 21%);mask-composite:intersect}
+.champions .champ-stage img:first-child{mask-image:radial-gradient(ellipse 5% 14% at 5% 85%,#000 40%,transparent),linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 21%);mask-composite:add,intersect}
+}
+@media(max-width:820px){
+.champions .atmosphere{object-position:0 50%;filter:blur(9px)}
+.champions .champ-stage img:nth-child(n){mask-image:linear-gradient(transparent,#000 15% 75%,transparent 96%),radial-gradient(ellipse 82% 52% at 53% 47%,#000 64%,transparent 107%);mask-composite:intersect}
+.champions .champ-stage img:first-child{mask-image:linear-gradient(transparent,#000 20% 92%,transparent)}
+.champions:before{background:linear-gradient(176deg,#ebf9ffdd,#c6e8ffd1 40%,#b4deffa6 50%,transparent 68%)}
+}
