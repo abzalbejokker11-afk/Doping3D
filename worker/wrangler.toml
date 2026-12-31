@@ -9,8 +9,8 @@ preview_urls = false
 enabled = false
 
 [vars]
-CHANNEL_ENABLED = "false"
-AI_ENABLED = "false"
+CHANNEL_ENABLED = "true"
+AI_ENABLED = "true"
 
 [ai]
 binding = "AI"

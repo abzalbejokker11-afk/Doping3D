@@ -1,7 +1,7 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
 // Generated asset pins start
 const PINS = Object.freeze({
-  "index.html": "sha384-1E3mr5sZibYHc0jP/CzNq0zTK90uFpeb3H0YU62Fp/3Q7iyxDb49mkHN3pKgvSt3",
+  "index.html": "sha384-np61UJOQaL2TeK4tZKXg7OieZQ1zE6bgBAzS21r1cV8RHOS9Ggkq8smvR69/3xXi",
   "css/styles.css": "sha384-DkbPLDdI2YOJuK1LEyQKFqKzLF3udzQy7Smp+KGyO5vrVjJQ2FU8xOgkdBy2OM4X",
   "js/data.js": "sha384-3ZIwmIYJsiJalfGtvhfhKCdet3/md4QAajSsVIyn/blvZF3v93Zos6VeltFf0GuT",
   "js/app.js": "sha384-xvaNO0AzQTkROUm4j+C8eL8GCKf6HYFIT8/60KCu+OvOFNXWDFeqynGP22GOgcNK",
@@ -14,7 +14,7 @@ const PINS = Object.freeze({
   "js/local-products.json": "sha384-k0+xg0Bn4h8PUhg134R1hqAj/pzGpVMnEKg3AegjwPjof6k6BrBaSYQmM1czcUCI",
   "audio/transcripts.json": "sha384-CbMy10dgqkbXauZMJGoZosAD2If9DdkBJ1nAmw/r5pDpNe3WDEpMTTnCDZK3qXos"
 });
-const CACHE_NAME = 'doping-app-f6a1fb5c8e54b2ab764d';
+const CACHE_NAME = 'doping-app-84cc514d025d03fa4506';
 // Generated asset pins end
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
