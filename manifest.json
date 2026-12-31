@@ -1,7 +1,7 @@
 {
   "name": "Doping.uz — Antidoping Ta'lim Portali",
   "short_name": "Doping.uz",
-  "description": "WADA 2026 & UzNADO standartlari asosida milliy antidoping ta'lim va dori tekshirish portali",
+  "description": "WADA 2026 & UzNADA standartlari asosida milliy antidoping ta'lim va dori tekşiriş portali",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

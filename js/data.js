@@ -6,21 +6,21 @@ const wadaData=[
 {cat:"S1",name:"Klenbuterol",ex:"Klenbuterol HCl — göşt orqali kirişi mumkin!",eff:"Anabolik + yoğ yoqiş. Mahalliy sertifikatsiz göşt xavfi katta",risk:"Oliy",ru:["Кленбутерол","Кленбутерол","Анаболическое действие."]},
 {cat:"S2",name:"Eritropoetin (EPO) va qon gormonlari",ex:"EPO, Darbepoetin alfa, CERA, Hematid",eff:"Qon kislorod taşiş qobiliyatini oşiriş — çidamlilik uçun",risk:"Oliy",ru:["Эритропоэтин (ЭПО) и другие стимуляторы эритропоэза","ЭПО, дарбэпоэтин альфа, CERA, пегинесатид","Влияют на образование эритроцитов."]},
 {cat:"S2",name:"Ösiş gormoni va insulinsimon omillar",ex:"Somatropin (hGH), IGF-1, MGF, Mecasermin",eff:"Muşak ösişi, tiklaniş tezlaştiriş, yoğ kuyiş",risk:"Oliy",ru:["Гормон роста и факторы роста","Соматропин (hGH), ИФР-1, MGF, мекасермин","Влияют на рост тканей."]},
-{cat:"S4",name:"Metabolik modulyatorlar",ex:"Insulinlar, insulin ta’sirini takrorlovchi moddalar, meldoniy, trimetazidin, kardarin (GW501516)",eff:"Tibbiy zarurat bo‘lsa, TUE masalasini mutaxassis bilan aniqlang.",risk:"Oliy",ru:["Модуляторы метаболизма","Инсулины, миметики инсулина, мельдоний, триметазидин, кардарин (GW501516)","При необходимости лечения уточните вопрос ТИ со специалистом."]},
-{cat:"S3",name:"Beta-2 agonistlar",ex:"Salbutamol, formoterol, salmeterol, vilanterol, terbutalin",eff:"Har doim taqiqlanadi. Faqat ayrim ingalyatsion moddalar uchun doza va vaqtga bog‘liq istisnolar bor.",risk:"Oliy",ru:["Бета-2-агонисты","Сальбутамол, формотерол, салметерол, вилантерол, тербуталин","Запрещены всегда. Для отдельных ингаляционных веществ действуют исключения с ограничениями дозы и времени."]},
+{cat:"S4",name:"Metabolik modulyatorlar",ex:"Insulinlar, insulin ta’sirini takrorlovçi moddalar, meldoniy, trimetazidin, kardarin (GW501516)",eff:"Tibbiy zarurat bölsa, TUE masalasini mutaxassis bilan aniqlang.",risk:"Oliy",ru:["Модуляторы метаболизма","Инсулины, миметики инсулина, мельдоний, триметазидин, кардарин (GW501516)","При необходимости лечения уточните вопрос ТИ со специалистом."]},
+{cat:"S3",name:"Beta-2 agonistlar",ex:"Salbutamol, formoterol, salmeterol, vilanterol, terbutalin",eff:"Har doim taqiqlanadi. Faqat ayrim ingalyatsion moddalar uçun doza va vaqtga boğliq istisnolar bor.",risk:"Oliy",ru:["Бета-2-агонисты","Сальбутамол, формотерол, салметерол, вилантерол, тербуталин","Запрещены всегда. Для отдельных ингаляционных веществ действуют исключения с ограничениями дозы и времени."]},
 {cat:"S4",name:"Gormon antagonistlari va modulyatorlar",ex:"Tamoksifen, Klomifen, Anastrozol, Letrozol, Fulvestrant",eff:"Estrogen kamaytiradi — testosteron effektini oşiriş uçun işlatiladi (maskirovka)",risk:"Oliy",ru:["Антагонисты и модуляторы гормонов","Тамоксифен, кломифен, анастрозол, летрозол, фулвестрант","Влияют на гормональную регуляцию."]},
 {cat:"S5",name:"Diuretiklar va maskirovka vositalari",ex:"Furosemid, Gidroxlorotiazid, Spironolakton, Triamteren, Probenetsid",eff:"Siydik miqdorini oşiriş — taqiqlangan moddalarni suyultiriş uçun işlatiladi",risk:"Oliy",ru:["Диуретики и маскирующие агенты","Фуросемид, гидрохлоротиазид, спиронолактон, триамтерен, пробенецид","Возможен маскирующий эффект."]},
 {cat:"S6",name:"Amfetamin va derivatlari",ex:"Amfetamin, Dekstroamfetamin, Metilfenidat, DMAA, Dimetilbutilamin",eff:"CNS stimulyatsiya, çarçoqni kamaytiriş, agressivlik oşiriş",risk:"Oliy",ru:["Амфетамин и производные","Амфетамин, декстроамфетамин, метилфенидат, DMAA, диметилбутиламин","Стимулируют центральную нервную систему."]},
-{cat:"S6",name:"Efedrin va psevdoefedrin",ex:"Efedrin, psevdoefedrin",eff:"Siydik namunasidagi chegaralar dorining qabul qilish dozasini bildirmaydi.",risk:"Oliy",ru:["Эфедрин и псевдоэфедрин","Эфедрин, псевдоэфедрин","Пороги в пробе мочи не равны дозе лекарства."]},
-{cat:"Monitoring",name:"Kofein (monitoring dasturi)",ex:"Kofein",eff:"Monitoring taqiqni anglatmaydi. Mahsulotdagi boshqa moddalarni ham tekshiring.",risk:"Past",ru:["Кофеин (программа мониторинга)","Кофеин","Мониторинг отличается от запрета. Проверьте остальные вещества в составе."]},
+{cat:"S6",name:"Efedrin va psevdoefedrin",ex:"Efedrin, psevdoefedrin",eff:"Siydik namunasidagi çegaralar dorining qabul qiliş dozasini bildirmaydi.",risk:"Oliy",ru:["Эфедрин и псевдоэфедрин","Эфедрин, псевдоэфедрин","Пороги в пробе мочи не равны дозе лекарства."]},
+{cat:"Monitoring",name:"Kofein (monitoring dasturi)",ex:"Kofein",eff:"Monitoring taqiqni anglatmaydi. Mahsulotdagi boşqa moddalarni ham tekşiring.",risk:"Past",ru:["Кофеин (программа мониторинга)","Кофеин","Мониторинг отличается от запрета. Проверьте остальные вещества в составе."]},
 {cat:"S7",name:"Narkotik analgetiklar",ex:"Morfin, Metadon, Oksikodon, Hidromorfon, Buprenorfin, Tramadol",eff:"Oğriqni bartaraf etiş, ruhiy holat özgartiriş",risk:"Oliy",ru:["Наркотические анальгетики","Морфин, метадон, оксикодон, гидроморфон, бупренорфин, трамадол","Обезболивающее действие."]},
-{cat:"S8",name:"Kannabinoidlar",ex:"THC, tabiiy va sintetik kannabinoidlar",eff:"Musobaqa davrida taqiqlanadi. Kannabidiol (CBD) istisno. CBD mahsulotlarida boshqa kannabinoidlar ham bo‘lishi mumkin.",risk:"Oliy",ru:["Каннабиноиды","ТГК, природные и синтетические каннабиноиды","Запрещены в соревновании. Каннабидиол (CBD) является исключением. Средства с CBD могут содержать другие каннабиноиды."]},
-{cat:"S9",name:"Glyukokortikoidlar",ex:"Deksametazon, prednizolon, metilprednizolon",eff:"Musobaqada har qanday inyeksiya, jumladan bo‘g‘im ichiga, og‘iz orqali (og‘iz shilliq qavati ham) va rektal qo‘llash taqiqlanadi.",risk:"Oliy",ru:["Глюкокортикоиды","Дексаметазон, преднизолон, метилпреднизолон","В соревновании запрещены все инъекционные, пероральные (включая слизистую рта) и ректальный пути."]},
+{cat:"S8",name:"Kannabinoidlar",ex:"THC, tabiiy va sintetik kannabinoidlar",eff:"Musobaqa davrida taqiqlanadi. Kannabidiol (CBD) istisno. CBD mahsulotlarida boşqa kannabinoidlar ham bölişi mumkin.",risk:"Oliy",ru:["Каннабиноиды","ТГК, природные и синтетические каннабиноиды","Запрещены в соревновании. Каннабидиол (CBD) является исключением. Средства с CBD могут содержать другие каннабиноиды."]},
+{cat:"S9",name:"Glyukokortikoidlar",ex:"Deksametazon, prednizolon, metilprednizolon",eff:"Musobaqada har qanday inyeksiya, jumladan böğim içiga, oğiz orqali (oğiz şilliq qavati ham) va rektal qöllaş taqiqlanadi.",risk:"Oliy",ru:["Глюкокортикоиды","Дексаметазон, преднизолон, метилпреднизолон","В соревновании запрещены все инъекционные, пероральные (включая слизистую рта) и ректальный пути."]},
 {cat:"M1",name:"Qon va oksigen manipulyatsiyasi",ex:"Avtogemotransfuziya (öz qoni), allogenik qon quyiş, sun’iy O2 taşuvçilar (HBOC)",eff:"Qon kislorod siğimini sun’iy oşiriş — EPO muqobili",risk:"Oliy",ru:["Манипуляции с кровью и её компонентами","Переливание крови, искусственные переносчики кислорода","Влияют на перенос кислорода. См. исключения в разделе M1."]},
-{cat:"M2",name:"Kimyoviy va fizik manipulyatsiya",ex:"Namuna almashtirish, namunaga boshqa modda qo‘shish",eff:"Doping nazorati namunasining yaxlitligi yoki haqiqiyligini buzish.",risk:"Oliy",ru:["Химические и физические манипуляции","Подмена пробы, добавление в неё постороннего вещества","Нарушение целостности или подлинности пробы."]},
+{cat:"M2",name:"Kimyoviy va fizik manipulyatsiya",ex:"Namuna almaştiriş, namunaga boşqa modda qöşiş",eff:"Doping nazorati namunasining yaxlitligi yoki haqiqiyligini buziş.",risk:"Oliy",ru:["Химические и физические манипуляции","Подмена пробы, добавление в неё постороннего вещества","Нарушение целостности или подлинности пробы."]},
 {cat:"M3",name:"Gen va hujayralar dopingi",ex:"EPO geni, IGF-1 geni, miostatin blokeri, CRISPR asosida manipulyatsiya",eff:"Genetik darajada qobiliyatni özgartiriş — hali töliq aniqlanmaydi",risk:"Oliy",ru:["Генный и клеточный допинг","Манипуляции с генами ЭПО или ИФР-1, редактирование генов","Подробные условия приведены в разделе M3."]},
-{cat:"P1",name:"Beta-blokatorlar",ex:"Bisoprolol, propranolol, timolol",eff:"Cheklov sport turi va musobaqa davriga bog‘liq. Modda nomini kiriting va federatsiya talablarini tekshiring.",risk:"Shartli",ru:["Бета-блокаторы","Бисопролол, пропранолол, тимолол","Ограничения зависят от вида спорта и периода. Введите название вещества и сверьтесь с правилами федерации."]},
-{cat:"S0",name:"Tasdiqlanmagan moddalar",ex:"Boshqa bo‘limlarga kirmaydigan, insonni davolash uchun hech bir davlat sog‘liqni saqlash organi tasdiqlamagan farmakologik moddalar",eff:"S0 shartlariga mos moddalar har doim taqiqlangan. Qidiruvda topilmagan nomga avtomatik S0 maqomi berilmaydi.",risk:"—",ru:["Неодобренные вещества","Фармакологические вещества вне других разделов, не одобренные ни одним государственным органом здравоохранения для лечения людей","Вещества, соответствующие критериям S0, запрещены всегда. Отсутствие названия в поиске само по себе не означает S0."]}
+{cat:"P1",name:"Beta-blokatorlar",ex:"Bisoprolol, propranolol, timolol",eff:"Çeklov sport turi va musobaqa davriga boğliq. Modda nomini kiriting va federatsiya talablarini tekşiring.",risk:"Şartli",ru:["Бета-блокаторы","Бисопролол, пропранолол, тимолол","Ограничения зависят от вида спорта и периода. Введите название вещества и сверьтесь с правилами федерации."]},
+{cat:"S0",name:"Tasdiqlanmagan moddalar",ex:"Boşqa bölimlarga kirmaydigan, insonni davolaş uçun heç bir davlat soğliqni saqlaş organi tasdiqlamagan farmakologik moddalar",eff:"S0 şartlariga mos moddalar har doim taqiqlangan. Qidiruvda topilmagan nomga avtomatik S0 maqomi berilmaydi.",risk:"—",ru:["Неодобренные вещества","Фармакологические вещества вне других разделов, не одобренные ни одним государственным органом здравоохранения для лечения людей","Вещества, соответствующие критериям S0, запрещены всегда. Отсутствие названия в поиске само по себе не означает S0."]}
 ];
 
 
@@ -34,7 +34,7 @@ function wadaHead(ru){
 function wadaRows(rows,ru,escape){
   return rows.map(item=>{
     const [name,examples,effect]=ru?item.ru:[item.name,item.ex,item.eff];
-    const risk=ru?({Oliy:'Высокий',Past:'Низкий',Shartli:'Зависит от условий'}[item.risk]||item.risk):item.risk;
+    const risk=ru?({Oliy:'Высокий',Past:'Низкий',Şartli:'Зависит от условий'}[item.risk]||item.risk):item.risk;
     return '<tr class="wada-row" data-cat="'+escape(item.cat)+'">'+
       '<td class="wada-col-cat"><span class="'+(item.cat[0]==='S'?'badge-s':'badge-m')+'">'+escape(item.cat)+'</span></td>'+
       '<td class="wada-col-name"><strong>'+escape(name)+'</strong></td>'+
@@ -58,7 +58,7 @@ const glossData=[
 {term:"hGH",en:"Human Growth Hormone",def:"Inson ösiş gormoni. Muşak ösişi, tiklaniş tezlaştiriş, yoğ kuyişda işlatiladi. S2 kategoriya — butunlay taqiqlangan."},
 {term:"ISE",en:"International Standard for Education",def:"Antidoping ta’lim uçun WADA xalqaro standarti (2021 yangilanma — ISE 3.0). 5 komponent: maqsad guruhlar, mazmun, format, baholaş, sertifikatlaş."},
 {term:"ISTI",en:"International Standard for Testing",def:"Doping-nazorat rejalaştiriş va amalga oşiriş uçun xalqaro standart. Kim, qaçon, qayerda va qanday test ötkazişni belgilaydi."},
-{term:"ISL",en:"International Standard for Laboratories",def:"WADA akkreditatsiya laboratoriyalari uçun standart. Sifat boşqaruvi, metodologiya, konfidensialllik. Hozirda ~34 akkreditatsiyalangan laboratoriya."},
+{term:"ISL",en:"International Standard for Laboratories",def:"WADA akkreditatsiya laboratoriyalari uçun standart. Sifat boşqaruvi, metodologiya, maxfiylik."},
 {term:"Missed Test",en:"Missed Test",def:"DCO körsatilgan joyda sportçi bölmasligi. 14 kun içida dalil bilan javob beriş kerak. 12 oyda 3 ta = 2 yil."},
 {term:"No Fault",en:"No Fault or Negligence",def:"Sportçi uçun töliq oqlaniş — faqat sabotaj yoki uçinçi şaxs hiylasi isbotlanganda. Juda kamdan-kam qöllaniladi."},
 {term:"No Significant Fault",en:"No Significant Fault",def:"ADRVda jazo kamaytiriş uçun dalil. Sportçi özini töğri tutgan, lekin taşqi omil sababli qoidabuzarlik yuzaga kelgan — masalan, sertifikatlangan mahsulot kontaminatsiyasi."},
@@ -69,13 +69,13 @@ const glossData=[
 {term:"SARM",en:"Selective Androgen Receptor Modulator",def:"Anabolik ta’sir körsatuvçi, lekin klassik steroid emas bölgan modda guruhi. BAD tarkibida yaşirin holda topiladi. S1 — butunlay taqiqlangan."},
 {term:"Strict Liability",en:"Strict Liability",def:"WADA Kodeksining asosiy prinsipi: sportçi organizmidagi har qanday taqiqlangan modda uçun şaxsan javobgar. 'Bilmadim', 'şifokor berdi', 'sabotaj böldi' — oqlaniş uçun yetarli emas."},
 {term:"TDP",en:"Test Distribution Plan",def:"Doping nazorat rejasi — kim, qaçon, qayerda test ötkazilişi belgilanadi. WADA, IF va milliy agentliklar tomonidan yillik tasdiqlanadi."},
-{term:"TUE",en:"Therapeutic Use Exemption",def:"Tibbiy zarurat bo‘lsa, taqiqlangan modda yoki usulni muayyan shartlarda qo‘llashga beriladigan ruxsat. Ariza bo‘yicha sport shifokori va antidoping tashkilotiga murojaat qiling."},
+{term:"TUE",en:"Therapeutic Use Exemption",def:"Tibbiy zarurat bölsa, taqiqlangan modda yoki usulni muayyan şartlarda qöllaşga beriladigan ruxsat. Ariza böyiça sport şifokori va antidoping taşkilotiga murojaat qiling."},
 {term:"TUEC",en:"TUE Committee",def:"TUE arizalarini körib çiqadigan, 3 nafar mustaqil şifokordan iborat qömita. Tasdiqlaş, rad etiş yoki qöşimça ma’lumot söraş huquqi bor."},
 {term:"USADA",en:"US Anti-Doping Agency",def:"AQŞ Milliy Antidoping Agentligi. Lance Armstrong ni 2012-yilda umrbod diskvalifitsiya qilgan va 7 Tour de France ğalasini bekor qildirgan agentlik."},
 {term:"WADA",en:"World Anti-Doping Agency",def:"Jahon Antidoping Agentligi. 1999-yil taşkil etilgan. Boş qarorgoh — Monreal (Kanada). Kodeks, Prohibited List, standartlar, ADEL, laboratoriya akkreditatsiyasi — barçasi WADA tomonidan."},
 {term:"Whereabouts",en:"Whereabouts Information",def:"RTP sportçisi tomonidan ADAMS ga kiritiladigan kunlik 60 daqiqalik aniq vaqt va joy. DCO şu vaqtda kutilmagan test ötkazişi mumkin."},
 {term:"Whereabouts Failure",en:"Whereabouts Failure",def:"Missed test yoki filing failure. 12 oyda 3 ta = ADRV 2.4 = 2 yilgaça diskvalifikatsiya. ADAMSni kundalik tekşiriş — eng oson himoya."},
-{term:"UzNADO",en:"Uzbekistan National Anti-Doping Organization",def:"Özbekiston Milliy Antidoping Taşkiloti. 2005-yil taşkil etilgan. Rasmiy ta’lim platformasi: talim-uznada.uz. Yilik 25,000+ test ötkazadi."},
+{term:"UzNADA",en:"National Anti-Doping Agency of Uzbekistan",def:"Özbekiston Respublikasi Milliy antidoping agentligi. 2018-yil 3-yanvardagi PQ-3457 qarori asosida taşkil etilgan. Manba — gov.uz/oz/uznada/pages/about."},
 ];
 
 const scenarios=[
@@ -101,7 +101,7 @@ const scenarios=[
     bg:'#fffbeb',
     choices:[
       {text:'Rahmat, lekin sertifikatini körsatsin, keyin koordinatorga sörayman',correct:true,result:'✅ TÖĞRI! Har qanday qöşimçani olişdan oldin: Informed Sport/NSF sertifikati + koordinator tasdiqi. "Tabiiy" sözi kafolat emas.'},
-      {text:'"Tabiiy" deydi, içib köraman',correct:false,result:'❌ XATO! Sertifikatsiz BADlarning 12-25% da taqiqlangan modda izlari topilgan. "Tabiiy" yozuvi heç narsani kafolatlamaydi.'},
+      {text:'"Tabiiy" deydi, içib köraman',correct:false,result:'❌ XATO! Qöşimçada yorliqda yozilmagan moddalar bölişi mumkin. "Tabiiy" yozuvi heç narsani kafolatlamaydi.'},
       {text:'Musobaqadan keyin içaman',correct:false,result:'⚠️ NOTÖĞRI! Taqiqlangan moddalar musobaqadan taşqarida ham taqiqlangan (M1, S1, S2 va boşqalar). Musobaqadan keyingisi ham xavfli.'}
     ]
   },
@@ -126,48 +126,48 @@ const scenarios=[
     color:'#7c3aed',
     bg:'#f5f3ff',
     choices:[
-      {text:'Darhol ADAMS ilovasida manzilni yangilayman va koordinatorga xabar beraman',correct:true,result:'✅ TÖĞRI! Whereabouts ma’lumotini o‘z vaqtida yangilash shart. Joylashuv xatosi test o‘tkazib yuborilishiga (Missed Test) olib keladi.'},
-      {text:'Bir martaga heç narsa qilmaydi, keyingi safar töğrilayman',correct:false,result:'❌ XATO! 12 oy ichida 3 ta Whereabouts failure (Kodeks 2.4) = 2 yilgacha diskvalifikatsiya! E’tiborsiz bo‘lmang.'},
-      {text:'Tekşiruvçi kelmasligi uçun telefonimni öçirib qöyaman',correct:false,result:'❌ JUDA XAVFLI! Telefonni o‘chirish nazoratdan qasddan bo‘yin tovlash deb baholanib, og‘ir sanksiyaga sabab bo‘ladi.'}
+      {text:'Darhol ADAMS ilovasida manzilni yangilayman va koordinatorga xabar beraman',correct:true,result:'✅ TÖĞRI! Whereabouts ma’lumotini öz vaqtida yangilaş şart. Joylaşuv xatosi test ötkazib yuborilişiga (Missed Test) olib keladi.'},
+      {text:'Bir martaga heç narsa qilmaydi, keyingi safar töğrilayman',correct:false,result:'❌ XATO! 12 oy içida 3 ta Whereabouts failure (Kodeks 2.4) = 2 yilgaça diskvalifikatsiya! E’tiborsiz bölmang.'},
+      {text:'Tekşiruvçi kelmasligi uçun telefonimni öçirib qöyaman',correct:false,result:'❌ JUDA XAVFLI! Telefonni öçiriş nazoratdan qasddan böyin tovlaş deb baholanib, oğir sanksiyaga sabab böladi.'}
     ]
   },
   {
     id:'murabbiy',
     icon:'🤫',
     title:'Murabbiy "nomsiz dori" berdi',
-    desc:'Murabbiy qadoqsiz oq tabletka berdi: "Mushaklarni tez tiklaydi, hamma içadi, iç!".',
+    desc:'Murabbiy qadoqsiz oq tabletka berdi: "Muşaklarni tez tiklaydi, hamma içadi, iç!".',
     color:'#b91c1c',
     bg:'#fef2f2',
     choices:[
-      {text:'Xuşmuomala rad etaman, şifokor tekşirmagunça içmayman',correct:true,result:'✅ TÖĞRI! Strict Liability (Kodeks 2.1) bo‘yicha organizmingizdagi moddaga shaxsan o‘zingiz javobgarsiz. Murabbiy buyrug‘i bahona bo‘lmaydi.'},
-      {text:'Murabbiyim tajribali, unga işonib içaman',correct:false,result:'❌ XATO! Doping aniqlansa, diskvalifikatsiya avvalo sportchining o‘ziga beriladi. Nomsiz tabletka — tuzoq!'},
-      {text:'Kamroq ta’sir qilsin deb yarmini içaman',correct:false,result:'❌ XATO! Mikrogramm darajadagi taqiqlangan modda ham laboratoriyada aniqlanadi va sanksiya qo‘llanadi.'}
+      {text:'Xuşmuomala rad etaman, şifokor tekşirmagunça içmayman',correct:true,result:'✅ TÖĞRI! Strict Liability (Kodeks 2.1) böyiça organizmingizdagi moddaga şaxsan özingiz javobgarsiz. Murabbiy buyruği bahona bölmaydi.'},
+      {text:'Murabbiyim tajribali, unga işonib içaman',correct:false,result:'❌ XATO! Doping aniqlansa, diskvalifikatsiya avvalo sportçining öziga beriladi. Nomsiz tabletka — tuzoq!'},
+      {text:'Kamroq ta’sir qilsin deb yarmini içaman',correct:false,result:'❌ XATO! Mikrogramm darajadagi taqiqlangan modda ham laboratoriyada aniqlanadi va sanksiya qöllanadi.'}
     ]
   },
   {
     id:'kapelnitsa',
     icon:'💉',
     title:'Çarçoqdan keyin kapelnitsa (IV)',
-    desc:'Klinikada oddiy vitaminli fizioz eritma (250 ml) tomchilatib quyishni taklif qilişdi.',
+    desc:'Klinikada oddiy vitaminli fizioz eritma (250 ml) tomçilatib quyişni taklif qilişdi.',
     color:'#059669',
     bg:'#ecfdf5',
     choices:[
-      {text:'Boş tortaman: 12 soatda 100 ml dan ortiq vena içiga quyish — M2 taqiqlangan usul',correct:true,result:'✅ TÖĞRI! WADA M2.2 bo‘yicha kasalxona statsionaridan tashqari 12 soatda 100 ml dan ortiq IV infuziya (eritma taqiqlanmagan bo‘lsa ham) taqiqlangan usuldir!'},
-      {text:'Tarkibida faqat vitamin va tuz bölsa, bemalol quydiraman',correct:false,result:'❌ XATO! Modda toza bo‘lsa ham, usulning o‘zi (infuziya hajmi >100 ml) qoidabuzarlik hisoblanadi (M2.2).'},
-      {text:'Faqat musobaqa kuni emas, maşğulot davrida quydiraman',correct:false,result:'⚠️ NOTÖĞRI! M2 taqiqlangan usullar musobaqa davrida ham, musobaqadan tashqari davrda ham qat’iyan taqiqlangan!'}
+      {text:'Boş tortaman: 12 soatda 100 ml dan ortiq vena içiga quyiş — M2 taqiqlangan usul',correct:true,result:'✅ TÖĞRI! WADA M2.2 böyiça kasalxona statsionaridan taşqari 12 soatda 100 ml dan ortiq IV infuziya (eritma taqiqlanmagan bölsa ham) taqiqlangan usuldir!'},
+      {text:'Tarkibida faqat vitamin va tuz bölsa, bemalol quydiraman',correct:false,result:'❌ XATO! Modda toza bölsa ham, usulning özi (infuziya hajmi >100 ml) qoidabuzarlik hisoblanadi (M2.2).'},
+      {text:'Faqat musobaqa kuni emas, maşğulot davrida quydiraman',correct:false,result:'⚠️ NOTÖĞRI! M2 taqiqlangan usullar musobaqa davrida ham, musobaqadan taşqari davrda ham qat’iyan taqiqlangan!'}
     ]
   },
   {
     id:'malham',
     icon:'🩹',
     title:'Yaraga surtiladigan malham',
-    desc:'Jarohatga terini tez bitkazuvchi malham (masalan Trofodermin) surtmoqçisiz.',
+    desc:'Jarohatga terini tez bitkazuvçi malham (masalan Trofodermin) surtmoqçisiz.',
     color:'#db2777',
     bg:'#fdf2f8',
     choices:[
-      {text:'Tarkibini öqiyman: agar Klostebol (steroid) bölsa, rad etaman',correct:true,result:'✅ TÖĞRI! Trofodermin kabi malhamlarda Klostebol (S1 anabolik) mavjud. U teri orqali so‘rilib, ijobiy tahlil beradi (Jannik Sinner va Therese Johaug keysi).'},
-      {text:'Bu faqat teriga surtiladi, siydikda çiqmaydi deb surtaman',correct:false,result:'❌ XATO! Teri orqali so‘rilgan steroidlar siydik va qon tahlilida pikogramm darajasida ham aniqlanadi.'},
-      {text:'Surtib, 5 daqiqadan keyin yuvib taşlayman',correct:false,result:'❌ XATO! Modda teriga darhol singib qonga o‘tadi, yuvish yordam bermaydi.'}
+      {text:'Tarkibini öqiyman: agar Klostebol (steroid) bölsa, rad etaman',correct:true,result:'✅ TÖĞRI! Trofodermin kabi malhamlarda Klostebol (S1 anabolik) mavjud. U teri orqali sörilib, ijobiy tahlil beradi (Jannik Sinner va Therese Johaug keysi).'},
+      {text:'Bu faqat teriga surtiladi, siydikda çiqmaydi deb surtaman',correct:false,result:'❌ XATO! Teri orqali sörilgan steroidlar siydik va qon tahlilida pikogramm darajasida ham aniqlanadi.'},
+      {text:'Surtib, 5 daqiqadan keyin yuvib taşlayman',correct:false,result:'❌ XATO! Modda teriga darhol singib qonga ötadi, yuviş yordam bermaydi.'}
     ]
   },
   {
@@ -178,48 +178,48 @@ const scenarios=[
     color:'#0284c7',
     bg:'#f0f9ff',
     choices:[
-      {text:'Faol moddasini (INN) va WADA maqomini Global DRO orqali tekşiraman',correct:true,result:'✅ TÖĞRI! Turli mamlakatlarda bir xil savdo nomi ostida boshqa faol moddalar bo‘lishi mumkin. Faqat INN (xalqaro modda nomi) tekshirilishi kerak.'},
-      {text:'Dorixonaçi mutaxassis, uning tavsiyasiga işonaman',correct:false,result:'❌ XATO! Oddiy farmatsevt sport antidoping ro‘yxati (Prohibited List) talablarini bilmaydi.'},
-      {text:'Qadoqdagi rasm va şakli öxşaş bölsa içaman',correct:false,result:'❌ XATO! Tashqi dizayn dori tarkibini kafolatlamaydi.'}
+      {text:'Faol moddasini (INN) va WADA maqomini Global DRO orqali tekşiraman',correct:true,result:'✅ TÖĞRI! Turli mamlakatlarda bir xil savdo nomi ostida boşqa faol moddalar bölişi mumkin. Faqat INN (xalqaro modda nomi) tekşirilişi kerak.'},
+      {text:'Dorixonaçi mutaxassis, uning tavsiyasiga işonaman',correct:false,result:'❌ XATO! Oddiy farmatsevt sport antidoping röyxati (Prohibited List) talablarini bilmaydi.'},
+      {text:'Qadoqdagi rasm va şakli öxşaş bölsa içaman',correct:false,result:'❌ XATO! Taşqi dizayn dori tarkibini kafolatlamaydi.'}
     ]
   },
   {
-    id:'qochish',
+    id:'qoçiş',
     icon:'🏃',
     title:'Döst "qoçib qolaylik" dedi',
     desc:'Keçqurun jamoadoşingiz: "Ertaga tekşiruv kelişi mumkin, qoçib ketaylik" dedi.',
     color:'#475569',
     bg:'#f8fafc',
     choices:[
-      {text:'Rad etaman va xonamda qolaman: toza sportçi tekşiruvdan qoçmaydi',correct:true,result:'✅ TÖĞRI! Qochish yoki yashirinish (Kodeks 2.3) avtomatik ravishda 4 yillik diskvalifikatsiyaga tenglashtiriladi.'},
-      {text:'Döstim bilan birga bir kunga boşqa joyga ketaman',correct:false,result:'❌ FOJIALI XATO! Testdan qochish qasddan qilingan qoidabuzarlik deb baholanadi.'},
-      {text:'Döstimga ham qoçişga yordam beraman',correct:false,result:'❌ JUDA XAVFLI! Boshqalarga yordam berish sheriklik (Kodeks 2.9 Complicity) bo‘lib, sizga ham og‘ir jazo beriladi.'}
+      {text:'Rad etaman va xonamda qolaman: toza sportçi tekşiruvdan qoçmaydi',correct:true,result:'✅ TÖĞRI! Qoçiş yoki yaşiriniş (Kodeks 2.3) avtomatik ravişda 4 yillik diskvalifikatsiyaga tenglaştiriladi.'},
+      {text:'Döstim bilan birga bir kunga boşqa joyga ketaman',correct:false,result:'❌ FOJIALI XATO! Testdan qoçiş qasddan qilingan qoidabuzarlik deb baholanadi.'},
+      {text:'Döstimga ham qoçişga yordam beraman',correct:false,result:'❌ JUDA XAVFLI! Boşqalarga yordam beriş şeriklik (Kodeks 2.9 Complicity) bölib, sizga ham oğir jazo beriladi.'}
     ]
   },
   {
     id:'tue',
     icon:'🫁',
     title:'Nafas qisişi va TUE (istisno)',
-    desc:'Maşğulotda og‘ir nafas qisişi (astma). Şifokor ingalyator (salbutamol) berdi, lekin TUE rasmiylaştirilmagan.',
+    desc:'Maşğulotda oğir nafas qisişi (astma). Şifokor ingalyator (salbutamol) berdi, lekin TUE rasmiylaştirilmagan.',
     color:'#0891b2',
     bg:'#ecfeff',
     choices:[
-      {text:'Shoshilinch yordamni olaman, hujjatlarni saqlayman va TUE zarurligini aniqlayman',correct:true,result:'✅ To‘g‘ri. Yordamni kechiktirmang. Ingalyatsion salbutamol uchun WADA shartlarini tekshiring. Zarur bo‘lsa, retroaktiv TUEga ariza berish masalasini aniqlang.'},
-      {text:'TUE ruxsatnomam yöq deb dori qabul qilmayman, nafas siqilishiga chidab turaman',correct:false,result:'❌ XATO! Hayotingizni xavf ostiga qo‘ymang! Sport qoidalari inson hayotidan ustun emas. Shoshilinch tibbiy yordam darhol olinishi shart.'},
-      {text:'Ingalyatordan foydalanaman va buni doping-kontrol kelganda aytmay yaşiraman',correct:false,result:'❌ JUDA XAVFLI! Yashirish — qasddan qoidabuzarlik. Doping protokoliga barcha qabul qilingan dori vositalarini kiritish majburiydir.'}
+      {text:'Şoşilinç yordamni olaman, hujjatlarni saqlayman va TUE zarurligini aniqlayman',correct:true,result:'✅ Töğri. Yordamni keçiktirmang. Ingalyatsion salbutamol uçun WADA şartlarini tekşiring. Zarur bölsa, retroaktiv TUEga ariza beriş masalasini aniqlang.'},
+      {text:'TUE ruxsatnomam yöq deb dori qabul qilmayman, nafas siqilişiga çidab turaman',correct:false,result:'❌ XATO! Hayotingizni xavf ostiga qöymang! Sport qoidalari inson hayotidan ustun emas. Şoşilinç tibbiy yordam darhol olinişi şart.'},
+      {text:'Ingalyatordan foydalanaman va buni doping-kontrol kelganda aytmay yaşiraman',correct:false,result:'❌ JUDA XAVFLI! Yaşiriş — qasddan qoidabuzarlik. Doping protokoliga barça qabul qilingan dori vositalarini kiritiş majburiydir.'}
     ]
   },
   {
-    id:'gosht',
+    id:'goşt',
     icon:'🥩',
     title:'Xorijda göşt iste’moli (Klenbuterol)',
     desc:'Lotin Amerikasi yoki Osiyoda yiğindasiz. Köçadagi kafeda mazali qovurilgan mol göşti taklif qilişdi.',
     color:'#ea580c',
     bg:'#fff7ed',
     choices:[
-      {text:'Köçadagi göştni yemayman, faqat terma jamoa oşpazi yoki sertifikatlangan mehmonxona ovqatini tanlayman',correct:true,result:'✅ TÖĞRI! Ayrim mamlakatlarda chorvachilikda noqonuniy klenbuterol ishlatiladi va go‘sht orqali sportchi bilmagan holda dopingga tushishi mumkin.'},
-      {text:'Göşt oddiy oziq-ovqat, doping bölmaydi deb bemalol yeyman',correct:false,result:'❌ XATO! Tarixda yuzlab xalqaro darajadagi sportchilar klenbuterol bilan ifloslangan go‘sht sababli musbat test topshirgan.'},
-      {text:'Faqat qovurilganini yeyman, olovda moddalar yöqoladi deb öylayman',correct:false,result:'❌ XATO! Termik ishlov (qovurish yoki qaynatish) klenbuterol molekulasini yo‘qotmaydi, u to‘qimalarda saqlanadi.'}
+      {text:'Köçadagi göştni yemayman, faqat terma jamoa oşpazi yoki sertifikatlangan mehmonxona ovqatini tanlayman',correct:true,result:'✅ TÖĞRI! Ayrim mamlakatlarda çorvaçilikda noqonuniy klenbuterol işlatiladi va göşt orqali sportçi bilmagan holda dopingga tuşişi mumkin.'},
+      {text:'Göşt oddiy oziq-ovqat, doping bölmaydi deb bemalol yeyman',correct:false,result:'❌ XATO! Tarixda yuzlab xalqaro darajadagi sportçilar klenbuterol bilan ifloslangan göşt sababli musbat test topşirgan.'},
+      {text:'Faqat qovurilganini yeyman, olovda moddalar yöqoladi deb öylayman',correct:false,result:'❌ XATO! Termik işlov (qovuriş yoki qaynatiş) klenbuterol molekulasini yöqotmaydi, u töqimalarda saqlanadi.'}
     ]
   },
   {
@@ -230,90 +230,12 @@ const scenarios=[
     color:'#991b1b',
     bg:'#fef2f2',
     choices:[
-      {text:'Belgilangan muddatda (10 kun) "B" namunasini ochtirishni talab qilaman va advokat bilan barcha dalillarni yiğaman',correct:true,result:'✅ TÖĞRI! Bu sportchining fundamental huquqi. Muddat ichida B-namunani ochtirish, dori/ovqat cheklari va mustaqil tahlillarni to‘plash kerak.'},
-      {text:'Xatga javob bermayman, özlari xatoni tuşunib yopib yuboradi deb kutaman',correct:false,result:'❌ FOJIALI XATO! Xabarnomaga o‘z vaqtida javob bermaslik aybni tan olishga tenglashtiriladi va maksimal (4 yil) sanksiya belgilanadi.'},
-      {text:'Ijtimoiy tarmoqqa çiqib laboratoriya va taşkilotni tuhmatda ayblab video qöyaman',correct:false,result:'❌ EMOTSIONAL XATO! Ommaviy haqoratlar huquqiy himoyani yo‘qqa chiqaradi va konfidentsiallik qoidalarini buzadi.'}
+      {text:'Belgilangan muddatda (10 kun) "B" namunasini oçtirişni talab qilaman va advokat bilan barça dalillarni yiğaman',correct:true,result:'✅ TÖĞRI! Bu sportçining fundamental huquqi. Muddat içida B-namunani oçtiriş, dori/ovqat çeklari va mustaqil tahlillarni töplaş kerak.'},
+      {text:'Xatga javob bermayman, özlari xatoni tuşunib yopib yuboradi deb kutaman',correct:false,result:'❌ FOJIALI XATO! Xabarnomaga öz vaqtida javob bermaslik aybni tan olişga tenglaştiriladi va maksimal (4 yil) sanksiya belgilanadi.'},
+      {text:'Ijtimoiy tarmoqqa çiqib laboratoriya va taşkilotni tuhmatda ayblab video qöyaman',correct:false,result:'❌ EMOTSIONAL XATO! Ommaviy haqoratlar huquqiy himoyani yöqqa çiqaradi va konfidentsiallik qoidalarini buzadi.'}
     ]
   }
 ];
-
-
-const remindMessages={
-  whereabouts:{
-    emoji:'📍',
-    title:'WHEREABOUTS ESLATMASI',
-    text:`📍 <b>WHEREABOUTS ESLATMASI</b>
-━━━━━━━━━━━━━━━━━━━━
-Assalomu alaykum, {ism}! 
-
-⏰ <b>Bugun ADAMS ni yangilaş vaqti!</b>
-
-📋 Nima qiliş kerak:
-1. ADAMS ga kiring: adams.wada-ama.org
-2. Ertalab soat 06:00—07:00 → joyingizni kiriting
-3. Çorak (3 oylik) ma’lumotni tekşiring
-4. Joy özgarsa — DARHOL yangilang
-
-⚠️ Eslatma: 12 oyda 3 ta missed test = 2 yil!
-
-🌐 doping.uz | sportedu.uz | UzNADO`
-  },
-  tue:{
-    emoji:'💊',
-    title:'TUE MUDDAT ESLATMASI',
-    text:`💊 <b>TUE MUDDAT ESLATMASI</b>
-━━━━━━━━━━━━━━━━━━━━
-Assalomu alaykum, {ism}!
-
-⚠️ <b>TUE muddatingiz yaqinlaşmoqda!</b>
-
-📋 Nima qiliş kerak:
-1. ADAMS da TUE holatini tekşiring
-2. Muddati tugaşiga 30+ kun qolganida yangilaş arizasini bering
-3. Şifokordan yangi tibbiy hujjatlar oling
-4. TUEC javobini 21 kun içida kuting
-
-⚠️ TUE siz taqiqlangan dori içiş = AAF!
-
-📞 UzNADO: talim-uznada.uz`
-  },
-  seminar:{
-    emoji:'🎓',
-    title:'SEMINAR ESLATMASI',
-    text:`🎓 <b>TA’LIM SEMINARI ESLATMASI</b>
-━━━━━━━━━━━━━━━━━━━━
-Assalomu alaykum, {ism}!
-
-📅 <b>Yaqinlaşayotgan ta’lim tadbirlari:</b>
-
-✅ ADEL platformasida yangi kurslar: adel.wada-ama.org
-✅ UzNADO ta’lim: talim-uznada.uz
-✅ Institut yangiliklari: sportedu.uz
-
-💡 Yillik malaka yangilaniş — majburiy!
-
-🌐 Antidoping Ta’lim Portali | doping.uz`
-  },
-  test:{
-    emoji:'📝',
-    title:'TEST ESLATMASI',
-    text:`📝 <b>YILLIK MALAKA TESTI ESLATMASI</b>
-━━━━━━━━━━━━━━━━━━━━
-Assalomu alaykum, {ism}!
-
-🔔 <b>Antidoping bilim testini yangilaş vaqti keldi!</b>
-
-📋 Nima qiliş kerak:
-1. https://doping.uz portaliga kiring
-2. Öz toifangizni tanlang (rahbar/murabbiy/metodist/sportçi)
-3. 20 savollik testni toping
-4. 75% va undan yuqori natijada ism bilan tasdiqnoma olish mumkin
-
-⚠️ Yangilanmagan bilim — xatolar keltirib çiqaradi!
-
-🌐 Antidoping Ta’lim Portali | doping.uz`
-  }
-};
 
 
 try { window.CUR_LANG = localStorage.getItem('site_lang') || 'uz'; } catch(e) { window.CUR_LANG = 'uz'; }
@@ -379,7 +301,7 @@ ru:{
   tg_e_token:'⚠️ Неверный токен бота — проверьте в @BotFather',
   tg_e_other:'⚠️ Ошибка Telegram',
   tg_e_cors:'⚠️ Браузер заблокировал запрос — отключите Adblock/расширения, попробуйте другой браузер',
-  tg_e_blocked:'⚠️ api.telegram.org недоступен — возможно, заблокирован провайдером. Попробуйте VPN или метод Cloudflare Worker (SOZLASH-YORIQNOMA.md)',
+  tg_e_blocked:'⚠️ api.telegram.org недоступен — возможно, заблокирован провайдером. Попробуйте VPN или метод Cloudflare Worker (SOZLAŞ-YORIQNOMA.md)',
   tg_e_wcode:'⚠️ Worker открывается, но в нём НЕТ нужного кода — откройте воркер в Cloudflare → Edit code → вставьте код из cloudflare-worker.js → Deploy',
   tg_e_wpost:'⚠️ Worker работает, но отправка не удалась — обновите страницу (Ctrl+F5) и попробуйте снова',
   tg_e_wblocked:'⚠️ Адрес воркера недоступен — проверьте интернет, либо провайдер блокирует workers.dev (попробуйте VPN)',
@@ -392,14 +314,14 @@ function tr(k){ return (STR[window.CUR_LANG]&&STR[window.CUR_LANG][k]) || STR.uz
 
 
 const RU_DICT = {
-"Qadoqdagi faol moddalarni yozing. Bir nechta bo‘lsa, + bilan ajrating. Qidiruv qurilmangizda bajariladi.":"Введите действующие вещества с упаковки через +. Поиск выполняется на вашем устройстве.",
+"Qadoqdagi faol moddalarni + bilan ajrating. Oddiy qidiruv qurilmada bajariladi. AI yoqilgan bölsa, faqat roziligingiz bilan dori nomi Cloudflare xizmatiga yuboriladi.":"Введите действующие вещества через +. Обычный поиск выполняется на устройстве. Если ИИ доступен, название препарата передаётся в Cloudflare только с вашего согласия.",
 "ANTIDOPING KOMPETENSIYASI":"АНТИДОПИНГОВАЯ КОМПЕТЕНТНОСТЬ",
 "PhD Ta’lim Portali · 2026":"Образовательный портал PhD · 2026",
-"Modullar":"Модули","🤖 AI Dori":"🤖 ИИ Лекарства","📊 Dashboard":"📊 Дашборд","🎯 Trening":"🎯 Тренинг","Toza Sport":"Чистый спорт",
+"Modullar":"Модули","🔍 Dorilar":"🔍 Лекарства","📊 Dashboard":"📊 Дашборд","🎯 Trening":"🎯 Тренинг","Toza Sport":"Чистый спорт",
 "📚 Modullar":"📚 Модули","🔍 Dorilar":"🔍 Лекарства","🎯 Toza Sport":"🎯 Чистый спорт","🔗 Resurslar":"🔗 Ресурсы",
 "🎓 PhD Ilmiy Tadqiqot Loyihasi · sportedu.uz":"🎓 Научно-исследовательский проект PhD · sportedu.uz",
 "Tuzuvçi · PhD tadqiqotçisi · sportedu.uz":"Автор · исследователь PhD · sportedu.uz",
-"Sport tizimidagi rahbarlar, murabbiylar, metodistlar va sportçilar uçun WADA hamda UzNADO xalqaro standartlariga asoslangan ilmiy-metodologik ta’lim tizimi.":"Научно-методическая система обучения для руководителей, тренеров, методистов и спортсменов, основанная на международных стандартах WADA и UzNADO.",
+"Sport tizimidagi rahbarlar, murabbiylar, metodistlar va sportçilar uçun WADA hamda UzNADA xalqaro standartlariga asoslangan ilmiy-metodologik ta’lim tizimi.":"Научно-методическая система обучения для руководителей, тренеров, методистов и спортсменов, основанная на международных стандартах WADA и UzNADA.",
 "Auditoriya":"Аудитории","Mavzu":"Тем","Test savol":"Тест-вопросов","WADA kategoriya":"Категорий WADA","Dorilar bazasi":"База лекарств","Luğat atama":"Терминов",
 "Rahbarlar":"Руководители","Murabbiylar":"Тренеры","Metodistlar":"Методисты","Sportçilar":"Спортсмены",
 "Öquv Modullar":"Учебные модули","Öz toifangizni tanlang":"Выберите свою категорию",
@@ -414,15 +336,14 @@ const RU_DICT = {
 "Antidoping Luğat":"Антидопинговый словарь","WADA atamalarining özbekça izohli luğati — 35+ atama, qidiruv va alifbo filtri.":"Толковый словарь терминов WADA — 35+ терминов, поиск и алфавитный фильтр.",
 "🎥 5 film":"🎥 5 фильмов","🏆 Оскар":"🏆 Оскар","📖 Tahlil":"📖 Анализ","📋 12 holat":"📋 12 случаев","❌→✅ Tahlil":"❌→✅ Анализ","📜 WADA qoida":"📜 Правила WADA","🔤 35+ atama":"🔤 35+ терминов","🔍 Qidiruv":"🔍 Поиск","📌 Harflar":"📌 Алфавит",
 "WADA Ma’lumotlar Bazasi":"База данных WADA","Taqiqlangan moddalar va usullar":"Запрещённые вещества и методы",
-"✨ Barchasi":"✨ Все","P1 Beta-blokatorlar":"P1 Бета-блокаторы","S0 Tasdiqlanmagan":"S0 Неодобренные","Monitoring":"Мониторинг",
+"✨ Barçasi":"✨ Все","P1 Beta-blokatorlar":"P1 Бета-блокаторы","S0 Tasdiqlanmagan":"S0 Неодобренные","Monitoring":"Мониторинг",
 "S1 Anaboliklar":"S1 Анаболики","S2 Peptidlar":"S2 Пептиды","S3 Beta-2":"S3 Бета-2","S4 Gormonlar":"S4 Гормоны","S5 Diuretiklar":"S5 Диуретики","S6 Stimulyator":"S6 Стимуляторы","S7 Narkotik":"S7 Наркотики","S8 Kannabinoid":"S8 Каннабиноиды","S9 Glyukokort.":"S9 Глюкокорт.","M1 Qon":"M1 Кровь","M2 Kimyoviy":"M2 Химические","M3 Gen":"M3 Гены",
 "S1 Anabolik steroidlar":"S1 Анаболические стероиды","S2 Peptid gormonlar":"S2 Пептидные гормоны","S3 Beta-2 agonistlar":"S3 Бета-2-агонисты","S4 Gormon antagonistlari":"S4 Антагонисты гормонов","S6 Stimulyatorlar":"S6 Стимуляторы","S7 Narkotiklar":"S7 Наркотики","S8 Kannabinoidlar":"S8 Каннабиноиды","S9 Glyukokortikoidlar":"S9 Глюкокортикоиды","M1 Qon manipulyatsiyasi":"M1 Манипуляции с кровью","M2 Kimyoviy manipulyatsiya":"M2 Химические манипуляции","M3 Gen dopingi":"M3 Генный допинг",
-"📱 Mobil qurilmada to'liq qulay ko'rinish":"📱 Мобильный вид",
+"📱 Mobil qurilmada töliq qulay köriniş":"📱 Мобильный вид",
 "Barça kategoriyalar":"Все категории","Modda nomi":"Название вещества","Misollar":"Примеры","Ta’siri":"Действие","Xavf darajasi":"Уровень риска",
-"Özbekistonda birinçi":"Впервые в Узбекистане","AI Dori Tekşirgiç":"ИИ-проверка лекарств",
-"Istalgan dori, qöşimça yoki mahsulot nomini yozing — AI Dori Tekşirgiç WADA 2026 qoidalari asosida javob beradi":"Введите название любого лекарства, добавки или продукта — ИИ-проверка ответит по правилам WADA 2026",
-"🤖 AI Tekşirgiç":"🤖 ИИ-проверка","📋 Tezkor Qidiruv":"📋 Быстрый поиск","🤖 AI Tekşir":"🤖 Проверить","🔍 Qidiriş":"🔍 Поиск",
-"Topilmadi — AI Tekşirgiçdan foydalaning":"Не найдено — воспользуйтесь ИИ-проверкой",
+"Özbekistonda birinçi":"Впервые в Узбекистане","Dori tekşirgiç":"Проверка лекарств",
+"🔍 Dori tekşirgiç":"🔍 Проверка","📋 Tezkor Qidiruv":"📋 Быстрый поиск","Tekşiriş":"Проверить","🔍 Qidiriş":"🔍 Поиск",
+"Topilmadi. Faol moddalarni kiriting.":"Не найдено. Введите действующие вещества.",
 "Mening Progress Dashboard":"Мой дашборд прогресса","Test natijalarim, özlaştiriş tasdiqnomalari, reyting":"Мои результаты, подтверждения освоения, рейтинг",
 "📊 Şaxsiy Natijalar":"📊 Личные результаты","Test topşirgan bölsangiz — natijalaringiz şu yerda saqlanadi":"Если вы сдавали тест — результаты сохраняются здесь",
 "📈 Modul Natijalari":"📈 Результаты модулей","🏆 Özlaştirilgan modullar":"🏆 Освоенные модули","🏅 Top Natijalar":"🏅 Лучшие результаты",
@@ -439,14 +360,14 @@ const RU_DICT = {
 "Javobgarlik":"Ответственность","Strict Liability — organizmingizda topilgan har qanday modda uçun şaxsan javobgarsiz.":"Strict Liability — вы лично отвечаете за любое вещество, найденное в организме.",
 "❓ Köp Beriladigan Savollar":"❓ Часто задаваемые вопросы","Antidoping böyiça FAQ":"FAQ по антидопингу",
 "14 ta savol-javob — bosib oçing":"14 вопросов и ответов — нажмите, чтобы открыть",
-"Rasmiy Resurslar":"Официальные ресурсы","WADA, UzNADO, Institut va boşqa rasmiy platformalar":"WADA, UzNADO, институт и другие официальные платформы",
+"Rasmiy Resurslar":"Официальные ресурсы","WADA, UzNADA, Institut va boşqa rasmiy platformalar":"WADA, UzNADA, институт и другие официальные платформы",
 "© 2026 · Antidoping Kompetensiyasi Ta’lim Portali · PhD Ilmiy Tadqiqot · sportedu.uz":"© 2026 · Образовательный портал антидопинговой компетентности · Научное исследование PhD · sportedu.uz",
 "📝 Rahbarlar testi — 20 savol":"📝 Тест для руководителей — 20 вопросов",
 "📝 Murabbiylar testi — 20 savol":"📝 Тест для тренеров — 20 вопросов",
 "📝 Metodistlar testi — 20 savol":"📝 Тест для методистов — 20 вопросов",
 "📝 Sportçilar testi — 20 savol":"📝 Тест для спортсменов — 20 вопросов",
 "@antidopi kanali (ixtiyoriy)":"Канал @antidopi (по желанию)",
-"Tasdiqnomani yuklab olish yoki kanalga joylashni o‘zingiz tanlaysiz.":"Вы сами решаете, скачать подтверждение или поделиться им в канале.",
+"Tasdiqnomani yuklab oliş yoki kanalga joylaşni özingiz tanlaysiz.":"Вы сами решаете, скачать подтверждение или поделиться им в канале.",
 "📢 Kanalga ötiş →":"📢 Перейти в канал →",
 "Ma’lumotlaringizni kiriting":"Введите ваши данные",
 "🚀 Testni boşlaş":"🚀 Начать тест","✅ Natijani köriş":"✅ Показать результат","🔄 Qayta boşlaş":"🔄 Начать заново",
@@ -465,7 +386,7 @@ const RU_DICT = {
 ,"Saydaliyev Muhammad Sodiq Möminjon öğli":"Сайдалиев Мухаммад Содик Муминжон угли"
 ,"Jismoniy tarbiya va sport böyiça mutaxassislarni qayta tayyorlaş va malakasini oşiriş instituti (PhD tadqiqotçi Saydaliyev M.S.) tomonidan sportçilar, murabbiylar va mutaxassislarning malakasini oşiriş hamda bilmasdan dopingga tuşib qolişning oldini oliş maqsadida yaratilgan milliy antidoping ta’lim portali.":"Национальный антидопинговый образовательный портал, созданный Институтом переподготовки и повышения квалификации специалистов по физической культуре и спорту (PhD-исследователь Сайдалиев М.С.) для повышения квалификации и профилактики непреднамеренного допинга."
 ,"Antidoping audio darslari":"Антидопинговые аудиоуроки"
-,"Sportçilar va tinglovçilar uçun 13 ta audio dars. Tinglang, töliq matnini öqing va Word shaklida yuklab oling.":"13 аудиоуроков для спортсменов и слушателей. Слушайте, читайте полный текст и скачивайте в Word."
+,"Sportçilar va tinglovçilar uçun 13 ta audio dars. Tinglang, töliq matnini öqing va Word şaklida yuklab oling.":"13 аудиоуроков для спортсменов и слушателей. Слушайте, читайте полный текст и скачивайте в Word."
 ,"🎙 13 ta audio":"🎙 13 аудио"
 ,"📄 Word matn":"📄 Текст Word"
 ,"13 ta audio maşğulot · tinglaş va mustaqil örganiş":"13 аудиозанятий · прослушивание и самообучение"
@@ -490,11 +411,11 @@ const HTML_SWAP_LIST = [
 
 
 const PH_I18N = [
-["wada-search","Поиск вещества..."],
-["drug-input","Введите название лекарства..."],
-["ai-drug-input","Например: Ибупрофен, Сальбутамол, Витамин C..."],
-["faq-search","Поиск вопроса..."],
-["gloss-search","Поиск термина..."],
+["wada-search","Поиск вещества...","Поиск по списку ВАДА"],
+["drug-input","Название препарата","Быстрый поиск препарата"],
+["ai-drug-input","Препарат","Препарат или действующее вещество"],
+["faq-search","Поиск вопроса...","Поиск по вопросам"],
+["gloss-search","Поиск термина...","Поиск по словарю"],
 ["rahbar-ism","Имя и фамилия (например: Алишер Каримов)"],
 ["rahbar-tashkilot","Организация / институт"],
 ["murabbiy-ism","Имя и фамилия"],
@@ -516,7 +437,7 @@ window.scenariosRu=[
   {id:'bad',icon:'💊',title:'Друг предложил БАД',desc:'Перед соревнованием друг предложил «100% натуральную, безопасную» протеиновую добавку.',color:'#d97706',bg:'#fffbeb',
    choices:[
     {text:'Спасибо, но пусть покажет сертификат, потом спрошу координатора',correct:true,result:'✅ ВЕРНО! Перед приёмом любой добавки: сертификат Informed Sport/NSF + одобрение координатора. Слово «натуральный» — не гарантия.'},
-    {text:'Говорит «натуральный» — попробую',correct:false,result:'❌ ОШИБКА! В 12-25% несертифицированных БАД найдены следы запрещённых веществ. Надпись «натуральный» ничего не гарантирует.'},
+    {text:'Говорит «натуральный» — попробую',correct:false,result:'❌ ОШИБКА! В БАД могут быть вещества, не указанные на этикетке. Надпись «натуральный» ничего не гарантирует.'},
     {text:'Выпью после соревнования',correct:false,result:'⚠️ НЕВЕРНО! Запрещённые вещества запрещены и вне соревнований (M1, S1, S2 и др.). После соревнования тоже опасно.'}
    ]},
   {id:'gripp',icon:'🤧',title:'Заболели перед стартом',desc:'За 2 дня до соревнования признаки гриппа. Врач выписал незнакомое лекарство.',color:'#2563eb',bg:'#eff6ff',
@@ -555,7 +476,7 @@ window.scenariosRu=[
     {text:'Фармацевт — специалист, доверюсь ему',correct:false,result:'❌ ОШИБКА! Обычный фармацевт не знает антидопинговых требований WADA.'},
     {text:'Если упаковка и цвет похожи — куплю',correct:false,result:'❌ ОШИБКА! Внешнее сходство не гарантирует безопасность состава.'}
    ]},
-  {id:'qochish',icon:'🏃',title:'Предложение сбежать от контроля',desc:'Вечером сокомандник зовёт: «Завтра контроль, давай уедем из отеля!».',color:'#475569',bg:'#f8fafc',
+  {id:'qoçiş',icon:'🏃',title:'Предложение сбежать от контроля',desc:'Вечером сокомандник зовёт: «Завтра контроль, давай уедем из отеля!».',color:'#475569',bg:'#f8fafc',
    choices:[
     {text:'Откажусь и останусь: чистый спортсмен не бежит от теста',correct:true,result:'✅ ВЕРНО! Уклонение или побег от контроля (ст. 2.3 Кодекса) приравнивается к 4 годам дисквалификации.'},
     {text:'Уеду с ним на один день за город',correct:false,result:'❌ РОКОВАЯ ОШИБКА! Побег расценивается как умышленное грубое нарушение.'},
@@ -567,7 +488,7 @@ window.scenariosRu=[
     {text:'Откажусь от лекарства из-за отсутствия TUE и буду терпеть удушье',correct:false,result:'❌ ОШИБКА! Ни в коем случае не рискуйте жизнью! Спортивные правила не стоят выше жизни человека. Скорая помощь оказывается немедленно.'},
     {text:'Воспользуюсь ингалятором, а на допинг-контроле скрою этот факт',correct:false,result:'❌ ОЧЕНЬ ОПАСНО! Сокрытие факта приёма — прямое нарушение. В протокол допинг-контроля обязательно вносятся все принятые препараты.'}
    ]},
-  {id:'gosht',icon:'🥩',title:'Мясо за рубежом (кленбутерол)',desc:'На сборах в Латинской Америке или Азии. В уличном кафе предлагают блюдо из говядины.',color:'#ea580c',bg:'#fff7ed',
+  {id:'goşt',icon:'🥩',title:'Мясо за рубежом (кленбутерол)',desc:'На сборах в Латинской Америке или Азии. В уличном кафе предлагают блюдо из говядины.',color:'#ea580c',bg:'#fff7ed',
    choices:[
     {text:'Не буду есть подозрительное мясо, выберу проверенное питание в отеле или от повара команды',correct:true,result:'✅ ВЕРНО! В ряде стран в животноводстве нелегально применяют кленбутерол, и через мясо спортсмен может неумышленно получить положительную допинг-пробу.'},
     {text:'Мясо — это просто еда, допинга там быть не может, съем',correct:false,result:'❌ ОШИБКА! В истории спорта сотни атлетов становились жертвами загрязнённого кленбутеролом мяса.'},

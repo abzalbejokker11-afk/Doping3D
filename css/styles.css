@@ -80,7 +80,7 @@ nav a.active{background:var(--blue-light);color:var(--blue);font-weight:700}
 .ext-links{display:flex;gap:6px}
 .ext-links a{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;text-decoration:none;transition:.2s;white-space:nowrap}
 .btn-wada{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}.btn-wada:hover{background:#dc2626;color:#fff}
-.btn-uznado{background:#ccfbf1;color:#0f766e;border:1px solid #99f6e4}.btn-uznado:hover{background:#0d9488;color:#fff}
+.btn-uznada{background:#ccfbf1;color:#0f766e;border:1px solid #99f6e4}.btn-uznada:hover{background:#0d9488;color:#fff}
 .btn-inst{background:var(--blue-light);color:var(--blue);border:1px solid var(--blue-mid)}.btn-inst:hover{background:var(--blue);color:#fff}
 /* Til almashtirgich */
 .lang-toggle{display:flex;gap:2px;background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:20px;padding:2px;flex-shrink:0}
@@ -329,7 +329,7 @@ html.nx.dark .wada-count{background:rgba(56,189,248,.12);color:#38bdf8}
 .modal-ext{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .modal-ext a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;padding:7px 16px;border-radius:30px;transition:.2s}
 .mel-wada{background:var(--red);color:#fff}.mel-wada:hover{background:#b91c1c}
-.mel-uznado{background:var(--teal);color:#fff}.mel-uznado:hover{background:#0f766e}
+.mel-uznada{background:var(--teal);color:#fff}.mel-uznada:hover{background:#0f766e}
 .mel-inst{background:var(--blue);color:#fff}.mel-inst:hover{background:#1d4ed8}
 .mel-neutral{background:#fff;color:var(--navy);border:1.5px solid var(--border)}.mel-neutral:hover{background:var(--blue-light)}
 .modal-tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:24px;overflow-x:auto;padding-bottom:0;background:#fff;border-radius:12px 12px 0 0;padding:4px 4px 0}
@@ -796,7 +796,7 @@ html.nx #checker-sec button[id^="tab-"][style*="240, 192, 64"],html.nx #checker-
 html.nx #ai-drug-input,html.nx #drug-input{width:100%;padding:17px 18px 17px 64px!important;font-size:15.5px!important;border-radius:16px!important;background:#fff!important;border:2px solid rgba(255,255,255,.85)!important;color:#0b2a55!important;box-shadow:0 12px 30px -14px rgba(7,30,90,.6)}
 html.nx #drug-input{padding-left:18px!important}
 html.nx #ai-drug-input:focus,html.nx #drug-input:focus{border-color:#fde047!important;box-shadow:0 0 0 4px rgba(253,224,71,.35),0 14px 36px -10px rgba(7,30,90,.6)!important;outline:none}
-html.nx #ai-drug-input::placeholder,html.nx #drug-input::placeholder{color:#6b84a8}
+html.nx #ai-drug-input::placeholder,html.nx #drug-input::placeholder{color:#465d7d;opacity:1}
 .nx-ai-field{position:relative;flex:1;min-width:0}
 .nx-ai-field .nx-orb{position:absolute;left:15px;top:50%;margin-top:-17px;pointer-events:none}
 html.nx #ai-btn{background:linear-gradient(110deg,#7c3aed,#ec4899,#f59e0b,#7c3aed)!important;background-size:250% 100%;color:#fff!important;animation:nx-shimmer 4s linear infinite;border-radius:16px!important;padding:0 28px!important;font-size:14.5px!important;text-shadow:0 1px 8px rgba(0,0,0,.35);box-shadow:0 12px 30px -8px rgba(124,58,237,.8);transition:transform .25s}
@@ -872,7 +872,6 @@ html.nx-js.nx .nx-rv.nx-in{opacity:1;transform:none}
   html.nx #checker-ai>div:first-child{flex-direction:column}
   html.nx #ai-btn{padding:15px!important}
   html.nx #ai-drug-input{font-size:14px!important}
-  .nx-fab{right:8px;bottom:76px;padding:6px}
   html.nx .section-title{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1278,16 +1277,17 @@ html.nx.dark .nxr-note,html.nx.dark .nxr-alt,html.nx.dark .nxr-act ul,html.nx.da
 
 /* Telefonlar uchun ixcham joylashuv */
 .mobile-nav .mobile-sound{display:none}
+.mobile-brand{display:none}
 @media(max-width:600px){
-  html.nx header{margin:0!important;padding-top:env(safe-area-inset-top,0px);border-radius:0}
+  html.nx header{top:0;margin:0!important;padding-top:env(safe-area-inset-top,0px);border-radius:0}
   html.nx .header-wrap{height:60px;padding:0 max(12px,env(safe-area-inset-left,0px));gap:8px}
   html.nx .logo{flex:1;min-width:0;gap:8px}
   html.nx .logo-icon{width:34px;height:34px;font-size:17px}
-  html.nx .logo-text .logo-title{font-size:10px;line-height:1.2;white-space:normal;letter-spacing:.15px}
-  html.nx .logo-text p{font-size:9px;line-height:1.3;white-space:normal}
+  html.nx .logo-text .logo-title{font-size:12px;line-height:1.2;white-space:normal;letter-spacing:0}
+  html.nx .logo-text p{font-size:12px;line-height:1.3}
   html.nx #theme-btn,html.nx #sound-btn,html.nx .hamburger{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;flex-shrink:0}
   html.nx .hamburger{padding:10px;align-items:center;justify-content:center}
-  html.nx .lang-toggle button{min-height:38px;padding:5px 8px;font-size:12px}
+  html.nx .lang-toggle button{min-height:44px;min-width:44px;padding:5px 8px;font-size:12px}
   html.nx .mobile-nav{top:calc(60px + env(safe-area-inset-top,0px));left:8px;right:8px;max-height:calc(100vh - 72px - env(safe-area-inset-top,0px));max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:14px}
   html.nx .mobile-nav a{min-height:44px;display:flex;align-items:center;font-size:14px;padding:10px 12px}
   html.nx .hero{padding:8px 12px 4px!important}
@@ -1295,7 +1295,7 @@ html.nx.dark .nxr-note,html.nx.dark .nxr-alt,html.nx.dark .nxr-act ul,html.nx.da
   html.nx .hero-glass-box{padding:14px 12px!important;gap:9px}
   html.nx .hero-glass-box h1{font-size:clamp(23px,6vw,30px)!important}
   html.nx .hero-glass-box .hero-lead-text{font-size:14px!important;line-height:1.5!important}
-  html.nx .hero-glass-box .author-sub{font-size:11px;line-height:1.4}
+  html.nx .hero-glass-box .author-sub{font-size:12px!important;line-height:1.4}
   html.nx .hero-glass-box .nx-btn{min-height:44px;white-space:normal;font-size:14px}
   html.nx .role-section{padding:22px 12px}
   html.nx .role-grid{grid-template-columns:1fr!important;gap:10px}
@@ -1303,9 +1303,9 @@ html.nx.dark .nxr-note,html.nx.dark .nxr-alt,html.nx.dark .nxr-act ul,html.nx.da
   html.nx .role-card .rc-icon{grid-area:icon;width:52px;height:52px;margin:0!important;display:flex;align-items:center;justify-content:center}
   html.nx .role-card .rc-icon img{width:52px;height:52px;object-fit:contain}
   html.nx .role-card h3{grid-area:title;margin:0;padding-right:22px;font-size:16px}
-  html.nx .role-card p{grid-area:desc;margin:0;font-size:13px;line-height:1.45}
+  html.nx .role-card p{grid-area:desc;margin:0;font-size:14px;line-height:1.45}
   html.nx .role-card .rc-meta{grid-area:meta;margin:4px 0 0;gap:4px;justify-content:flex-start;flex-wrap:wrap}
-  html.nx .role-card .rc-tag{font-size:10px;padding:3px 7px}
+  html.nx .role-card .rc-tag{font-size:12px;padding:3px 7px}
   html.nx .role-card .rc-arrow{top:14px;right:12px}
   html.nx .section-title{font-size:clamp(22px,6vw,28px)}
   html.nx .section-sub{font-size:14px;line-height:1.55}
@@ -1318,7 +1318,7 @@ html.nx.dark .nxr-note,html.nx.dark .nxr-alt,html.nx.dark .nxr-act ul,html.nx.da
   html.nx #ai-drug-input,html.nx #drug-input{width:100%;min-height:46px}
   html.nx #ai-btn,html.nx #checker-db > div:first-child button{width:100%;min-height:44px}
   html.nx .wada-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
-  html.nx .wada-chip{flex-shrink:0;min-height:38px}
+  html.nx .wada-chip{flex-shrink:0;min-height:44px}
   html.nx .modal-box{height:100vh;height:100dvh;max-height:100dvh}
   html.nx .modal-header{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}
   html.nx .modal-header-icon{width:40px;height:40px;font-size:28px}
@@ -1331,16 +1331,21 @@ html.nx.dark .nxr-note,html.nx.dark .nxr-alt,html.nx.dark .nxr-act ul,html.nx.da
   html.nx .acc-head{padding:12px;font-size:15px}
   html.nx .acc-body,html.nx .q-item,html.nx .quiz-wrap{padding:12px}
   html.nx .q-opt{min-height:44px;padding:10px 12px;line-height:1.45}
-  html.nx #scrollTop{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px}
 }
 @media(max-width:480px){
   html.nx #sound-btn{display:none!important}
+  html.nx .logo-text{display:none}
+  html.nx .mobile-brand{display:inline;font-size:16px;font-weight:800;color:var(--navy)}
+  html.nx.dark .mobile-brand{color:#e2e8f0}
   html.nx .mobile-nav .mobile-sound{display:flex;align-items:center;min-height:44px;padding:10px 12px;text-align:left;background:var(--blue-light);color:var(--navy);border:1px solid var(--border);border-radius:8px;font:inherit;font-weight:600}
 }
-@media(max-width:360px){
+@media(max-width:380px){
   html.nx .header-wrap{gap:5px;padding:0 8px}
-  html.nx .logo-icon{width:30px;height:30px}
-  html.nx .logo-text .logo-title{font-size:9px}
+  html.nx .logo-icon{width:28px;height:28px;font-size:16px}
+  html.nx .lang-toggle{padding:0;gap:0}
+}
+@media(max-width:342px){
+  html.nx .logo-icon{display:none}
 }
 html.nx.dark .mobile-nav .mobile-sound{background:#132347;color:#e2e8f0}
 
@@ -1367,7 +1372,8 @@ html.nx.dark .scenario-card-item>p{color:#e2e8f0!important}
 html.nx #checker-sec .nxr-links a{overflow-wrap:anywhere}
 html.nx .nxr-nm,html.nx .nxr-q{overflow-wrap:anywhere}
 html.nx #checker-sec .nxr-note{display:block;line-height:1.55}
-html.nx #checker-sec .nxr-links a{display:inline-flex;align-items:center;min-height:40px}
+html.nx #checker-sec .nxr-links a{display:inline-flex;align-items:center;min-height:44px}
+html.nx #checker-sec .nlm-notice{display:block;max-width:860px;margin:12px auto 0;padding:12px 14px;border-radius:12px;color:white;background:#102e52;font-size:14px;line-height:1.55}
 @media(max-width:760px){
   html.nx .modal-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:2px}
   html.nx .modal-tabs .tab-btn{min-width:0;flex:1 0 30%;white-space:normal;overflow-wrap:anywhere;padding:7px 3px!important;font-size:12px!important;min-height:44px}
@@ -1375,8 +1381,9 @@ html.nx #checker-sec .nxr-links a{display:inline-flex;align-items:center;min-hei
   html.nx #checker-ai>div:first-child,html.nx #checker-db>div:first-child{flex-wrap:wrap}
   html.nx .nx-ai-field,html.nx #drug-input{min-width:150px;flex:1 0 auto!important}
   html.nx #checker-ai>div:first-child>button,html.nx #checker-db>div:first-child>button{flex:1 0 auto;min-height:44px}
-  html.nx .nx-fab{transition:opacity .15s}
-  html.nx body:has(#checker-sec input:focus,#wada-search:focus) .nx-fab,html.nx body:has(.modal-overlay.open) .nx-fab{visibility:hidden}
+  /* The hero and menu already link to the checker. Keep both corners clear for reading. */
+  html.nx .nx-fab{display:none}
+  html.nx #scrollTop{position:static;margin:14px auto 0}
   html.nx .modal-overlay:not(.open){backdrop-filter:none!important}
   html.nx #checker-sec .nxr-foot,html.nx #checker-sec .nxr-sum{flex-wrap:wrap}
 }
@@ -1396,11 +1403,27 @@ html.nx .nx-chips .athlete-shortcut:hover{background:#dbebff}
  html.nx #checker-sec .nxr-top{flex-wrap:wrap}
  html.nx #checker-sec .nxr-ttl{min-width:0}
  html.nx #checker-sec .nxr-note{font-size:14px}
- html.nx #checker-sec #ai-quick-list>*, html.nx .quick-drug{min-height:36px}
  html.nx #checker-sec .nxr-links{flex-wrap:wrap;gap:6px}
 }
 
 html.nx:not(.dark) #infoband .flip3d{--teal:#0b6c68;--muted:#42546c;--orange:#ad430b}
+html.nx.dark #infoband{background:var(--surface)!important;--teal:#72e7ca;--blue:#93c5fd;--orange:#fdba74;--muted:#cbd5e1}
+#infoband .source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#infoband .resource-tile{
+  display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:72px;
+  padding:10px;border:1px solid #aadbd9;border-radius:12px;background:#effbf9;color:#0b605b;
+  text-decoration:none;line-height:1.35;font-size:14px;overflow-wrap:anywhere
+}
+#infoband .resource-tile:nth-child(n+3){background:#eff6ff;border-color:#bdd6fb;color:#134494}
+#infoband .resource-tile:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+#infoband .resource-tile strong{font-weight:800}
+html.dark #infoband .resource-tile{background:#103536;border-color:#306762;color:#b0f6eb}
+html.dark #infoband .resource-tile:nth-child(n+3){background:#132f57;border-color:#305682;color:#c2e0ff}
+@media(max-width:480px){
+  #infoband>div{padding:0 12px!important}
+  #infoband .flip3d{padding:20px 8px!important}
+  #infoband .resource-tile{padding:10px 8px}
+}
 html.nx #checker-sec #ai-result:empty,html.nx #checker-sec #drug-results:empty{display:none}
 
 /* Skip layout and painting of distant sections on mobile browsers. */
@@ -1409,9 +1432,8 @@ html.nx #checker-sec #ai-result:empty,html.nx #checker-sec #drug-results:empty{d
   #roles .lc-guide-bar{content-visibility:auto;contain-intrinsic-size:auto 600px}
 }
 @media(max-width:760px){
- html.nx .hero-glass-box .nx-chips{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px}
- html.nx .hero-glass-box .nx-chips>*{font-size:11px;padding:6px 8px;white-space:normal;line-height:1.35}
- html.nx .hero-glass-box .nx-chips .athlete-shortcut{min-height:36px}
+ html.nx .hero-glass-box .nx-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ html.nx .hero-glass-box .nx-chips>*{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:6px;white-space:normal;line-height:1.35}
  html.nx .hero-bg-banner,html.nx .hero-glass-box,html.nx .role-card,html.nx .extra-card{backdrop-filter:none!important}
  html.nx .rc-arrow{animation:none}
 }
@@ -1546,3 +1568,48 @@ html.nx:not(.dark) .wada-answer :is(.nxr-foot,.nxr-foot span,.nxr-q,.nxr-others 
 html.nx.dark .wada-answer :is(.nxr-st,.nxr-links a){color:#b7e5ff}
 html.nx:not(.dark) #checker-sec .wada-table-wrap{background:#fff;border-radius:10px}
 #checker-sec .wada-table td{overflow-wrap:anywhere}
+
+/* Phone targets include controls rendered on demand by the lesson and search scripts. */
+@media(max-width:600px){
+  html.nx :is(button,summary,[role="button"],.faq-q,.quick-drug,.nx-sg,.quiz-choice,.faq-search input,.gloss-search input,.audio-progress,.audio-speed select){
+    min-width:44px!important;min-height:44px!important
+  }
+  html.nx :is(.checker-help,.wada-source,.nxr-links,.modal-ext,.film-links,.src-box,.v11-topic-nav,.v11-links,footer) a,html.nx footer label{
+    display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px
+  }
+  html.nx footer label{gap:10px;cursor:pointer;text-align:left}
+  html.nx .audio-controls button{flex:0 1 auto;padding:7px 8px}
+  html.nx .audio-controls .primary{flex:1 0 auto}
+  html.nx .audio-speed{flex-wrap:wrap}
+  html.nx .wada-source{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}
+  html.nx .wada-source .separator{display:none}
+  html.nx .wada-source a{max-width:100%;overflow-wrap:anywhere}
+  html.nx .faq-search input,html.nx .gloss-search input{color:#102e52}
+  html.nx #checker-sec{background:linear-gradient(135deg,#154da5,#005a92)!important}
+  html.nx #checker-sec #ai-quick-list>*,html.nx #checker-sec .quick-drugs>*{background:#12437c!important}
+  html.nx #checker-sec #ai-btn{background:linear-gradient(110deg,#6336c1,#b42374)!important}
+  html.nx #checker-sec .checker-help :is(a,button){color:white}
+  html.nx #checker-sec button[id^="tab-"]{flex:1;padding:10px 6px!important;overflow-wrap:anywhere}
+  html.nx #checker-sec .nx-ai-field #ai-drug-input{padding-right:8px!important}
+  html.nx :is(.section-label,.extra-card .ec-tag,.wada-hint,.badge-s,.badge-m,.badge-p,.link-card .lc-btn,
+    .quick-drug,.dr-status,.dr-field strong,.ts-lbl,.fp-badge,.fi-meta,.ct-meta,.gi-en,.q-num,.audio-dl-btn,
+    .dash-privacy-note,.nxr-st,.nxr-conf,.nxr-adv small,.nxr-foot,.nx-recent small,.src-box small,.tm-b b,
+    .faq-cat,.gloss-alpha button,.audio-time,.audio-item small,
+    .cp-head p,#plan-clock span,[style*="font-size:11px"]){font-size:12px!important}
+  html.nx :is(.extra-card p,.lc-guide-bar p,.links-inner p,.faq-q,.faq-a,.wada-col-ex,.wada-col-eff,
+    .scenario-card-item p,.scenario-card-item button,.gi-def,.fi-desc,.fi-analysis p,.case-step p,.cs-conclusion p,
+    .q-opt,.info-card p,.toza-card li,.toza-princ p,.tl-item p,.nxr-adv p,.nxr-note,.quiz-choice,
+    .v11-practice,.v11-warning,.v11-case,#infoband [style*="font-size:13px"]){font-size:14px!important}
+}
+
+/* Optional remote checks. No third-party code in the main page. */
+.worker-check{margin:auto;padding:18px;max-width:95vw;background:#fff;color:#12345a;border:0;border-radius:16px}
+.worker-check::backdrop{background:#05182db3}
+.worker-check iframe{display:block;border:0;margin:0 auto}
+.worker-check button,.parse-box button{display:block;margin:10px auto 0;background:#134494;color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;padding:10px 14px;min-height:44px;cursor:pointer;max-width:100%;white-space:normal}
+.parse-box{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.parse-box label{display:block;min-height:44px;cursor:pointer}
+.parse-box input{width:18px;height:18px;vertical-align:middle}
+.parse-box button:disabled{background:#52627a;color:white;cursor:default}
+.parse-answer:not(:empty){margin-top:12px}
+html.nx.dark .parse-box,html.nx.dark .parse-box label{color:#e1eeff}

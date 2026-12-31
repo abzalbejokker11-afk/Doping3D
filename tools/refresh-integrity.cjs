@@ -41,6 +41,10 @@ for(const name of ['competition','quiz']){
 if(hashes.length!==5)throw Error('Review the list of expected scripts');
 output=output.replace(/; script-src [^;]+;/, "; script-src 'self' 'strict-dynamic' "+hashes.map(h=>"'"+h+"'").join(' ')+';');
 if(!output.includes("'strict-dynamic'"))throw Error('Missing CSP');
+const sitekey=output.match(/<meta name="turnstile-sitekey" content="([^"]*)">/)[1];
+if(sitekey&&!/^[a-zA-Z0-9_-]{8,100}$/.test(sitekey))throw Error('Invalid public site key');
+const frame=sitekey?'https://antidoni-tg.abzalbejokker11.workers.dev/challenge':"'none'";
+output=output.replace(/; frame-src [^;]+;/,'; frame-src '+frame+';');
 changes.set('index.html',output);
 const files=['index.html',css,...scripts,'manifest.json','js/quiz.js','js/competition.js',
   'js/rxnorm-index.json','js/local-products.json','audio/transcripts.json'];
