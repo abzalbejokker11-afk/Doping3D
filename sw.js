@@ -1,8 +1,8 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
 // Generated asset pins start
 const PINS = Object.freeze({
-  "index.html": "sha384-Nr0cmwPacbz9OFbxTxMt79wQumgI2LmAZOtrWCe134hVGgVr5eu8I03TUlXD99oI",
-  "css/styles.css": "sha384-YL2bd7BJpqTEbkUvG5qkNb/fXeqaU46saTZskdlmm6wlTVSQm7vWm2bdFPT3FeQe",
+  "index.html": "sha384-QAqAsbzd3VaY9NAkQMpBn4LJgKbQScz7610u/LhATsHC5fRyXpm42M4R+knOQCuX",
+  "css/styles.css": "sha384-ePpKD56WkSEBA9hsDr6gLoTCw3ckgsT16CBmQ+0PR4cd1IGUYWd7m6LMHBwNEk/v",
   "js/data.js": "sha384-3ZIwmIYJsiJalfGtvhfhKCdet3/md4QAajSsVIyn/blvZF3v93Zos6VeltFf0GuT",
   "js/app.js": "sha384-G7d3Hnc7i2gA77q747MEZKmqFFvNlvG9D4u9Nbh+o1m33MjziH+jduMw8DoI/Z3E",
   "js/drug-lookup.js": "sha384-QvnJlUMcXwHb69MuYZSzcyPG8bO/hjwK9pT4Mq5y8DDogVSdkzzKXjRR/Jlj6fFq",
@@ -14,19 +14,19 @@ const PINS = Object.freeze({
   "js/local-products.json": "sha384-k0+xg0Bn4h8PUhg134R1hqAj/pzGpVMnEKg3AegjwPjof6k6BrBaSYQmM1czcUCI",
   "audio/transcripts.json": "sha384-CbMy10dgqkbXauZMJGoZosAD2If9DdkBJ1nAmw/r5pDpNe3WDEpMTTnCDZK3qXos"
 });
-const CACHE_NAME = 'doping-app-7771b50971f0b6349cab';
+const CACHE_NAME = 'doping-app-1a2bfdf007756d29a296';
 // Generated asset pins end
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
 const CORE = [
-  './', './css/styles.css?v=hero1', './js/data.js?v=audit1',
+  './', './css/styles.css?v=hero2', './js/data.js?v=audit1',
   './js/app.js?v=hero1', './js/drug-lookup.js?v=audit1',
   './js/search.js?v=audit1', './manifest.json'
 ].map(local);
 const OPTIONAL = ['quiz','competition'].map(name=>local('./js/'+name+'.js?v=audit1'));
 const STATIC = new Set(CORE.concat(OPTIONAL,[
   './audio/transcripts.json?v=audit1', './js/rxnorm-index.json?v=uzmed1', './js/local-products.json?v=audit1',
-  './assets/athletes/Diyora.jpg','./assets/athletes/Sindarov.jpg','./assets/athletes/Baxodir.jpg','./assets/athletes/Madrimov.jpg', './assets/img/favicon.png',
+  './assets/athletes/Diyora.webp','./assets/athletes/Sindarov.webp','./assets/athletes/Baxodir.jpg','./assets/athletes/Madrimov.jpg', './assets/img/favicon.png',
   ...['rahbar','murabbiy','sportchi','metodist'].map(role=>'./assets/img/icon-'+role+'.webp'),
   ...['inter-latin','inter-latin-ext','inter-cyrillic','space-grotesk-latin','space-grotesk-latin-ext']
     .map(name=>'./assets/fonts/'+name+'-wght-normal.woff2')

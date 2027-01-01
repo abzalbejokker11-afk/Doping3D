@@ -21,7 +21,7 @@ const assert=require('node:assert/strict');
     if(process.env.SHOT)await p.screenshot({clip:{x:0,y:0,width,height:Math.ceil(await p.locator(".champions").evaluate(el=>el.getBoundingClientRect().bottom))},path:process.env.SHOT+'-'+width+'-'+i+'.png'});
    };
    assert.equal(await p.locator('.champ-dot').count(),4);
-   assert.deepEqual(seen,['/assets/athletes/Diyora.jpg']);
+   assert.deepEqual(seen,['/assets/athletes/Diyora.webp']);
    await check(0);
    const before=await p.locator('#roles').boundingBox();
    if(width===1366){
