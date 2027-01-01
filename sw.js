@@ -1,11 +1,11 @@
 // Cache only published, static files. Never retain arbitrary query strings or external requests.
 // Generated asset pins start
 const PINS = Object.freeze({
-  "index.html": "sha384-/BzNwnmPt92zCuVo1acbbCeKxDMeT3QOUw/Ju2OEEzkJyKLhdyEL6Ti6Mcnx0PPg",
+  "index.html": "sha384-I8ai2SKMSGn0b0yiiWXrgXwWyWcjzZvb0rGnauXXOUy40iFtaElezPb3nVEJgFop",
   "css/styles.css": "sha384-YL2bd7BJpqTEbkUvG5qkNb/fXeqaU46saTZskdlmm6wlTVSQm7vWm2bdFPT3FeQe",
   "js/data.js": "sha384-3ZIwmIYJsiJalfGtvhfhKCdet3/md4QAajSsVIyn/blvZF3v93Zos6VeltFf0GuT",
   "js/app.js": "sha384-G7d3Hnc7i2gA77q747MEZKmqFFvNlvG9D4u9Nbh+o1m33MjziH+jduMw8DoI/Z3E",
-  "js/drug-lookup.js": "sha384-XK1vmAeRBgkeqTlO5Ig0qG6hjx35aOvNctvcuYPcFeeu6zmppWiztOuzIkYbOaH1",
+  "js/drug-lookup.js": "sha384-TiP854cyXiMjiNYA2MvfadeYVlqvGVI4jBffEDQyt0CwiP4Qfkd10rjQlKCVxzMh",
   "js/search.js": "sha384-NFLMnYLijAkeq/0VO2dWmS4FFhWkCYmGlLmNMfke/vFfeM8IcZiwzc7gxo6O2T7U",
   "manifest.json": "sha384-jfbUDdeMMmfuMzOTf4Is+ESUQlLryFBLpjJ73vnvzOHzVnuP7i3lMF7/27KqcLdM",
   "js/quiz.js": "sha384-jQruekLExr/WsYFso+tTWr2Jd5horNZJkf7+IVQ7XYHqWadhBIfqlR+ZFupBWvYw",
@@ -14,13 +14,13 @@ const PINS = Object.freeze({
   "js/local-products.json": "sha384-k0+xg0Bn4h8PUhg134R1hqAj/pzGpVMnEKg3AegjwPjof6k6BrBaSYQmM1czcUCI",
   "audio/transcripts.json": "sha384-CbMy10dgqkbXauZMJGoZosAD2If9DdkBJ1nAmw/r5pDpNe3WDEpMTTnCDZK3qXos"
 });
-const CACHE_NAME = 'doping-app-071f3d6529188ae9503e';
+const CACHE_NAME = 'doping-app-c89755f33fffb8ca8d87';
 // Generated asset pins end
 const local = path => new URL(path, self.registration.scope).href;
 const HOME = local('./');
 const CORE = [
   './', './css/styles.css?v=hero1', './js/data.js?v=audit1',
-  './js/app.js?v=hero1', './js/drug-lookup.js?v=wada2027a',
+  './js/app.js?v=hero1', './js/drug-lookup.js?v=wada2027b',
   './js/search.js?v=wada2027a', './manifest.json'
 ].map(local);
 const OPTIONAL = ['quiz','competition'].map(name=>local('./js/'+name+'.js?v=audit1'));

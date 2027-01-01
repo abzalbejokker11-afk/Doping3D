@@ -238,9 +238,13 @@ vm.runInContext(read('search.js'), context);
         assert.equal(lookup.find(q).exactRule?.cls,cls,q);
         assert.equal(lookup.find(q).exactRule?.mode,'always',q);
         assert.ok(run(q).includes('WADA 2027 · '+cls),q);
+        const page=cls==='S5'?12:en==='Imlunestrant'?10:11;
+        assert.ok(run(q).includes('href="https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_clean_4_nov_2026.pdf#page='+page+'"'),q);
+
         assert.match(run(q),lang==='ru'?/Запрещено всегда/:/Har doim taqiqlangan/,q);
       }
     }
+    assert.ok(run('Dexamethasone').includes('href="https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_clean_4_nov_2026.pdf#page=19"'));
     assert.match(run('Dexamethasone'),lang==='ru'?/перианальное и вагинальное.*дозировок и показаний/:/perianal va vaginal.*dozalar va davolaş körsatmalariga/);
     assert.match(run('UnrecognizedMedicineXYZ'),lang==='ru'?/Статус WADA не подтверждён/:/WADA holati tasdiqlanmagan/);
     assert.doesNotMatch(run('UnrecognizedMedicineXYZ'),/WADA 2027 ·/);
