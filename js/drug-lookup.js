@@ -10,7 +10,7 @@
   const productsIntegrity='sha384-k0+xg0Bn4h8PUhg134R1hqAj/pzGpVMnEKg3AegjwPjof6k6BrBaSYQmM1czcUCI';
   var sources = {
     2026: 'https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf',
-    2027: 'https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_26_august_2026_2.pdf'
+    2027: 'https://www.wada-ama.org/sites/default/files/2026-09/2027list_en_final_clean_4_nov_2026.pdf'
   };
   var translit = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'j','з':'z','и':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya','ў':'o','қ':'q','ғ':'g','ҳ':'h'};
   function normalize(value) {
@@ -131,6 +131,16 @@
     ['Kofein','Кофеин','caffeine','S6','monitor'],
     ['Fenilefrin','Фенилэфрин','phenylephrine|phenylephrine hydrochloride|фенилэфрина гидрохлорид|fenilefrin gidroxlorid','S6','monitor']
   );
+  // Named examples confirmed against the 2027 WADA list (pp. 10–12).
+  // Verification date does not imply that these were permitted in earlier editions.
+  rules.push(
+    ['Imlunestrant','Имлунестрант','imlunestrant|имлунэстрант','S4','always',2027],
+    ['Seladelpar','Селаделпар','seladelpar','S4','always',2027],
+    ['SLU-PP-332','SLU-PP-332','slupp332|слу-пп-332','S4','always',2027],
+    ['SLU-PP-915','SLU-PP-915','slupp915|слу-пп-915','S4','always',2027],
+    ['Eplerenon','Эплеренон','eplerenone','S5','always',2027],
+    ['Finerenon','Финеренон','finerenone','S5','always',2027]
+  );
   var records = [], exact = new Map(), grams = new Map(), prefixes = new Map(), loaded = false, productsLoaded = false, pending = null, retryAfter = 0;
   function addMap(map, key, index) {
     if (!key) return;
@@ -143,18 +153,18 @@
     for (var i = 0; i < t.length - 2; i++) out.add(t.slice(i, i + 3));
     return Array.from(out);
   }
-  function register(name, ru, aliases, cls, mode, kind, id) {
+  function register(name, ru, aliases, cls, mode, kind, id, verifiedFrom) {
     var keys = (!ru && !aliases.length) ? [normalize(name)] :
       Array.from(new Set([name, ru].concat(aliases).filter(Boolean).map(normalize).filter(Boolean)));
     var index = records.length;
-    records.push({name:name, ru:ru || name, keys:keys, cls:cls || '', mode:mode || 'unknown', kind:kind, id:id || ''});
+    records.push({name:name, ru:ru || name, keys:keys, cls:cls || '', mode:mode || 'unknown', kind:kind, id:id || '', verifiedFrom:verifiedFrom || 2026});
     keys.forEach(function (key) {
       addMap(exact, key, index);
       addMap(prefixes, key.slice(0, 2), index);
       trigrams(key).forEach(function (g) { addMap(grams, g, index); });
     });
   }
-  rules.forEach(function (r) { register(r[0], r[1], r[2].split('|'), r[3], r[4], 'rule'); });
+  rules.forEach(function (r) { register(r[0], r[1], r[2].split('|'), r[3], r[4], 'rule', '', r[5]); });
   // NLM RxNorm identifiers and ingredient synonyms. These do not imply a WADA decision.
   [
     ['Paratsetamol','Парацетамол','acetaminophen|paracetamol|paracetamolum','161'],
@@ -211,8 +221,9 @@
     }
     return result;
   }
+  function ruleVerified(record){ return record.kind==='rule' && record.verifiedFrom<=root.DrugLookup.year(); }
   function ingredientRule(inn){
-    const ids=(exact.get(normalize(inn))||[]).filter(i=>records[i].kind==='rule');
+    const ids=(exact.get(normalize(inn))||[]).filter(i=>ruleVerified(records[i]));
     return ids.length===1?records[ids[0]]:null;
   }
   function packageKey(value) {
@@ -302,7 +313,7 @@
     var q = normalize(query);
     if (!q || q.length > 180) return {exactRule:null, matches:[]};
     var hits = exact.get(q) || [];
-    var ruleHits = hits.filter(function (i) { return records[i].kind === 'rule'; });
+    var ruleHits = hits.filter(function (i) { return ruleVerified(records[i]); });
     // Only an exact, unambiguous ingredient rule can produce a WADA result.
     const hasUnparsedText = /[^a-zöğçşа-яёўқғҳ0-9\sʼʻ‘’'.\-]/i.test(String(query).normalize('NFKC'));
     var exactRule = !hasUnparsedText && ruleHits.length === 1 ? records[ruleHits[0]] : null;
@@ -375,9 +386,12 @@
       Salmeterol:ru?'Ингаляционно в несколько приёмов до 200 мкг за 24 ч и не более 100 мкг за 8 ч.':'Bölib qabul qilingan ingalyatsiyada 24 soatda 200 mkg gaça, har qanday 8 soatda 100 mkg gaça.'
     };
     if (limits[name]) return (ru?'Запрещено всегда, кроме ингаляции на условиях WADA. ':'Har doim taqiqlangan. WADA şartlariga mos ingalyatsiya istisno. ') + limits[name] + (ru?' Учитывайте все условия и пороги WADA.':' WADAning barça şartlari va namuna çegaralarini tekşiring.');
-    if (rule.cls === 'S9') return ru
-      ?'В соревновании запрещены все инъекционные (в том числе внутрисуставные), пероральные (включая слизистую рта) и ректальный пути. Для других путей действуют условия WADA.'
-      :'Musobaqada har qanday inyeksiya (böğim içiga ham), oğiz orqali (oğiz şilliq qavati ham) va rektal yöllar taqiqlangan. Boşqa yöllar uçun WADA şartlarini tekşiring.';
+    if (rule.cls === 'S9') {
+      const vaginal=root.DrugLookup.year()===2027;
+      return ru
+        ?'В соревновании запрещены все инъекционные (в том числе внутрисуставные), пероральные (включая слизистую рта) и ректальный пути. Ингаляции и местное применение, в том числе перианальное'+(vaginal?' и вагинальное':'')+', не запрещены в пределах дозировок и показаний, утверждённых для препарата производителем. Сверьте способ применения и официальный список WADA.'
+        :'Musobaqada har qanday inyeksiya (böğim içiga ham), oğiz orqali (oğiz şilliq qavati ham) va rektal yöllar taqiqlangan. Ingalyatsiya va mahalliy qöllaş, jumladan perianal'+(vaginal?' va vaginal':'')+', işlab çiqaruvçi tasdiqlagan dozalar va davolaş körsatmalariga rioya etilganda taqiqlanmaydi. Qöllaş yöli va WADA rasmiy röyxatini tekşiring.';
+    }
     return '';
   }
   root.DrugLookup = {ingredientRule, dosageText, splitStrength, find:find, warm:warm, sources:sources, normalize:normalize,

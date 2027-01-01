@@ -215,7 +215,37 @@ vm.runInContext(read('search.js'), context);
   assert.match(run('Кеналог 40'),/внутрисуставные/);
   assert.match(run('Фуросемид'), /Запрещено всегда/);
   assert.match(run('Дексаметазон'), /внутрисуставные/);
+  // Six examples explicitly named in the 2027 list; no retroactive clearance.
+  const added=[
+    ['Eplerenone','Eplerenon','Эплеренон','S5'],
+    ['Finerenone','Finerenon','Финеренон','S5'],
+    ['Imlunestrant','Imlunestrant','Имлунестрант','S4'],
+    ['Seladelpar','Seladelpar','Селаделпар','S4'],
+    ['SLU-PP-332','SLU-PP-332','СЛУ-ПП-332','S4'],
+    ['SLU-PP-915','SLU-PP-915','СЛУ-ПП-915','S4']
+  ];
+  for(const names of added){
+    assert.equal(lookup.find(names[0]).exactRule,null);
+    assert.doesNotMatch(run(names[0]),/WADA 2026 · S[45]/);
+  }
+  assert.match(run('Дексаметазон'),/перианальное/);
+  assert.doesNotMatch(run('Дексаметазон'),/вагинальное/);
   lookup.year=()=>2027;
+  for(const lang of ['uz','ru']){
+    context.CUR_LANG=lang;
+    for(const [en,uz,ru,cls] of added){
+      for(const q of [en,lang==='ru'?ru:uz]){
+        assert.equal(lookup.find(q).exactRule?.cls,cls,q);
+        assert.equal(lookup.find(q).exactRule?.mode,'always',q);
+        assert.ok(run(q).includes('WADA 2027 · '+cls),q);
+        assert.match(run(q),lang==='ru'?/Запрещено всегда/:/Har doim taqiqlangan/,q);
+      }
+    }
+    assert.match(run('Dexamethasone'),lang==='ru'?/перианальное и вагинальное.*дозировок и показаний/:/perianal va vaginal.*dozalar va davolaş körsatmalariga/);
+    assert.match(run('UnrecognizedMedicineXYZ'),lang==='ru'?/Статус WADA не подтверждён/:/WADA holati tasdiqlanmagan/);
+    assert.doesNotMatch(run('UnrecognizedMedicineXYZ'),/WADA 2027 ·/);
+  }
+  context.CUR_LANG='ru';
   assert.match(run('Фуросемид'), /WADA 2027/);
   assert.match(run('Лориста Н'), /WADA 2027 · S5/);
   assert.match(run('Фуросемид 40 мг'),/WADA 2027 · S5/);
